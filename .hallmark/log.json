@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Conversational FAQ",
+  "theme": "studio",
+  "axes": "light/roman-serif/warm",
+  "hero": "Poster",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "one photograph, work set in type",
+  "photos": [],
+  "entry": "none",
+  "sections": [
+   "hero",
+   "rows",
+   "index",
+   "steps",
+   "split",
+   "ink rows",
+   "rows",
+   "form",
+   "footer"
+  ],
+  "signature": "the wordmark on its Hedvig metric guides, measured under the pointer",
+  "waived": [
+   "49b",
+   "79",
+   "44c"
+  ],
+  "prompt": "independent problem-solving studio for founders and creative people, simple",
+  "date": "2026-11-28"
+ }
+]

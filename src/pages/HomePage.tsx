@@ -14,7 +14,7 @@ import Contact from '../components/home/Contact'
 import { EMAIL, SOCIALS } from '../data/studio'
 import { lenis } from '../lib/lenis'
 
-const TITLE = 'CreatedByMohit — We solve business problems with design, technology and AI'
+const TITLE = 'CreatedByMohit: we solve business problems with design, technology and AI'
 const DESC = 'An independent problem-solving studio in Jaipur. We help founders and growing businesses simplify operations, improve digital products and build intelligent systems with design, technology and AI.'
 const URL = 'https://createdbymohit.com/'
 
@@ -58,7 +58,7 @@ export default function HomePage() {
   }, [hash])
 
   return (
-    <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+    <main>
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESC} />

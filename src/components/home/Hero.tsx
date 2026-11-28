@@ -1,57 +1,105 @@
-import { motion } from 'framer-motion'
-import SystemDiagram from './SystemDiagram'
-import { CAPABILITIES, PROBLEMS } from '../../data/studio'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
-const ease = [0.16, 1, 0.3, 1] as const
-const up = (d: number) => ({ initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease, delay: d } })
+const WORD = 'CreatedByMohit'
+const FS = 200
+const UPM = 1000
+const METRICS = [
+  { name: 'Ascender', v: 800 },
+  { name: 'Cap height', v: 700 },
+  { name: 'x-height', v: 520 },
+  { name: 'Baseline', v: 0 },
+  { name: 'Descender', v: -247 },
+]
+const u = (v: number) => -(v / UPM) * FS
+const X = 0.52 * FS
+
+type Probe = { x: number; w: number; ch: string; adv: number } | null
+
+function Wordmark() {
+  const textRef = useRef<SVGTextElement>(null)
+  const [width, setWidth] = useState(1460)
+  const [probe, setProbe] = useState<Probe>(null)
+
+  useEffect(() => {
+    let alive = true
+    const measure = () => { if (alive && textRef.current) setWidth(Math.ceil(textRef.current.getComputedTextLength())) }
+    document.fonts?.ready.then(measure)
+    measure()
+    return () => { alive = false }
+  }, [])
+
+  const left = -X - 24
+  const right = width + X + 24
+  const readX = right + 20
+  const top = u(800) - 30
+  const bottom = u(-247) + 30
+  const vbW = readX + 230 - left
+
+  const measureAt = (e: PointerEvent<SVGSVGElement>) => {
+    const svg = e.currentTarget
+    const t = textRef.current
+    if (!t) return
+    const pt = svg.createSVGPoint()
+    pt.x = e.clientX; pt.y = e.clientY
+    const m = svg.getScreenCTM()
+    if (!m) return
+    const p = pt.matrixTransform(m.inverse())
+    p.y = u(300)
+    const i = t.getCharNumAtPosition(p)
+    if (i < 0) { setProbe(null); return }
+    const box = t.getExtentOfChar(i)
+    setProbe({ x: box.x, w: box.width, ch: WORD[i], adv: Math.round((box.width / FS) * UPM) })
+  }
+
+  return (
+    <div className="mark">
+      <svg viewBox={`${left} ${top} ${vbW} ${bottom - top}`} role="img"
+        aria-label="The CreatedByMohit wordmark set in Hedvig Letters Serif on its ascender, cap height, x-height, baseline and descender guides"
+        onPointerMove={measureAt} onPointerDown={measureAt} onPointerLeave={() => setProbe(null)}>
+        <rect className="mark__box" x={left + 4} y={u(800)} width={X} height={X} />
+        <rect className="mark__box" x={right - 4 - X} y={u(800)} width={X} height={X} />
+        <rect className="mark__box" x={left + 4} y={u(-247) - X} width={X} height={X} />
+        <rect className="mark__box" x={right - 4 - X} y={u(-247) - X} width={X} height={X} />
+        {probe && <rect className="mark__probe" x={probe.x} y={u(800)} width={probe.w} height={u(-247) - u(800)} />}
+        {METRICS.map((m, i) => (
+          <g key={m.name}>
+            <line className="mark__guide mark__guide--draw" style={{ animationDelay: `${i * 60}ms` }}
+              x1={left} x2={right} y1={u(m.v)} y2={u(m.v)} />
+            <text className="mark__read" x={readX} y={u(m.v) + 7} fontSize={20}>{m.name} {m.v.toLocaleString('en-US').replace('-', '−')}</text>
+          </g>
+        ))}
+        <text ref={textRef} className="mark__word" x={0} y={0} fontSize={FS}>{WORD}</text>
+      </svg>
+      <p className="mark__readout" aria-live="polite">
+        {probe ? `${probe.ch}, advance ${probe.adv} units` : 'Point at a letter to measure its advance'}
+      </p>
+    </div>
+  )
+}
 
 export default function Hero() {
   return (
-    <section style={{ paddingTop: 'clamp(120px, 14vw, 168px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
-      <div className="wrap">
-        <motion.p {...up(0.05)} className="label" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ width: 7, height: 7, borderRadius: 99, background: 'var(--red)' }} />
-          Independent problem-solving studio · Jaipur, India
-        </motion.p>
-
-        <motion.h1 {...up(0.15)} className="font-display"
-          style={{ fontSize: 'clamp(52px, 8.4vw, 132px)', lineHeight: 0.94, letterSpacing: '-0.038em', marginTop: 26, maxWidth: '13ch' }}>
-          Your business has problems. <em>We build the solutions.</em>
-        </motion.h1>
-
-        <div className="hero-row">
-          <motion.p {...up(0.3)} style={{ fontSize: 'clamp(17px, 1.6vw, 21px)', lineHeight: 1.6, color: 'var(--ink-soft)', maxWidth: '44ch' }}>
-            From simplifying everyday operations to building intelligent digital products, we turn complex business challenges into practical solutions using design, technology and AI.
-          </motion.p>
-          <motion.div {...up(0.4)} style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <a href="#contact" className="btn btn-solid">Let's solve your problem <span className="arrow">↗</span></a>
-            <a href="#work" className="btn">Explore our work</a>
-          </motion.div>
+    <section className="hero proof" aria-labelledby="hero-head">
+      <div className="container">
+        <div>
+          <div className="proof-row">
+            <span>Wordmark construction</span>
+            <span>Hedvig Letters Serif, in units of 1000</span>
+            <span>Jaipur, India</span>
+          </div>
+          <div style={{ marginTop: 'var(--space-xl)' }}><Wordmark /></div>
         </div>
-
-        <motion.ul {...up(0.5)} aria-label="What we do" style={{ listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 30 }}>
-          {CAPABILITIES.map(c => <li key={c} className="chip">{c}</li>)}
-        </motion.ul>
-
-        <div className="hero-visual">
-          <div style={{ minWidth: 0 }}><SystemDiagram /></div>
-          <motion.div {...up(0.9)} style={{ borderLeft: '1px solid var(--rule)', paddingLeft: 'clamp(20px, 3vw, 36px)' }}>
-            <p className="label" style={{ marginBottom: 16 }}>Sound familiar?</p>
-            <ul style={{ listStyle: 'none', display: 'grid', gap: 12 }}>
-              {PROBLEMS.map(p => (
-                <li key={p} style={{ display: 'flex', gap: 12, fontSize: 15, lineHeight: 1.45, color: 'var(--ink)' }}>
-                  <span aria-hidden style={{ color: 'var(--red)', fontFamily: 'var(--font-mono)' }}>→</span>{p}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+        <div className="hero__foot">
+          <h1 id="hero-head" className="hero__head">Your business has problems. We build the solutions.</h1>
+          <div className="hero__aside">
+            <p className="lead">We turn business problems into working products, with design, technology and AI.</p>
+            <div className="hero__actions">
+              <a href="#contact" className="btn btn--primary">Let’s solve your problem</a>
+              <a href="#work" className="btn">Explore our work</a>
+            </div>
+          </div>
         </div>
       </div>
-      <style>{`
-        .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-top: clamp(28px, 4vw, 44px); }
-        .hero-visual { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(56px, 8vw, 100px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--rule); }
-        @media (max-width: 860px) { .hero-visual { grid-template-columns: 1fr; } }
-      `}</style>
     </section>
   )
 }

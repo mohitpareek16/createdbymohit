@@ -73,7 +73,7 @@ export default function BlogPost() {
   }
 
   return (
-    <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+    <main>
       <SEO title={`${post.title} | CreatedByMohit`} description={post.subtitle} canonical={`/blog/${post.slug}`} type="article" image={post.cover ? `https://createdbymohit.com${post.cover}` : undefined} />
       <Helmet><script type="application/ld+json">{JSON.stringify(schema)}</script></Helmet>
       <motion.div aria-hidden style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 2, background: 'var(--red)', transformOrigin: '0 50%', zIndex: 60, scaleX }} />
@@ -81,15 +81,14 @@ export default function BlogPost() {
 
       <article style={{ paddingTop: 'clamp(120px, 14vw, 160px)' }}>
         <header className="wrap" style={{ maxWidth: 900 }}>
-          <Link to="/blog" className="label link-u">← Insights</Link>
-          <p className="label" style={{ marginTop: 28 }}><span className="label-num">{post.category}</span>· {post.readTime} · {post.date}</p>
+          <Link to="/blog" className="label link-u">Back to insights</Link>
           <h1 className="font-display" style={{ fontSize: 'clamp(42px, 6vw, 84px)', lineHeight: 1, letterSpacing: '-0.03em', marginTop: 18 }}>{post.title}</h1>
           <p style={{ fontSize: 'clamp(18px, 1.8vw, 22px)', lineHeight: 1.55, color: 'var(--ink-soft)', marginTop: 20, maxWidth: '46ch' }}>{post.subtitle}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 28 }}>
             <img src="/mohit-pareek.jpg" alt="" width={40} height={40} style={{ width: 40, height: 40, borderRadius: 99, objectFit: 'cover', objectPosition: 'top' }} />
             <div>
               <p style={{ fontSize: 14.5, fontWeight: 500 }}>Mohit Pareek</p>
-              <p style={{ fontSize: 13, color: 'var(--ink-soft)' }}>Founder, CreatedByMohit</p>
+              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-ink-2)' }}>{post.category}, {post.readTime}, <time>{post.date}</time></p>
             </div>
           </div>
         </header>
@@ -99,10 +98,10 @@ export default function BlogPost() {
         <div className="wrap" style={{ maxWidth: 760, marginTop: 'clamp(40px, 6vw, 72px)' }}>
           <Body text={post.body} />
 
-          <aside style={{ marginTop: 56, padding: 'clamp(24px, 3vw, 36px)', background: 'var(--ink)', color: 'var(--paper)', borderRadius: 16 }}>
-            <p className="label" style={{ color: 'rgba(246,245,241,0.6)' }}>Have a problem like this?</p>
-            <p className="font-display" style={{ fontSize: 'clamp(28px, 3vw, 38px)', lineHeight: 1.1, marginTop: 12 }}>Tell us what's slowing your business down.</p>
-            <Link to="/#contact" className="btn btn-light" style={{ marginTop: 22 }}>Discuss your problem <span className="arrow">↗</span></Link>
+          <aside style={{ marginTop: 56, padding: 'var(--space-xl)', background: 'var(--color-ink)', color: 'var(--color-paper)', borderRadius: 'var(--radius-card)' }}>
+            <p className="label" style={{ color: 'var(--color-paper-3)' }}>Have a problem like this?</p>
+            <p className="font-display" style={{ fontSize: 'clamp(28px, 3vw, 38px)', lineHeight: 1.1, marginTop: 12 }}>Tell us what’s slowing your business down.</p>
+            <Link to="/#contact" className="btn btn--primary" style={{ marginTop: 22 }}>Discuss your problem</Link>
           </aside>
         </div>
       </article>
@@ -118,7 +117,7 @@ export default function BlogPost() {
       <Footer />
 
       <style>{`
-        .prose { display: grid; gap: 22px; font-size: 18px; line-height: 1.75; color: rgba(18,18,18,0.8); }
+        .prose { display: grid; gap: 22px; font-size: 18px; line-height: 1.75; color: var(--color-ink-2); }
         .prose h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); margin-top: 22px; }
         .prose ul, .prose ol { padding-left: 1.2em; display: grid; gap: 10px; }
         .prose li::marker { color: var(--red); }
