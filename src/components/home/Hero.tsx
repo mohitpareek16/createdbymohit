@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { Link } from 'react-router-dom'
 
 const WORD = 'CreatedByMohit'
 const FS = 200
@@ -94,7 +95,7 @@ export default function Hero() {
           <div className="hero__aside">
             <p className="lead">We turn business problems into working products, with design, technology and AI.</p>
             <div className="hero__actions">
-              <a href="#contact" className="btn btn--primary">Let’s solve your problem</a>
+              <Link to="/call" className="btn btn--primary">Book a 30-minute call</Link>
               <a href="#work" className="btn">Explore our work</a>
             </div>
           </div>

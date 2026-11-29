@@ -6,6 +6,8 @@ const PAGES = [
   { label: 'Approach', to: '/#approach' },
   { label: 'About',    to: '/#about' },
   { label: 'Insights', to: '/blog' },
+  { label: 'Book a call', to: '/call' },
+  { label: 'Checklist', to: '/checklist' },
   { label: 'Courses',  to: '/courses' },
 ]
 

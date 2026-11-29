@@ -16,6 +16,9 @@ const FaqIndex = lazy(() => import('./pages/FaqIndex'))
 const FaqPost = lazy(() => import('./pages/FaqPost'))
 const GlossaryIndex = lazy(() => import('./pages/GlossaryIndex'))
 const GlossaryPost = lazy(() => import('./pages/GlossaryPost'))
+const CallPage = lazy(() => import('./pages/CallPage'))
+const ChecklistPage = lazy(() => import('./pages/ChecklistPage'))
+const CaseCustomAdmin = lazy(() => import('./pages/CaseCustomAdmin'))
 
 const REDIRECTS: Record<string, string> = {
   '/about': '/#about',
@@ -39,6 +42,9 @@ function AnimatedRoutes() {
           <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
           <Route path="/blog" element={<PageWrapper><BlogList /></PageWrapper>} />
           <Route path="/blog/:slug" element={<PageWrapper><BlogPost /></PageWrapper>} />
+          <Route path="/call" element={<PageWrapper><CallPage /></PageWrapper>} />
+          <Route path="/checklist" element={<PageWrapper><ChecklistPage /></PageWrapper>} />
+          <Route path="/case-studies/custom-admin" element={<PageWrapper><CaseCustomAdmin /></PageWrapper>} />
           <Route path="/work/site/:slug" element={<PageWrapper><WebsiteCase /></PageWrapper>} />
           <Route path="/work/:slug" element={<Navigate to="/#work" replace />} />
           <Route path="/courses" element={<PageWrapper><CourseCatalog /></PageWrapper>} />

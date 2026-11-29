@@ -1,6 +1,7 @@
 export const EMAIL = 'hello@createdbymohit.com'
 export const WHATSAPP_NUMBER = '916350666858'
 export const WEB3FORMS_KEY = ''
+export const CALENDAR_URL = ''
 
 export function whatsappLink(message = "Hi Mohit, I'd like to talk about a problem in my business.") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`

@@ -24,7 +24,7 @@ export default function Nav() {
         <Link to="/" className="nav__mark" aria-label="CreatedByMohit, home">CreatedByMohit</Link>
         <nav className="nav__links" aria-label="Main">
           {LINKS.map(l => <Link key={l.label} to={l.to}>{l.label}</Link>)}
-          <Link to="/#contact" className="btn btn--quiet">Let’s talk</Link>
+          <Link to="/call" className="btn btn--quiet">Book a call</Link>
         </nav>
         <button type="button" className="nav__menu" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="nav-sheet">
           {open ? 'Close' : 'Menu'}
@@ -33,7 +33,7 @@ export default function Nav() {
       {open && (
         <nav id="nav-sheet" className="nav__sheet" aria-label="Mobile">
           <div className="container">
-            {[...LINKS, { label: 'Let’s talk', to: '/#contact' }].map(l => <Link key={l.label} to={l.to}>{l.label}</Link>)}
+            {[...LINKS, { label: 'Book a call', to: '/call' }].map(l => <Link key={l.label} to={l.to}>{l.label}</Link>)}
             <p style={{ marginTop: 'var(--space-xl)' }}><a href="mailto:hello@createdbymohit.com" className="link">hello@createdbymohit.com</a></p>
           </div>
         </nav>

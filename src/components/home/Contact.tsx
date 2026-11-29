@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { EMAIL, WEB3FORMS_KEY, whatsappLink } from '../../data/studio'
 
 type Status = 'idle' | 'sending' | 'sent' | 'mailto' | 'error'
@@ -51,6 +52,7 @@ export default function Contact() {
             <div><dt>WhatsApp</dt><dd><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link">+91 63506 66858</a></dd></div>
             <div><dt>Studio</dt><dd>Jaipur, India, UTC +5:30</dd></div>
             <div><dt>Reply</dt><dd>Within one working day</dd></div>
+            <div><dt>Call</dt><dd><Link to="/call" className="link">Book a 30-minute problem call</Link></dd></div>
           </dl>
         </div>
 
