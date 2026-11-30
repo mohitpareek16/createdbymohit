@@ -70,9 +70,10 @@ export default function Calculator() {
               <Range id="c-rate" label="Cost of one hour of their time" value={rate} set={setRate} min={100} max={2000} step={50} show={inr} />
             </fieldset>
           </div>
-          <div className="calc__out" aria-live="polite">
+          <div className="calc__out receipt" aria-live="polite">
+            <div className="receipt__head" aria-hidden><b>CREATEDBYMOHIT</b><span>Estimate, cost of doing nothing</span></div>
             <p className="cap">Estimated cost of the status quo</p>
-            <p className="calc__total">{inr(total)}<span> a month</span></p>
+            <p className="calc__total" key={total}>{inr(total)}<span> a month</span></p>
             <dl>
               <div><dt>Revenue from enquiries that slip away</dt><dd>{inr(missed)}</dd></div>
               <div><dt>Team time spent on manual work</dt><dd>{inr(manual)}</dd></div>

@@ -193,30 +193,43 @@ export function Pricing() {
 
 /* FAQ */
 export function Faq() {
-  const [open, setOpen] = useState(0)
+  const [log, setLog] = useState<{ q: number; typing: boolean }[]>([{ q: 0, typing: false }])
   const [q, setQ] = useState('')
+  const end = useRef<HTMLDivElement>(null)
+  const ask = (i: number) => {
+    setLog(l => [...l, { q: i, typing: true }])
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.setTimeout(() => setLog(l => l.map((m, k) => (k === l.length - 1 ? { ...m, typing: false } : m))), reduce ? 0 : 700)
+  }
+  useEffect(() => { const el = end.current; if (el && el.parentElement) el.parentElement.scrollTop = el.parentElement.scrollHeight }, [log])
+  const asked = new Set(log.map(m => m.q))
   return (
-    <section className="sec" id="faq" aria-labelledby="faq-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
-      <div className="cw faq2">
+    <section className="sec" id="faq" aria-labelledby="faq-h">
+      <div className="cw chat-faq">
         <div className="sec-head">
           <h2 id="faq-h" className="h2">Questions, answered.</h2>
-          <div className="card ask">
-            <h3>Ask on WhatsApp</h3>
-            <textarea aria-label="Your question" id="askq" rows={3} value={q} onChange={e => setQ(e.target.value)} placeholder="Can you connect our booking form to WhatsApp?"
-              style={{ width: '100%', padding: '12px 16px', borderRadius: 14, border: '1px solid var(--line2)', background: 'var(--bg2)', color: 'var(--ink)', font: '400 16px/1.4 var(--font-body)', resize: 'vertical' }} />
-            <button type="button" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => openWA(q ? `Hi, I have a question: ${q}` : 'Hi, I have a question.')}>Ask on WhatsApp</button>
+          <p className="sub">Tap a question. We answer the way we do on WhatsApp: short and straight.</p>
+          <div className="chat-qs">
+            {FAQ.map((f, i) => (
+              <button key={f.q} type="button" className={`chip${asked.has(i) ? ' is-asked' : ''}`} onClick={() => ask(i)}>{f.q}</button>
+            ))}
           </div>
         </div>
-        <div id="faqlist" className="sec-head" style={{ borderTop: '1px solid var(--line)' }}>
-          {FAQ.map((f, i) => (
-            <div key={f.q} className={`faqi${open === i ? ' is-open' : ''}`}>
-              <button type="button" aria-expanded={open === i} aria-controls={`fa-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
-                {f.q}
-                <span className="faqi__plus" aria-hidden><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M7 1v12M1 7h12" /></svg></span>
-              </button>
-              <div className="faqi__a" id={`fa-${i}`} role="region"><div><p>{f.a}</p></div></div>
-            </div>
-          ))}
+        <div className="chat">
+          <div className="chat__top"><span className="chat__av">cbm</span><div><b>CreatedByMohit</b><small>Usually replies within a business day</small></div></div>
+          <div className="chat__log" role="log" aria-live="polite">
+            {log.map((m, k) => (
+              <div key={k} className="chat__pair">
+                <p className="chat__b chat__b--me">{FAQ[m.q].q}</p>
+                {m.typing ? <p className="chat__b chat__typing" aria-label="Typing"><i /><i /><i /></p> : <p className="chat__b">{FAQ[m.q].a}</p>}
+              </div>
+            ))}
+            <div ref={end} />
+          </div>
+          <form className="chat__in" onSubmit={e => { e.preventDefault(); openWA(q ? `Hi, I have a question: ${q}` : 'Hi, I have a question.') }}>
+            <input aria-label="Your own question" value={q} onChange={e => setQ(e.target.value)} placeholder="Ask your own question…" />
+            <button type="submit" className="btn btn--primary">Send on WhatsApp</button>
+          </form>
         </div>
       </div>
     </section>
