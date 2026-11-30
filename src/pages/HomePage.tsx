@@ -11,7 +11,7 @@ import Calculator from '../components/mj/Calculator'
 import Insights from '../components/mj/Insights'
 import { Work, Pricing, Faq, Intake } from '../components/mj/Bottom'
 import { lenis } from '../lib/lenis'
-import { useReveal, useScrollBar } from '../hooks/useMotion'
+import { useReveal, useScrollBar, useSpotlight } from '../hooks/useMotion'
 import '../home.css'
 
 const TITLE = 'CreatedByMohit: we find what slows your business down and build the fix'
@@ -21,6 +21,7 @@ export default function HomePage() {
   const { hash } = useLocation()
   useReveal()
   useScrollBar()
+  useSpotlight()
 
   useEffect(() => {
     if (!hash) return

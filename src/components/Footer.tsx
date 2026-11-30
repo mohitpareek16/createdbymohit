@@ -8,6 +8,7 @@ export default function Footer() {
   const to = (id: string) => (home ? `#${id}` : `/#${id}`)
   return (
     <footer className="mj-foot">
+      <div className="orbs" aria-hidden><i className="orb orb--ring" /><i className="orb orb--ball" /></div>
       <div className="cw">
         <div className="mj-foot__cta">
           <h2>Got a problem? Let’s fix it.</h2>
