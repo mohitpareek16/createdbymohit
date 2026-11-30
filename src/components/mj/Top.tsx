@@ -20,6 +20,7 @@ function Flow() {
   return (
     <div className="flow" aria-label="Example: an enquiry moving through the business on its own">
       <p className="cap">Example: one enquiry, handled without anyone remembering to</p>
+      <p className={`msg${pos > 0 ? ' is-tidy' : ''}`} aria-hidden>hi do u do 2bhk?? need to see sat <span>11:42 pm</span></p>
       <ol>
         {PIPE.map((label, i) => (
           <li key={label} className={i === pos ? 'is-now' : i < pos ? 'is-done' : ''}>
@@ -43,7 +44,7 @@ export function Hero() {
             {HEAD.map((line, l) => (
               <span key={l} aria-hidden className="hero3__line">
                 {line.split(' ').map((word, w, arr) => (
-                  <span key={w} className="hero3__word">
+                  <span key={w} className={`hero3__word${word.startsWith('problem') ? ' is-strike' : word.startsWith('fix') ? ' is-mark' : ''}`}>
                     {[...word].map((c, k) => <span key={k} className="ch" style={{ animationDelay: `${0.1 + (i++) * 0.024}s` }}>{c}</span>)}
                     {w < arr.length - 1 ? ' ' : null}
                   </span>

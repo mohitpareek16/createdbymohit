@@ -15,7 +15,7 @@
 /* Hero: type on the left, the real person on the right */
 .hero3 { padding-top: clamp(110px, 13vw, 160px); padding-bottom: clamp(56px, 7vw, 96px); }
 .hero3__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-.hero3 h1 { font-size: clamp(48px, 7.6vw, 112px); line-height: .94; letter-spacing: -.035em; font-weight: 800; }
+.hero3 h1 { font-size: clamp(44px, 6.4vw, 92px); line-height: .94; letter-spacing: -.035em; font-weight: 800; }
 .hero3__line { display: block; }
 .hero3__word { display: inline-block; white-space: pre; }
 .hero3 h1 .ch { display: inline-block; opacity: 0; transform: translateY(.3em); animation: rise .9s var(--ease) forwards; }
@@ -321,3 +321,23 @@
   .hero3::before, .hero3::after, .layer.is-front .layer__main > *, .layer.is-front .layer__side > * { animation: none; }
   .layer { transition: none; }
 }
+
+/* Hero moment: "problem." is struck out, "fix." is marked, and a messy enquiry settles into a ticket */
+.hero3__word { position: relative; }
+.hero3__word.is-strike { color: var(--mut); }
+.hero3__word.is-strike::after { content: ""; position: absolute; left: -.03em; right: -.03em; top: 54%; height: .09em; background: var(--acc); transform: scaleX(0); transform-origin: 0 50%; animation: strike .7s var(--ease) 1.4s forwards; }
+.hero3__word.is-mark { isolation: isolate; padding-inline: .12em; margin-left: -.04em; animation: markink 0s linear 2.2s forwards; }
+.hero3__word.is-mark::before { content: ""; position: absolute; inset: .05em 0 .02em; z-index: -1; background: var(--acc); border-radius: .1em; transform: rotate(-1.2deg) scaleX(0); transform-origin: 0 50%; animation: mark .6s var(--ease) 1.9s forwards; }
+@keyframes strike { to { transform: scaleX(1); } }
+@keyframes mark { to { transform: rotate(-1.2deg) scaleX(1); } }
+@keyframes markink { to { color: var(--acc-ink); } }
+.msg { justify-self: start; max-width: 24ch; margin: 0; padding: 12px 14px 8px; border-radius: 14px 14px 14px 4px; background: var(--card2); border: 1px solid var(--line2); font-size: 17px; line-height: 1.3; transform: rotate(-3deg) translateX(-4px); transition: transform .9s var(--ease), background-color .6s, border-color .6s; }
+.msg span { display: block; text-align: right; font-size: 11px; color: var(--mut); margin-top: 4px; }
+.msg.is-tidy { transform: none; border-color: var(--line); background: var(--card); }
+@media (prefers-reduced-motion: reduce) {
+  .hero3__word.is-strike::after { transform: scaleX(1); animation: none; }
+  .hero3__word.is-mark::before { transform: rotate(-1.2deg); animation: none; }
+  .hero3__word.is-mark { color: var(--acc-ink); animation: none; }
+  .msg { transition: none; }
+}
+@media (max-width: 900px) { .hero3 { padding-top: 150px; } }
