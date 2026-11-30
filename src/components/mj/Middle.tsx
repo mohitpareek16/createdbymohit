@@ -29,8 +29,8 @@ export function Bento() {
     <section className="sec" id="fix" aria-labelledby="fix-h" style={{ borderTop: '1px solid var(--line)' }}>
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="fix-h" className="h2">Pick your business. See your fix.</h2>
-          <p className="sub">Every business loses time in its own way. Here is what that usually looks like, and what we build for it.</p>
+          <h2 id="fix-h" className="h2">If your business is like this, here is how we help.</h2>
+          <p className="sub">Four examples, not a list of who we work with. Every business loses time in its own way, and we start from yours.</p>
         </div>
         <div className="seg2" role="tablist" aria-label="Business type" onKeyDown={onKey} style={{ marginTop: 32 }}>
           {INDUSTRIES.map((x, i) => (
