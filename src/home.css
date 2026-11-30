@@ -103,7 +103,7 @@
 
 /* Work: collapsing cards */
 .cc { display: flex; gap: 12px; height: 560px; margin-top: 48px; }
-.cc__card { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); cursor: pointer; transition: flex 1s var(--ease), opacity .6s; opacity: .72; background: var(--ink); }
+.cc__card { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); cursor: pointer; transition: flex 1s var(--ease), opacity .6s; opacity: .72; background: #0E1512; }
 .cc__card.is-on { flex: 5.2; opacity: 1; cursor: default; }
 .cc__vis { position: absolute; inset: 0; }
 .cc__swatch { position: absolute; top: 28px; right: 28px; width: 14px; height: 14px; border-radius: 99px; }

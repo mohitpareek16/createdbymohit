@@ -70,7 +70,7 @@ export function Clients() {
   return (
     <section className="clients" id="clients" aria-labelledby="clients-h">
       <div className="cw">
-        <h2 id="clients-h" className="clients__h">{sites.length} brands we’ve built for, across travel, education, finance, food, real estate, agriculture, media and social impact</h2>
+        <h2 id="clients-h" className="clients__h">{sites.length} brands we’ve built for</h2>
       </div>
       <div className="logos">
         <ul className="logos__track">
