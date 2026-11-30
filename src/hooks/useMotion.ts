@@ -24,6 +24,22 @@ export function useReveal() {
   }, [])
 }
 
+// Soft light that follows the pointer across glass panels.
+export function useSpotlight() {
+  useEffect(() => {
+    const SEL = '.layer.is-front, .calc__out, .step, .intake, .flow, .stem'
+    const on = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(SEL)
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      el.style.setProperty('--my', `${e.clientY - r.top}px`)
+    }
+    addEventListener('pointermove', on, { passive: true })
+    return () => removeEventListener('pointermove', on)
+  }, [])
+}
+
 // Thin bar at the top of the page showing how far down you are.
 export function useScrollBar() {
   useEffect(() => {

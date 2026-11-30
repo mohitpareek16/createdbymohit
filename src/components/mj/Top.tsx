@@ -21,7 +21,7 @@ function Flow() {
     <div className="flow" aria-label="Example: an enquiry moving through the business on its own">
       <p className="cap">Example: one enquiry, handled without anyone remembering to</p>
       <p className={`msg${pos > 0 ? ' is-tidy' : ''}`} aria-hidden>hi do u do 2bhk?? need to see sat <span>11:42 pm</span></p>
-      <ol>
+      <ol style={{ ['--p' as string]: pos }}>
         {PIPE.map((label, i) => (
           <li key={label} className={i === pos ? 'is-now' : i < pos ? 'is-done' : ''}>
             <span className="flow__dot" aria-hidden />
@@ -38,6 +38,7 @@ export function Hero() {
   let i = 0
   return (
     <section className="hero3" id="top" aria-labelledby="hero-h">
+      <div className="hero3__fx" aria-hidden><i className="beams" /><i className="horizon" /></div>
       <div className="cw hero3__grid">
         <div className="hero3__text">
           <h1 id="hero-h" aria-label={HEAD.join(' ')}>
@@ -120,9 +121,6 @@ export function Impact() {
         <div>
           <h2 id="impact-h" className="h2">What we’ve done, and what changes when it’s fixed.</h2>
           <p className="sub" style={{ marginTop: 20 }}>Most businesses don’t need more software. They need the right fix for the one thing that keeps going wrong. We find it, show you two or three ways to solve it, and build the one you choose.</p>
-          <dl className="facts2">
-            {FACTS.map(f => <div key={f.l}><CountUp value={f.v} /><dd>{f.l}</dd></div>)}
-          </dl>
         </div>
         <ol className="points">
           {IMPACT.map(p => (
@@ -132,6 +130,11 @@ export function Impact() {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="cw">
+        <dl className="stems">
+          {FACTS.map((f, i) => <div key={f.l} className="stem" style={{ ['--h' as string]: `${46 + i * 18}%` }}><CountUp value={f.v} /><dd>{f.l}</dd></div>)}
+        </dl>
       </div>
     </section>
   )
