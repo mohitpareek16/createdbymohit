@@ -1,49 +1,56 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { getAllWebsites, type WebsiteProject } from '../../data/websites'
-import { FEATURED_WORK, FAQ, INCLUDES, PROBLEM_CHIPS, BUSINESS_CHIPS, BUDGET_CHIPS } from '../../data/home'
+import { getAllWebsites } from '../../data/websites'
+import { FAQ, INCLUDES, PROBLEM_CHIPS, BUSINESS_CHIPS, BUDGET_CHIPS } from '../../data/home'
 import { EMAIL, CALENDAR_URL, whatsappLink } from '../../data/studio'
 import type { PickGroup } from '../../lib/pick'
 
 const openWA = (text: string) => window.open(whatsappLink(text), '_blank', 'noopener')
 
 /* Work: collapsing cards */
+const WORK_GROUPS: { label: string; industries: string[] }[] = [
+  { label: 'Brands & agencies', industries: ['Marketing & Media', 'Marketing', 'Digital Marketing', 'Creator Economy', 'Commerce', 'Food & Beverage', 'Technology & Media'] },
+  { label: 'Travel & events', industries: ['Travel & Hospitality', 'Travel & Tourism', 'Events & Entertainment'] },
+  { label: 'Products & platforms', industries: ['Technology', 'Technology & Engineering', 'Technology & Education', 'Education & Technology', 'Education & Publishing', 'Agriculture & Technology', 'Finance & Investment', 'Real Estate & Rentals'] },
+  { label: 'Community', industries: ['Social Impact', 'Spirituality & Wellness', 'Culture & Spirituality', 'Culture & Community', 'Arts & Culture', 'Health & Wellness'] },
+]
+
 export function Work() {
   const all = getAllWebsites()
-  const items = FEATURED_WORK.map(s => all.find(p => p.slug === s)).filter((p): p is WebsiteProject & { image?: string } => !!p)
+  const groups = WORK_GROUPS.map(g => ({ ...g, items: all.filter(p => g.industries.includes(p.industry)) })).filter(g => g.items.length)
   const [on, setOn] = useState(0)
-  const act = (i: number) => (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOn(i) } }
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    e.preventDefault()
+    const n = (on + (e.key === 'ArrowRight' ? 1 : -1) + groups.length) % groups.length
+    setOn(n); tabs.current[n]?.focus()
+  }
+  const g = groups[on]
   return (
     <section className="sec" id="work" aria-labelledby="work-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
           <h2 id="work-h" className="h2">Real work, live today.</h2>
-          <p className="sub">{all.length} websites and products for founders, brands and teams in India and abroad. A few of them:</p>
+          <p className="sub">{all.length} websites and products for founders, brands and teams in India and abroad. Browse by kind of work.</p>
         </div>
-        <div className="cc" id="cc">
-          {items.map((p, i) => (
-            <div key={p.slug} className={`cc__card${on === i ? ' is-on' : ''}`} role="button" tabIndex={0} aria-expanded={on === i} aria-label={`${p.title}, ${p.category}`}
-              onClick={() => setOn(i)} onMouseEnter={() => setOn(i)} onKeyDown={act(i)}>
-              <span className="cc__swatch" style={{ background: p.accentColor }} aria-hidden />
-              <div className="cc__vis">{p.image && <img src={p.image} alt={`${p.title} website`} loading="lazy" />}</div>
-              <div className="cc__name"><span>{p.title}</span></div>
-              <span className="cc__big" aria-hidden>{p.title}</span>
-              <div className="cc__info">
-                <span style={{ fontSize: 13, color: 'rgba(238,243,236,.8)' }}>{p.category}, {p.year}</span>
-                <dl><div><dt>Problem</dt><dd>{p.description}</dd></div><div><dt>Fix</dt><dd>{p.what}</dd></div></dl>
-                <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={on === i ? 0 : -1}>Visit the site</a>
-              </div>
-            </div>
+        <div className="seg2" role="tablist" aria-label="Kind of work" onKeyDown={onKey} style={{ marginTop: 32 }}>
+          {groups.map((x, i) => (
+            <button key={x.label} ref={el => { tabs.current[i] = el }} role="tab" id={`wtab-${i}`} aria-selected={i === on} aria-controls="wpanel" tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)}>{x.label} <span className="wk-n">{x.items.length}</span></button>
           ))}
-          <div className={`cc__card cc__card--next${on === items.length ? ' is-on' : ''}`} role="button" tabIndex={0} aria-expanded={on === items.length}
-            onClick={() => setOn(items.length)} onMouseEnter={() => setOn(items.length)} onKeyDown={act(items.length)}>
-            <div className="cc__name"><span>Your business next</span></div>
-            <div className="cc__info">
-              <h3 style={{ fontSize: 'clamp(28px, 3vw, 44px)', color: 'var(--acc-ink)' }}>Your business next.</h3>
-              <a href="#contact" style={{ color: 'var(--acc-ink)' }} tabIndex={on === items.length ? 0 : -1}>Tell us your problem</a>
-            </div>
-          </div>
         </div>
+        <ul id="wpanel" role="tabpanel" aria-labelledby={`wtab-${on}`} className="wk">
+          {g.items.map(p => (
+            <li key={p.slug} className="wk__item">
+              <span className="wk__dot" style={{ background: p.accentColor }} aria-hidden />
+              <h3>{p.title}</h3>
+              <p className="wk__meta">{p.category}, {p.year}</p>
+              <p className="wk__what">{p.description}</p>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">Visit the site<span className="sr-only"> for {p.title}</span></a>
+            </li>
+          ))}
+        </ul>
+        <p className="sub" style={{ marginTop: 32 }}>Your business could be next. <a href="#contact" className="link">Tell us your problem</a></p>
       </div>
     </section>
   )
