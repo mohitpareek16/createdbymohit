@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="mj-foot">
       <div className="cw">
         <div className="mj-foot__cta">
-          <h2>Got a problem? <span className="serif">Let’s fix it.</span></h2>
+          <h2>Got a problem? Let’s fix it.</h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <a href={to('contact')} className="btn btn--primary">Tell me your problem</a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn">Ask on WhatsApp</a>

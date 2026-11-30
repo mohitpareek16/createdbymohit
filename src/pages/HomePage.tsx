@@ -5,7 +5,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import Notch from '../components/Notch'
 import MobileCTA from '../components/MobileCTA'
-import { Hero, Lift, Kontent } from '../components/mj/Top'
+import { Hero, Lift } from '../components/mj/Top'
 import { Bento, Services, Steps } from '../components/mj/Middle'
 import { Work, Pricing, Faq, Intake } from '../components/mj/Bottom'
 import { EMAIL, SOCIALS } from '../data/studio'
@@ -28,13 +28,6 @@ export default function HomePage() {
   const { hash } = useLocation()
 
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.rv'))
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -10% 0px' })
-    els.forEach(el => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-
-  useEffect(() => {
     if (!hash) return
     const t = window.setTimeout(() => { const el = document.querySelector<HTMLElement>(hash); if (el) lenis.scrollTo(el, { offset: -72 }) }, 150)
     return () => window.clearTimeout(t)
@@ -55,7 +48,6 @@ export default function HomePage() {
       <Notch />
       <Hero />
       <Lift>
-        <Kontent />
         <Bento />
         <Services />
         <Steps />
