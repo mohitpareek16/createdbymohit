@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { getAllWebsites } from '../../data/websites'
+import { workShot } from '../../data/shots'
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
+import { lenis } from '../../lib/lenis'
 import { FAQ, INCLUDES, PROBLEM_CHIPS, BUSINESS_CHIPS, BUDGET_CHIPS } from '../../data/home'
 import { EMAIL, CALENDAR_URL, CALENDAR_EMBED, whatsappLink } from '../../data/studio'
 import type { PickGroup } from '../../lib/pick'
@@ -18,40 +21,68 @@ const WORK_GROUPS: { label: string; industries: string[] }[] = [
 export function Work() {
   const all = getAllWebsites()
   const groups = WORK_GROUPS.map(g => ({ ...g, items: all.filter(p => g.industries.includes(p.industry)) })).filter(g => g.items.length)
+  const list = groups.flatMap(g => g.items)
+  const n = list.length
+  const sec = useRef<HTMLElement>(null)
   const [on, setOn] = useState(0)
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-    e.preventDefault()
-    const n = (on + (e.key === 'ArrowRight' ? 1 : -1) + groups.length) % groups.length
-    setOn(n); tabs.current[n]?.focus()
+  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
+  const rot = useTransform(scrollYProgress, v => -v * 360 * (n - 1) / n)
+  useMotionValueEvent(scrollYProgress, 'change', v => setOn(Math.min(n - 1, Math.max(0, Math.round(v * (n - 1))))))
+  const go = (i: number) => {
+    const el = sec.current; if (!el) return
+    const top = el.getBoundingClientRect().top + scrollY
+    lenis.scrollTo(top + (i / (n - 1)) * (el.offsetHeight - innerHeight) + 2, { duration: 1.2 })
   }
-  const g = groups[on]
+  const p = list[on]
+  const R = Math.round((n * 470) / (2 * Math.PI))
   return (
-    <section className="sec" id="work" aria-labelledby="work-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
-      <div className="cw">
-        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="work-h" className="h2">Real work, live today.</h2>
-          <p className="sub">{all.length} websites and products for founders, brands and teams in India and abroad. Browse by kind of work.</p>
+    <section ref={sec} className="drum-sec" id="work" aria-labelledby="work-h" style={{ ['--n' as string]: n }}>
+      <div className="drum-sticky">
+        <div className="drum" aria-hidden data-cursor="Scroll">
+          <motion.div className="drum__ring" style={{ rotateY: rot, ['--R' as string]: `${R}px` }}>
+            {list.map((s, i) => (
+              <div key={s.slug} className={`drum__card${i === on ? ' is-on' : ''}`} style={{ transform: `rotateY(${(i * 360) / n}deg) translateZ(${R}px)` }}>
+                {workShot(s.slug) ? <img src={workShot(s.slug)} alt="" loading="lazy" decoding="async" /> : <span className="ribbon__ph" style={{ background: s.gradient }}><b>{s.title}</b></span>}
+              </div>
+            ))}
+          </motion.div>
         </div>
-        <div className="seg2" role="tablist" aria-label="Kind of work" onKeyDown={onKey} style={{ marginTop: 32 }}>
-          {groups.map((x, i) => (
-            <button key={x.label} ref={el => { tabs.current[i] = el }} role="tab" id={`wtab-${i}`} aria-selected={i === on} aria-controls="wpanel" tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)}>{x.label} <span className="wk-n">{x.items.length}</span></button>
-          ))}
-        </div>
-        <ul id="wpanel" role="tabpanel" aria-labelledby={`wtab-${on}`} className="wk">
-          {g.items.map(p => (
-            <li key={p.slug} className="wk__item">
-              <span className="wk__dot" style={{ background: p.accentColor }} aria-hidden />
+        <div className="cw drum-ui">
+          <div className="drum-left">
+            <h2 id="work-h" className="h2">Real work, live today.</h2>
+            <p className="drum-count">{String(on + 1).padStart(2, '0')} / {n}</p>
+            <div className="drum-now" key={p.slug}>
               <h3>{p.title}</h3>
-              <p className="wk__meta">{p.category}, {p.year}</p>
-              <p className="wk__what">{p.description}</p>
-              <a href={p.url} target="_blank" rel="noopener noreferrer">Visit the site<span className="sr-only"> for {p.title}</span></a>
-            </li>
-          ))}
-        </ul>
-        <p className="sub" style={{ marginTop: 32 }}>Your business could be next. <a href="#contact" className="link">Tell us your problem</a></p>
+              <p className="drum-meta">{p.category}, {p.year}</p>
+              <p className="drum-desc">{p.description}</p>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn--primary">Visit the site</a>
+            </div>
+          </div>
+          <nav className="drum-index" aria-label="All projects">
+            {groups.map(g => (
+              <div key={g.label}>
+                <p className="drum-index__h">{g.label}</p>
+                <ul>
+                  {g.items.map(s => {
+                    const i = list.indexOf(s)
+                    return <li key={s.slug}><button type="button" className={i === on ? 'is-on' : ''} aria-current={i === on} onClick={() => go(i)}>{s.title}</button></li>
+                  })}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
       </div>
+      <ul className="drum-mobile" aria-label="Projects">
+        {list.map(s => (
+          <li key={s.slug}>
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {workShot(s.slug) ? <img src={workShot(s.slug)} alt="" loading="lazy" decoding="async" /> : <span className="ribbon__ph" style={{ background: s.gradient }}><b>{s.title}</b></span>}
+              <b>{s.title}</b><span>{s.category}, {s.year}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

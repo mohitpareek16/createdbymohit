@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { INDUSTRIES, SERVICES } from '../../data/home'
 import { pickChip } from '../../lib/pick'
+import { workShot } from '../../data/shots'
 
 const SHORT: Record<string, string> = { cafe: 'cafe', realestate: 'property business', retail: 'shop', agency: 'agency' }
 
@@ -78,22 +79,43 @@ export function Bento() {
   )
 }
 
+const SVC_WORD = ['Websites', 'Tools', 'Automation']
+const SVC_SHOT = ['banarsilassi', 'ops-kontentmedia', '']
+
 export function Services() {
+  const [hover, setHover] = useState(-1)
+  const sec = useRef<HTMLElement>(null)
+  const prev = useRef<HTMLDivElement>(null)
+  const onMove = (e: React.PointerEvent) => {
+    const r = sec.current?.getBoundingClientRect(); const el = prev.current
+    if (!r || !el) return
+    el.style.transform = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0) translate(-50%, -50%)`
+  }
   return (
-    <section className="sec" id="services" aria-labelledby="svc-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
+    <section ref={sec} className="sec svc2-sec" id="services" aria-labelledby="svc-h" onPointerMove={onMove} onPointerLeave={() => setHover(-1)}>
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
           <h2 id="svc-h" className="h2">Three things we build, done properly.</h2>
-          <p className="sub">Always the smallest thing that fixes the problem. Sometimes that is a website, sometimes a tool, sometimes a few automations.</p>
+          <p className="sub">Always the smallest thing that fixes the problem.</p>
         </div>
-        <ul className="svc">
-          {SERVICES.map(s => (
-            <li key={s.n}>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
+        <ul className="svc2">
+          {SERVICES.map((s, i) => (
+            <li key={s.n} className={hover === i ? 'is-on' : ''} onPointerEnter={() => setHover(i)}>
+              <span className="svc2__n">{s.n}</span>
+              <h3 className="svc2__w" aria-label={`${SVC_WORD[i]}: ${s.t}`}><span aria-hidden data-word={SVC_WORD[i]}>{SVC_WORD[i]}</span></h3>
+              <div className="svc2__d"><b>{s.t}</b><p>{s.d}</p></div>
             </li>
           ))}
         </ul>
+      </div>
+      <div ref={prev} className={`svc2-prev${hover >= 0 ? ' is-on' : ''}`} aria-hidden>
+        {[0, 1, 2].map(i => (
+          <div key={i} className={`svc2-prev__f${hover === i ? ' is-on' : ''}`}>
+            {SVC_SHOT[i] && workShot(SVC_SHOT[i])
+              ? <img src={workShot(SVC_SHOT[i])} alt="" loading="lazy" />
+              : <div className="svc2-flow"><span>New enquiry</span><span>First reply sent</span><span>Follow-up in 2 days</span><span>Visit booked</span></div>}
+          </div>
+        ))}
       </div>
     </section>
   )
