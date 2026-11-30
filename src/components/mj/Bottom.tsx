@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { Link } from 'react-router-dom'
 import { getAllWebsites } from '../../data/websites'
 import { FAQ, INCLUDES, PROBLEM_CHIPS, BUSINESS_CHIPS, BUDGET_CHIPS } from '../../data/home'
-import { EMAIL, CALENDAR_URL, whatsappLink } from '../../data/studio'
+import { EMAIL, CALENDAR_URL, CALENDAR_EMBED, whatsappLink } from '../../data/studio'
 import type { PickGroup } from '../../lib/pick'
 
 const openWA = (text: string) => window.open(whatsappLink(text), '_blank', 'noopener')
@@ -250,9 +250,11 @@ export function Intake() {
           <div className="book__call" id="book">
             <h3>Book a 30-minute problem call</h3>
             <p className="sub" style={{ marginTop: 10 }}>We look at how the work moves today and suggest a next step, even if it is “don’t build anything yet”. Free, online, no preparation needed.</p>
-            {CALENDAR_URL
+            {CALENDAR_URL && CALENDAR_EMBED
               ? <iframe title="Book a 30-minute problem call" src={CALENDAR_URL} className="cal-embed" loading="lazy" />
-              : <Link to="/booking" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</Link>}
+              : CALENDAR_URL
+                ? <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</a>
+                : <Link to="/booking" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</Link>}
           </div>
           <div className="intake" id="form">
           <div className="prog" aria-hidden>{[0, 1, 2, 3].map(i => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
