@@ -3,57 +3,40 @@ import { useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
-import Hero from '../components/home/Hero'
-import Belief from '../components/home/Belief'
-import Work from '../components/home/Work'
-import Approach from '../components/home/Approach'
-import About from '../components/home/About'
-import Community from '../components/home/Community'
-import Insights from '../components/home/Insights'
-import Contact from '../components/home/Contact'
+import Notch from '../components/Notch'
+import MobileCTA from '../components/MobileCTA'
+import { Hero, Lift, Kontent } from '../components/mj/Top'
+import { Bento, Services, Steps } from '../components/mj/Middle'
+import { Work, Pricing, Faq, Intake } from '../components/mj/Bottom'
 import { EMAIL, SOCIALS } from '../data/studio'
 import { lenis } from '../lib/lenis'
+import '../home.css'
 
-const TITLE = 'CreatedByMohit: we solve business problems with design, technology and AI'
-const DESC = 'An independent problem-solving studio in Jaipur. We help founders and growing businesses simplify operations, improve digital products and build intelligent systems with design, technology and AI.'
+const TITLE = 'Mohit Pareek: I find what slows your business down and build the fix'
+const DESC = 'Freelance designer and builder in Jaipur. Websites, tools and automations for businesses, from a 30-minute problem call to a working fix. Projects from ₹1 lakh.'
 const URL = 'https://createdbymohit.com/'
 
 const SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${URL}#studio`,
-      name: 'CreatedByMohit',
-      url: URL,
-      email: EMAIL,
-      description: DESC,
-      founder: { '@id': `${URL}#mohit` },
-      address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' },
-      knowsAbout: ['Business process automation', 'AI automation', 'Product design', 'UI/UX design', 'Custom software development', 'Workflow automation'],
-      sameAs: SOCIALS.map(s => s.href),
-    },
-    {
-      '@type': 'Person',
-      '@id': `${URL}#mohit`,
-      name: 'Mohit Pareek',
-      jobTitle: 'Founder, designer and problem solver',
-      worksFor: { '@id': `${URL}#studio` },
-      image: `${URL}mohit-pareek.jpg`,
-      address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressCountry: 'IN' },
-      sameAs: SOCIALS.map(s => s.href),
-    },
+    { '@type': 'Person', '@id': `${URL}#mohit`, name: 'Mohit Pareek', jobTitle: 'Freelance designer and builder', url: URL, email: EMAIL, image: `${URL}mohit-pareek.jpg`, address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressCountry: 'IN' }, sameAs: SOCIALS.map(s => s.href) },
+    { '@type': 'ProfessionalService', '@id': `${URL}#service`, name: 'CreatedByMohit', url: URL, founder: { '@id': `${URL}#mohit` }, areaServed: 'IN', priceRange: '₹1,00,000+', description: DESC },
   ],
 }
 
 export default function HomePage() {
   const { hash } = useLocation()
+
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.rv'))
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -10% 0px' })
+    els.forEach(el => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     if (!hash) return
-    const t = window.setTimeout(() => {
-      const el = document.querySelector<HTMLElement>(hash)
-      if (el) lenis.scrollTo(el, { offset: -72 })
-    }, 150)
+    const t = window.setTimeout(() => { const el = document.querySelector<HTMLElement>(hash); if (el) lenis.scrollTo(el, { offset: -72 }) }, 150)
     return () => window.clearTimeout(t)
   }, [hash])
 
@@ -69,15 +52,20 @@ export default function HomePage() {
         <script type="application/ld+json">{JSON.stringify(SCHEMA)}</script>
       </Helmet>
       <Nav />
+      <Notch />
       <Hero />
-      <Belief />
-      <Work />
-      <Approach />
-      <About />
-      <Community />
-      <Insights />
-      <Contact />
-      <Footer />
+      <Lift>
+        <Kontent />
+        <Bento />
+        <Services />
+        <Steps />
+        <Work />
+        <Pricing />
+        <Faq />
+        <Intake />
+        <Footer />
+      </Lift>
+      <MobileCTA />
     </main>
   )
 }

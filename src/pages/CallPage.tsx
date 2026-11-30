@@ -1,0 +1,137 @@
+import { useMemo, useState, type FormEvent } from 'react'
+import Nav from '../components/Nav'
+import Footer from '../components/Footer'
+import SEO from '../components/SEO'
+import { CALENDAR_URL, EMAIL, WHATSAPP_NUMBER } from '../data/studio'
+
+const TITLE = 'Book a 30-minute problem call'
+const DESC = 'Tell me what keeps going wrong. We’ll look at how the work moves today and I’ll suggest a next step.'
+
+const STEPS = [
+  { t: 'The call', d: '30 minutes. You tell me what keeps going wrong, and we walk through how the work moves today.' },
+  { t: 'Find the problems', d: 'I map where time, money or customers are being lost, and separate the causes from the symptoms.' },
+  { t: 'Propose solutions', d: 'You get a short written proposal: what to change, what to build, what it costs and how long it takes.' },
+  { t: 'Your team finalises', d: 'We agree the scope together. Nothing is built until your team is happy with the plan.' },
+  { t: 'Implement and deliver', d: 'I design, build, connect and hand it over working, with your team trained to use it.' },
+]
+
+const TIMES = ['11:00', '12:30', '15:00', '16:30', '18:00']
+
+function nextDays(n: number) {
+  const out: Date[] = []
+  const d = new Date()
+  d.setHours(12, 0, 0, 0)
+  while (out.length < n) {
+    d.setDate(d.getDate() + 1)
+    if (d.getDay() !== 0) out.push(new Date(d))
+  }
+  return out
+}
+
+function SlotRequest() {
+  const days = useMemo(() => nextDays(10), [])
+  const [day, setDay] = useState(0)
+  const [time, setTime] = useState(TIMES[0])
+  const [sent, setSent] = useState(false)
+  const fmt = (d: Date) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const msg = [
+      `Hi Mohit, I'd like to book a 30-minute problem call.`,
+      `Preferred slot: ${fmt(days[day])}, ${time} IST`,
+      `Name: ${f.get('name')}`,
+      `Email: ${f.get('email')}`,
+      f.get('company') ? `Company: ${f.get('company')}` : '',
+      `What keeps going wrong: ${f.get('problem')}`,
+    ].filter(Boolean).join('\n')
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
+    setSent(true)
+  }
+
+  return (
+    <form className="form" onSubmit={submit}>
+      <fieldset className="slot-set">
+        <legend className="field-legend">Pick a day</legend>
+        <div className="slot-row">
+          {days.map((d, i) => (
+            <button key={d.toISOString()} type="button" className={`slot${i === day ? ' is-on' : ''}`} aria-pressed={i === day} onClick={() => setDay(i)}>{fmt(d)}</button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset className="slot-set">
+        <legend className="field-legend">Pick a time (India, UTC +5:30)</legend>
+        <div className="slot-row">
+          {TIMES.map(t => (
+            <button key={t} type="button" className={`slot${t === time ? ' is-on' : ''}`} aria-pressed={t === time} onClick={() => setTime(t)}>{t}</button>
+          ))}
+        </div>
+      </fieldset>
+      <div className="form__two">
+        <label className="field"><span>Name</span><input type="text" name="name" required autoComplete="name" /></label>
+        <label className="field"><span>Email</span><input type="email" name="email" required autoComplete="email" inputMode="email" /></label>
+      </div>
+      <label className="field"><span>Company (optional)</span><input type="text" name="company" autoComplete="organization" /></label>
+      <label className="field"><span>What keeps going wrong?</span>
+        <textarea name="problem" required rows={3} placeholder="Orders get re-typed into three tools and follow-ups slip." />
+      </label>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-md)' }}>
+        <button type="submit" className="btn btn--primary">Request {fmt(days[day])}, {time}</button>
+        <a className="link" href={`mailto:${EMAIL}?subject=${encodeURIComponent('30-minute problem call')}`}>Or email instead</a>
+      </div>
+      <p className="form__status" role="status">
+        {sent ? 'Your request is ready in WhatsApp. Send it and I’ll confirm the slot within one working day.' : 'The slot is held once I confirm it on WhatsApp or email.'}
+      </p>
+    </form>
+  )
+}
+
+export default function CallPage() {
+  return (
+    <main>
+      <SEO title={`${TITLE} | CreatedByMohit`} description={DESC} canonical="/call" image="https://createdbymohit.com/og/call.png" />
+      <Nav />
+      <section className="proof page-hero" aria-labelledby="call-head">
+        <div className="container page-hero__grid">
+          <div>
+            <h1 id="call-head">{TITLE}</h1>
+            <p className="lead" style={{ marginTop: 'var(--space-lg)' }}>{DESC}</p>
+          </div>
+          <dl className="facts" style={{ marginTop: 0, alignSelf: 'end' }}>
+            <div><dt>30 min</dt><dd>Online, on a video or WhatsApp call</dd></div>
+            <div><dt>You bring</dt><dd>The problem, in your own words</dd></div>
+            <div><dt>You leave with</dt><dd>A clear next step, even if it’s “don’t build anything yet”</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="q" id="book" aria-labelledby="book-head">
+        <div className="container contact">
+          <div>
+            <h2 id="book-head">Choose a time</h2>
+            <p className="lead" style={{ marginTop: 'var(--space-lg)' }}>Monday to Saturday. If none of these work, write the time that does in your message.</p>
+          </div>
+          {CALENDAR_URL
+            ? <iframe title="Book a 30-minute problem call" src={CALENDAR_URL} className="cal-embed" loading="lazy" />
+            : <SlotRequest />}
+        </div>
+      </section>
+
+      <section className="q q--band" aria-labelledby="after-head">
+        <div className="container">
+          <h2 id="after-head" style={{ marginBottom: 'var(--space-2xl)' }}>What happens after the call</h2>
+          <ol className="steps">
+            {STEPS.map(s => (
+              <li key={s.t}>
+                <h3>{s.t}</h3>
+                <p className="muted">{s.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <Footer />
+    </main>
+  )
+}

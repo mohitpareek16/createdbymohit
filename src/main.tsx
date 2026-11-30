@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import { lenis } from './lib/lenis'
 import App from './App.tsx'
 import './index.css'
+import './site.css'
 
 function raf(time: number) {
   lenis.raf(time)

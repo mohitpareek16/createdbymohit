@@ -1,0 +1,68 @@
+/* Site chrome: nav, theme toggle, footer, notch, mobile CTA */
+.cw { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 40px; }
+@media (max-width: 1000px) { .cw { padding-inline: 22px; } }
+
+/* Logo */
+.logo { font: 700 21px/1 var(--font-body); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+.logo b { font-weight: 700; color: var(--acc-text); }
+
+/* Nav */
+.mj-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; border-bottom: 1px solid transparent; transition: background-color .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s; }
+.mj-nav.is-scrolled { background: color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+.mj-nav__bar { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.mj-tabs { position: relative; display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 99px; background: color-mix(in oklab, var(--card) 70%, transparent); }
+.mj-tabs a { position: relative; z-index: 1; padding: 9px 15px; border-radius: 99px; font-size: 14px; font-weight: 500; color: var(--ink2); transition: color .25s; }
+.mj-tabs a:hover, .mj-tabs a.is-on { color: var(--ink); }
+.mj-pill { position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: 99px; background: var(--card2); border: 1px solid var(--line2); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s; pointer-events: none; }
+.mj-right { display: flex; align-items: center; gap: 10px; }
+.icon-btn { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 99px; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s, transform .25s var(--ease); }
+.icon-btn:hover { border-color: var(--ink); }
+.icon-btn:active { transform: scale(.94); }
+.mj-burger { display: none; }
+.mj-sheet { position: fixed; inset: 72px 0 0; z-index: 49; background: var(--bg); padding-top: 24px; }
+.mj-sheet a { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+@media (max-width: 1000px) { .mj-tabs { display: none; } .mj-burger { display: grid; } }
+@media (max-width: 600px) { .mj-nav__cta { display: none; } }
+
+/* Footer */
+.mj-foot { position: relative; border-top: 1px solid var(--line); background: var(--bg); padding-top: clamp(80px, 10vw, 140px); overflow: hidden; }
+.mj-foot__cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
+.mj-foot__cta h2 { font-size: clamp(44px, 7vw, 104px); line-height: .95; letter-spacing: -.045em; max-width: 12ch; }
+.mj-foot__cta h2 .serif { color: var(--acc-text); }
+.mj-foot__cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-top: clamp(56px, 7vw, 96px); padding-top: 32px; border-top: 1px solid var(--line); }
+.mj-foot__cols h3 { font-size: 13px; font-weight: 500; color: var(--mut); letter-spacing: 0; }
+.mj-foot__cols ul { list-style: none; display: grid; gap: 10px; margin-top: 14px; padding: 0; }
+.mj-foot__cols a { color: var(--ink2); transition: color .2s; }
+.mj-foot__cols a:hover { color: var(--ink); }
+.mj-ascii { display: block; width: 100%; height: clamp(150px, 22vw, 320px); margin-top: 48px; }
+.mj-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mut); }
+@media (max-width: 800px) { .mj-foot__cols { grid-template-columns: 1fr 1fr; } .mj-foot__cols > div:first-child { grid-column: 1 / -1; } }
+
+/* Notch poll (always dark: a floating object) */
+.notch { position: fixed; top: 14px; left: 50%; z-index: 70; width: 360px; max-width: calc(100vw - 24px); transform: translate(-50%, -160%); transition: transform .7s var(--ease); background: var(--notch); border: 1px solid var(--notch-line); border-radius: 24px; color: #EEF3EC; box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); }
+.notch.is-in { transform: translate(-50%, 0); }
+.notch__head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 18px; width: 100%; background: none; border: 0; color: inherit; font: 500 14px/1.3 var(--font-body); text-align: left; cursor: pointer; }
+.notch__dot { width: 8px; height: 8px; border-radius: 99px; background: #4ADE80; flex-shrink: 0; animation: pulse 2.4s infinite; }
+.notch__x { margin-left: auto; width: 32px; height: 32px; border-radius: 99px; border: 1px solid #26332B; background: transparent; color: #B7C1B5; cursor: pointer; flex-shrink: 0; }
+.notch__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.notch.is-open .notch__body { grid-template-rows: 1fr; }
+.notch__body > div { overflow: hidden; }
+.notch__opts { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 14px 16px; }
+.notch__opts button { min-height: 42px; padding: 0 14px; border-radius: 99px; border: 1px solid #2C3A31; background: #141C17; color: #EEF3EC; font: 500 13px var(--font-body); cursor: pointer; opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .3s var(--ease), background .2s; }
+.notch.is-open .notch__opts button { opacity: 1; transform: none; }
+.notch__opts button:hover { background: #4ADE80; color: #03140A; border-color: #4ADE80; }
+.notch__thanks { padding: 2px 18px 16px; font-size: 13px; color: #B7C1B5; }
+@media (max-width: 600px) { .notch { width: calc(100vw - 24px); } }
+
+/* Mobile sticky CTA */
+.mcta { position: fixed; left: 12px; right: 84px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 55; display: none; transform: translateY(140%); transition: transform .5s var(--ease); }
+.mcta.is-in { transform: none; }
+.mcta .btn { width: 100%; }
+@media (max-width: 1000px) { .mcta { display: block; } }
+
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--glow); } 50% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .notch, .mcta, .mj-pill, .notch__opts button { transition: none !important; }
+  .notch__dot { animation: none; }
+}
