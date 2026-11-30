@@ -10,6 +10,16 @@
       ],
       "destination": "https://createdbymohit.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/call",
+      "destination": "/booking",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/custom-admin",
+      "destination": "/case-study",
+      "permanent": true
     }
   ],
   "rewrites": [

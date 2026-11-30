@@ -90,7 +90,7 @@ function SlotRequest() {
 export default function CallPage() {
   return (
     <main>
-      <SEO title={`${TITLE} | CreatedByMohit`} description={DESC} canonical="/call" image="https://createdbymohit.com/og/call.png" />
+      <SEO title={`${TITLE} | CreatedByMohit`} description={DESC} canonical="/booking" image="https://createdbymohit.com/og/booking.png" />
       <Nav />
       <section className="proof page-hero" aria-labelledby="call-head">
         <div className="container page-hero__grid">

@@ -81,7 +81,7 @@ export default function Calculator() {
             <p className="calc__note">A rough estimate built from your own numbers, not a promise of results. A 30-minute call replaces the guesses with real figures.</p>
             <div className="calc__actions">
               <a className="btn btn--primary" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Send my numbers on WhatsApp</a>
-              <Link className="btn" to="/call">Book a call to check them</Link>
+              <Link className="btn" to="/booking">Book a call to check them</Link>
             </div>
           </div>
         </div>

@@ -40,4 +40,4 @@ When software is hard to use, people work around it: side spreadsheets, WhatsApp
 
 You can test any internal tool in an afternoon. Ask two people who use it every day to do their most common task while you watch, without helping. Note where they hesitate, where they open another tab, and where they ask what a label means.
 
-Those moments are the redesign list. They are almost always small: a renamed label, a default that saves three clicks, a screen that hides what nobody needs. Fixing the five worst usually does more than a rebuild, and it is where we start when a team asks us to improve a tool they already have. If yours is hard to use, [tell us what keeps going wrong](/call).
+Those moments are the redesign list. They are almost always small: a renamed label, a default that saves three clicks, a screen that hides what nobody needs. Fixing the five worst usually does more than a rebuild, and it is where we start when a team asks us to improve a tool they already have. If yours is hard to use, [tell us what keeps going wrong](/booking).

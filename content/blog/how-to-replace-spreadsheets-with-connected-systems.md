@@ -41,4 +41,4 @@ You don't have to ban spreadsheets. Keep them for what they're best at: quick an
 
 The outcome isn't fancier software. It's a business where information is in one place, up to date, and nobody spends their afternoon keeping it that way.
 
-If you are not sure which of your sheets are doing real work and which are just copies, start with our [free hours checklist](/checklist). When you are ready to plan the replacement, [book a 30-minute problem call](/call) and we will map it with you.
+If you are not sure which of your sheets are doing real work and which are just copies, start with our [free hours checklist](/checklist). When you are ready to plan the replacement, [book a 30-minute problem call](/booking) and we will map it with you.

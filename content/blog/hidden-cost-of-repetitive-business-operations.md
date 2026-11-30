@@ -39,4 +39,4 @@ A well-run operation doesn't feel automated. It feels calm. Leads land in one pl
 
 That's the real return. Not the hours saved, but the ceiling removed.
 
-If you're not sure where your own team's hours are going, our [free hours checklist](/checklist) gives you a way to measure it in a week, and a [30-minute problem call](/call) turns the answer into a plan.
+If you're not sure where your own team's hours are going, our [free hours checklist](/checklist) gives you a way to measure it in a week, and a [30-minute problem call](/booking) turns the answer into a plan.

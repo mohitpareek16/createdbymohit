@@ -17,7 +17,7 @@ const COMPARE = [
 export default function CaseCustomAdmin() {
   return (
     <main>
-      <SEO title={`${TITLE} | CreatedByMohit`} description={DESC} canonical="/case-studies/custom-admin" image="https://createdbymohit.com/og/case.png" type="article" />
+      <SEO title={`${TITLE} | CreatedByMohit`} description={DESC} canonical="/case-study" image="https://createdbymohit.com/og/case.png" type="article" />
       <Nav />
       <section className="proof page-hero" aria-labelledby="case-head">
         <div className="container page-hero__grid">
@@ -75,7 +75,7 @@ export default function CaseCustomAdmin() {
           <aside className="case-cta">
             <h2>Not sure which way your team should go?</h2>
             <p className="muted">Tell us how the work moves today. We’ll tell you honestly whether to build, buy or change the process.</p>
-            <Link to="/call" className="btn btn--primary">Book a 30-minute problem call</Link>
+            <Link to="/booking" className="btn btn--primary">Book a 30-minute problem call</Link>
           </aside>
         </div>
       </article>

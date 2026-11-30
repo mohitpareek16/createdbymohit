@@ -27,7 +27,7 @@ export default function Footer() {
               <li><a href={to('fix')}>What we fix</a></li>
               <li><a href={to('work')}>Work</a></li>
               <li><a href={to('pricing')}>Pricing</a></li>
-              <li><Link to="/call">Book a call</Link></li>
+              <li><Link to="/booking">Book a call</Link></li>
               <li><Link to="/checklist">Free checklist</Link></li>
               <li><Link to="/blog">Insights</Link></li>
             </ul>

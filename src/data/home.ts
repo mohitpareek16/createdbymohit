@@ -1,6 +1,6 @@
 export const FACTS = [
   { v: '31', l: 'websites and products shipped' },
-  { v: '40K+', l: 'people follow our work on Instagram' },
+  { v: '50K+', l: 'people follow our work across LinkedIn, Instagram, Facebook, Threads and X' },
   { v: '2–3', l: 'options for every problem' },
   { v: '₹1L+', l: 'where projects start' },
 ]

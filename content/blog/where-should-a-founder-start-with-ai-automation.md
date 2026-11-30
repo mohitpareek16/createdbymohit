@@ -48,4 +48,4 @@ Sometimes the honest answer is no. If a task follows a fixed rule every time, tr
 
 The question was never "how do we use AI?" It's "what problem are we solving, and is AI the simplest way to solve it?"
 
-If you would like a second pair of eyes on which job to automate first, [book a free 30-minute problem call](/call). We will look at how the work moves today and tell you honestly where to start, even if the answer is not to build anything yet.
+If you would like a second pair of eyes on which job to automate first, [book a free 30-minute problem call](/booking). We will look at how the work moves today and tell you honestly where to start, even if the answer is not to build anything yet.

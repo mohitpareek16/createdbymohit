@@ -138,7 +138,7 @@ export function Pricing() {
               <div style={{ display: 'grid', gap: 20, marginTop: 28 }}>
                 <p className="amt" style={{ fontSize: 'clamp(40px, 4.4vw, 64px)' }}>Start with a call.</p>
                 <p className="sub">Not sure what you need yet? In 30 minutes we look at how the work moves today and we suggest the next step, even if it is “don’t build anything yet”.</p>
-                <Link to="/call" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call</Link>
+                <Link to="/booking" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call</Link>
               </div>
             )}
           </div>
@@ -245,7 +245,7 @@ export function Intake() {
             <p className="sub" style={{ marginTop: 10 }}>We look at how the work moves today and suggest a next step, even if it is “don’t build anything yet”. Free, online, no preparation needed.</p>
             {CALENDAR_URL
               ? <iframe title="Book a 30-minute problem call" src={CALENDAR_URL} className="cal-embed" loading="lazy" />
-              : <Link to="/call" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</Link>}
+              : <Link to="/booking" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</Link>}
           </div>
           <div className="intake" id="form">
           <div className="prog" aria-hidden>{[0, 1, 2, 3].map(i => <i key={i} className={i <= step ? 'on' : ''} />)}</div>

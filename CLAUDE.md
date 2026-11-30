@@ -24,13 +24,13 @@ status: published                      # or draft to keep it out of the site
 ```
 
 3. Body format (a small markdown subset): `## ` and `### ` headings, `- ` and `1. ` lists, `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, fenced code, and images as `![alt](/blog/<slug>/file.webp)` with the caption on the next line. Internal links start with `/`.
-4. Write as "we", original and sourced, 800 or more words, answer-first, with at least one link to `/call` or `/checklist`. No invented statistics. No em dashes.
+4. Write as "we", original and sourced, 800 or more words, answer-first, with at least one link to `/booking` or `/checklist`. No invented statistics. No em dashes.
 5. Run `npm run blog:check` and `npm run build`; fix every failure.
 6. Open a PR titled `Article: <title>`. The "Blog check" GitHub Action runs `blog:check`. Do not merge it: the owner reviews the preview and merges to publish.
 
 ## Settings the owner may change
 
-- `src/data/studio.ts`: `CALENDAR_URL` (Cal.com or Calendly event link; enables the live booking calendar on the homepage and `/call`), `WEB3FORMS_KEY`, WhatsApp number and social links.
+- `src/data/studio.ts`: `CALENDAR_URL` (Cal.com or Calendly event link; enables the live booking calendar on the homepage and `/booking`), WhatsApp number and social links.
 - `src/data/home.ts`: homepage copy (FAQ, industries, services, impact points, calculator defaults).
 - `src/data/websites.ts`: the 31 projects shown in the logo slider and work cards.
 

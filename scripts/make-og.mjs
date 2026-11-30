@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 const font = resolve('public/fonts/schibsted-grotesk-latin.woff2')
 const CARDS = [
   ['home', 'Find the problem. Build the fix.', 'A small team of designers and builders in Jaipur. Websites, tools and automations that fix what slows your business down.', 'Free 30-minute problem call'],
-  ['call', 'Book a 30-minute problem call', 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.', 'Free · 30 minutes · online'],
+  ['booking', 'Book a 30-minute problem call', 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.', 'Free · 30 minutes · online'],
   ['checklist', 'Where do your hours go?', 'Five places to check for lost time, before you hire or buy new software.', 'Free checklist'],
   ['case', 'Built around how the team works', 'Why we chose a custom admin for one team’s editing and visitor journey data.', 'Case study'],
 ]

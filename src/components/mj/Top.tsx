@@ -53,7 +53,7 @@ export function Hero() {
           </h1>
           <p className="hero3__lead">We’re a small team of designers and builders in Jaipur. We find what slows your business down and build the fix: websites, tools and automations.</p>
           <div className="hero3__actions">
-            <Link to="/call" className="btn btn--primary">Book a 30-minute call</Link>
+            <Link to="/booking" className="btn btn--primary">Book a 30-minute call</Link>
             <a href="#contact" className="btn">Tell us your problem</a>
           </div>
           <p className="hero3__facts">The first call is free. Projects start from ₹1 lakh, and you see the price before anything is built.</p>

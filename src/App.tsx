@@ -21,6 +21,8 @@ const ChecklistPage = lazy(() => import('./pages/ChecklistPage'))
 const CaseCustomAdmin = lazy(() => import('./pages/CaseCustomAdmin'))
 
 const REDIRECTS: Record<string, string> = {
+  '/call': '/booking',
+  '/case-studies/custom-admin': '/case-study',
   '/about': '/#about',
   '/work': '/#work',
   '/services': '/#approach',
@@ -42,9 +44,9 @@ function AnimatedRoutes() {
           <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
           <Route path="/blog" element={<PageWrapper><BlogList /></PageWrapper>} />
           <Route path="/blog/:slug" element={<PageWrapper><BlogPost /></PageWrapper>} />
-          <Route path="/call" element={<PageWrapper><CallPage /></PageWrapper>} />
+          <Route path="/booking" element={<PageWrapper><CallPage /></PageWrapper>} />
           <Route path="/checklist" element={<PageWrapper><ChecklistPage /></PageWrapper>} />
-          <Route path="/case-studies/custom-admin" element={<PageWrapper><CaseCustomAdmin /></PageWrapper>} />
+          <Route path="/case-study" element={<PageWrapper><CaseCustomAdmin /></PageWrapper>} />
           <Route path="/work/site/:slug" element={<PageWrapper><WebsiteCase /></PageWrapper>} />
           <Route path="/work/:slug" element={<Navigate to="/#work" replace />} />
           <Route path="/courses" element={<PageWrapper><CourseCatalog /></PageWrapper>} />

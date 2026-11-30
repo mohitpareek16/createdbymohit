@@ -51,6 +51,8 @@ const ul = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
 const homeNoscript = `
 <h1>${esc(BRAND)}: find the problem, build the fix</h1>
 <p>${esc(HOME_DESC)}</p>
+<h2>In numbers</h2>
+${ul(home.FACTS.map(f => `<strong>${esc(f.v)}</strong> ${esc(f.l)}`))}
 <h2>What we build</h2>
 ${ul(home.SERVICES.map(s => `<strong>${esc(s.t)}</strong>: ${esc(s.d)}`))}
 <h2>What changes when it is fixed</h2>
@@ -65,13 +67,13 @@ ${ul(home.IMPACT.map(s => `<strong>${esc(s.t)}</strong>: ${esc(s.d)}`))}
 ${home.FAQ.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
 <h2>Articles</h2>
 ${ul(posts.map(p => `<a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a>: ${esc(p.description)}`))}
-<p><a href="${SITE}/call">Book a 30-minute problem call</a> · <a href="mailto:${studio.EMAIL}">${studio.EMAIL}</a> · WhatsApp +91 63506 66858 · Jaipur, India</p>`
+<p><a href="${SITE}/booking">Book a 30-minute problem call</a> · <a href="mailto:${studio.EMAIL}">${studio.EMAIL}</a> · WhatsApp +91 63506 66858 · Jaipur, India</p>`
 
 const pages = []
 pages.push({ path: '/', title: HOME_TITLE, description: HOME_DESC, image: '/og/home.png', ld: [organization, website, faqPage], html: homeNoscript, priority: '1.0', changefreq: 'weekly' })
 pages.push({
-  path: '/call', title: 'Book a 30-minute problem call', description: 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.', image: '/og/call.png', priority: '0.9',
-  ld: [crumbs([['Home', '/'], ['Book a call', '/call']])],
+  path: '/booking', title: 'Book a 30-minute problem call', description: 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.', image: '/og/booking.png', priority: '0.9',
+  ld: [crumbs([['Home', '/'], ['Book a call', '/booking']])],
   html: '<h1>Book a 30-minute problem call</h1><p>Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step. After the call we find the problems, propose solutions, your team finalises the plan, and we implement and deliver.</p>',
 })
 pages.push({
@@ -80,8 +82,8 @@ pages.push({
   html: '<h1>Where do your hours go?</h1><p>Five places to check for lost time: re-typing the same data, chasing people, looking for things, waiting on one person, and reports built by hand.</p>',
 })
 pages.push({
-  path: '/case-studies/custom-admin', title: 'Case study: Built around how the team works', description: 'Why we chose a custom admin for one team’s editing and visitor journey data, and what that choice involves.', image: '/og/case.png', type: 'article', priority: '0.8',
-  ld: [crumbs([['Home', '/'], ['Case study', '/case-studies/custom-admin']])],
+  path: '/case-study', title: 'Case study: Built around how the team works', description: 'Why we chose a custom admin for one team’s editing and visitor journey data, and what that choice involves.', image: '/og/case.png', type: 'article', priority: '0.8',
+  ld: [crumbs([['Home', '/'], ['Case study', '/case-study']])],
   html: '<h1>Built around how the team works</h1><p>Why we chose a custom admin for one team’s editing and visitor journey data, and what that choice involves.</p>',
 })
 pages.push({
@@ -170,9 +172,9 @@ const llms = `# ${BRAND}
 
 ## Pages
 - [Home](${SITE}/): what we build, how a project works, pricing and FAQ
-- [Book a 30-minute problem call](${SITE}/call): the first step, free
+- [Book a 30-minute problem call](${SITE}/booking): the first step, free
 - [Free checklist: where do your hours go?](${SITE}/checklist): five places to find lost time
-- [Case study: built around how the team works](${SITE}/case-studies/custom-admin): why a custom admin won for one team
+- [Case study: built around how the team works](${SITE}/case-study): why a custom admin won for one team
 - [Insights](${SITE}/blog): articles on AI, design and business problem solving
 
 ## Articles
@@ -193,7 +195,7 @@ ${WEBSITES.map(w => `- [${w.title}](${SITE}/work/site/${w.slug}): ${w.category},
 `
 writeFileSync(join(DIST, 'llms.txt'), llms)
 
-const llmsFull = `# ${BRAND}: full text\n\n${HOME_DESC}\n\n## Frequently asked questions\n\n${home.FAQ.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}\n\n## Articles\n\n${posts
+const llmsFull = `# ${BRAND}: full text\n\n${HOME_DESC}\n\nFacts: ${home.FACTS.map(f => `${f.v} ${f.l}`).join('; ')}.\n\n## Frequently asked questions\n\n${home.FAQ.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}\n\n## Articles\n\n${posts
   .map(p => `### ${p.title}\nURL: ${SITE}/blog/${p.slug}\nPublished: ${p.date}\nCategory: ${p.category}\n\n${mdToText(p.body)}`)
   .join('\n\n---\n\n')}\n`
 writeFileSync(join(DIST, 'llms-full.txt'), llmsFull)

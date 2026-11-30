@@ -45,4 +45,4 @@ Pick one repetitive job and answer three questions. What goes in: a form with fi
 
 If the input is structured and the rule is clear, use traditional automation and stop there. If the input is messy but a mistake is cheap, add AI for that one step. If a mistake is expensive, let AI draft and keep a person in charge of sending.
 
-Most businesses end up with a small number of each: a handful of reliable rules, plus one or two narrow AI steps where the input is genuinely messy. If you want help working out which is which for your business, [book a 30-minute problem call](/call).
+Most businesses end up with a small number of each: a handful of reliable rules, plus one or two narrow AI steps where the input is genuinely messy. If you want help working out which is which for your business, [book a 30-minute problem call](/booking).

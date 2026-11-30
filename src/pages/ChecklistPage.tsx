@@ -113,7 +113,7 @@ export default function ChecklistPage() {
               <p className="muted">That is the time a fix could give back. The cheapest fix is often not new software.</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
-              <Link to="/call" className="btn btn--primary">Talk it through in 30 minutes</Link>
+              <Link to="/booking" className="btn btn--primary">Talk it through in 30 minutes</Link>
             </div>
           </div>
         </div>

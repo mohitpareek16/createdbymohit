@@ -1,8 +1,7 @@
 export const EMAIL = 'hello@createdbymohit.com'
 export const WHATSAPP_NUMBER = '916350666858'
-export const WEB3FORMS_KEY = ''
 // Paste the public link to your Cal.com (or Calendly) event, e.g. https://cal.com/your-name/30min
-// The booking section on the homepage and /call then shows the live calendar.
+// The booking section on the homepage and /booking then shows the live calendar.
 export const CALENDAR_URL = ''
 
 export function whatsappLink(message = "Hi, I'd like to talk about a problem in my business.") {
@@ -61,7 +60,7 @@ export const SUPPORTING_SLUGS = ['ops-kontentmedia', 'kontentmedia', 'growumedia
 
 export const CREDIBILITY = [
   { v: '31', l: 'websites and products shipped' },
-  { v: '40K+', l: 'people following on Instagram' },
+  { v: '50K+', l: 'people following across LinkedIn, Instagram, Facebook, Threads and X' },
   { v: '2 + 1', l: 'workshops and a live session' },
   { v: 'Host', l: 'and guest on design podcasts' },
 ]
