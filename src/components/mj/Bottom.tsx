@@ -16,21 +16,22 @@ export function Work() {
   return (
     <section className="sec" id="work" aria-labelledby="work-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
       <div className="cw">
-        <div className="rv" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="work-h" className="h2">Real work, <span className="serif">live today.</span></h2>
+        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
+          <h2 id="work-h" className="h2">Real work, live today.</h2>
           <p className="sub">{all.length} websites and products for founders, brands and teams in India and abroad. A few of them:</p>
         </div>
-        <div className="cc rv" id="cc">
+        <div className="cc" id="cc">
           {items.map((p, i) => (
             <div key={p.slug} className={`cc__card${on === i ? ' is-on' : ''}`} role="button" tabIndex={0} aria-expanded={on === i} aria-label={`${p.title}, ${p.category}`}
-              onClick={() => setOn(i)} onMouseEnter={() => setOn(i)} onKeyDown={act(i)} style={{ background: p.gradient }}>
+              onClick={() => setOn(i)} onMouseEnter={() => setOn(i)} onKeyDown={act(i)}>
+              <span className="cc__swatch" style={{ background: p.accentColor }} aria-hidden />
               <div className="cc__vis">{p.image && <img src={p.image} alt={`${p.title} website`} loading="lazy" />}</div>
               <div className="cc__name"><span>{p.title}</span></div>
               <span className="cc__big" aria-hidden>{p.title}</span>
               <div className="cc__info">
-                <span style={{ fontSize: 13, color: '#9FB19C' }}>{p.category}, {p.year}</span>
+                <span style={{ fontSize: 13, color: 'rgba(238,243,236,.8)' }}>{p.category}, {p.year}</span>
                 <dl><div><dt>Problem</dt><dd>{p.description}</dd></div><div><dt>Fix</dt><dd>{p.what}</dd></div></dl>
-                <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={on === i ? 0 : -1}>Visit site ↗</a>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={on === i ? 0 : -1}>Visit the site</a>
               </div>
             </div>
           ))}
@@ -39,7 +40,7 @@ export function Work() {
             <div className="cc__name"><span>Your business next</span></div>
             <div className="cc__info">
               <h3 style={{ fontSize: 'clamp(28px, 3vw, 44px)', color: 'var(--acc-ink)' }}>Your business next.</h3>
-              <a href="#contact" style={{ color: 'var(--acc-ink)' }} tabIndex={on === items.length ? 0 : -1}>Tell me your problem →</a>
+              <a href="#contact" style={{ color: 'var(--acc-ink)' }} tabIndex={on === items.length ? 0 : -1}>Tell me your problem</a>
             </div>
           </div>
         </div>
@@ -110,11 +111,11 @@ export function Pricing() {
   return (
     <section className="sec" id="pricing" aria-labelledby="price-h">
       <div className="cw">
-        <div className="rv" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="price-h" className="h2">Clear prices, <span className="serif">before we build.</span></h2>
+        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
+          <h2 id="price-h" className="h2">Clear prices, before we build.</h2>
           <p className="sub">Most projects start from ₹1 lakh. The final price depends on what we build and how fast you need it.</p>
         </div>
-        <div className="price rv">
+        <div className="price">
           <div>
             <div className="seg2" role="tablist" aria-label="Pricing">
               <button role="tab" aria-selected={tab === 'custom'} onClick={() => setTab('custom')}>Custom project</button>
@@ -131,13 +132,13 @@ export function Pricing() {
                   <div className="seg2" role="group" aria-label="Speed">{SPEEDS.map(s => <button key={s} type="button" aria-selected={speed === s} aria-pressed={speed === s} onClick={() => setSpeed(s)}>{s}</button>)}</div>
                 </div>
                 <label className="field2"><span>What should it do? (optional)</span><textarea rows={3} value={req} onChange={e => setReq(e.target.value)} placeholder="Bookings on WhatsApp, a dashboard for daily sales…" /></label>
-                <button type="button" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => setModal(true)}>Start the project <span className="arr">→</span></button>
+                <button type="button" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => setModal(true)}>Start the project</button>
               </div>
             ) : (
               <div style={{ display: 'grid', gap: 20, marginTop: 28 }}>
                 <p className="amt" style={{ fontSize: 'clamp(40px, 4.4vw, 64px)' }}>Start with a call.</p>
                 <p className="sub">Not sure what you need yet? In 30 minutes we look at how the work moves today and I suggest the next step, even if it is “don’t build anything yet”.</p>
-                <Link to="/call" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call <span className="arr">→</span></Link>
+                <Link to="/call" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call</Link>
               </div>
             )}
           </div>
@@ -159,8 +160,8 @@ export function Faq() {
   return (
     <section className="sec" id="faq" aria-labelledby="faq-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
       <div className="cw faq2">
-        <div className="rv">
-          <h2 id="faq-h" className="h2">Questions, <span className="serif">answered.</span></h2>
+        <div className="sec-head">
+          <h2 id="faq-h" className="h2">Questions, answered.</h2>
           <div className="card ask">
             <h3>Ask on WhatsApp</h3>
             <textarea aria-label="Your question" id="askq" rows={3} value={q} onChange={e => setQ(e.target.value)} placeholder="Can you connect our booking form to WhatsApp?"
@@ -168,7 +169,7 @@ export function Faq() {
             <button type="button" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => openWA(q ? `Hi Mohit, a question: ${q}` : 'Hi Mohit, I have a question.')}>Ask on WhatsApp</button>
           </div>
         </div>
-        <div id="faqlist" className="rv" style={{ borderTop: '1px solid var(--line)' }}>
+        <div id="faqlist" className="sec-head" style={{ borderTop: '1px solid var(--line)' }}>
           {FAQ.map((f, i) => (
             <div key={f.q} className={`faqi${open === i ? ' is-open' : ''}`}>
               <button type="button" aria-expanded={open === i} aria-controls={`fa-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
@@ -227,18 +228,18 @@ export function Intake() {
   const Nav2 = ({ next, ok = true }: { next?: boolean; ok?: boolean }) => (
     <div className="pane__nav">
       {step > 0 ? <button type="button" className="btn" onClick={() => setStep(step - 1)}>Back</button> : <span />}
-      {next && <button type="button" className="btn btn--primary" disabled={!ok} onClick={() => setStep(step + 1)}>Next <span className="arr">→</span></button>}
+      {next && <button type="button" className="btn btn--primary" disabled={!ok} onClick={() => setStep(step + 1)}>Next</button>}
     </div>
   )
 
   return (
     <section className="sec" id="contact" aria-labelledby="contact-h">
       <div className="cw">
-        <div className="rv" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="contact-h" className="h2">Tell me your problem. <span className="serif">I’ll take it from there.</span></h2>
+        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
+          <h2 id="contact-h" className="h2">Tell me your problem. I’ll take it from there.</h2>
           <p className="sub">Four quick questions. It ends in WhatsApp, and I reply within one business day.</p>
         </div>
-        <div className="intake rv" id="form">
+        <div className="intake" id="form">
           <div className="prog" aria-hidden>{[0, 1, 2, 3].map(i => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
           <p className="cap" style={{ marginBottom: 12 }}>Step {step + 1} of 4</p>
           {step === 0 && (
@@ -274,7 +275,7 @@ export function Intake() {
               </div>
               <div className="pane__nav">
                 <button type="button" className="btn" onClick={() => setStep(2)}>Back</button>
-                <button type="submit" className="btn btn--primary">Send on WhatsApp <span className="arr">→</span></button>
+                <button type="submit" className="btn btn--primary">Send on WhatsApp</button>
               </div>
               {sent && (
                 <div role="status" className="card" style={{ padding: 20, display: 'grid', gap: 10 }}>

@@ -11,9 +11,9 @@ const TABS = [
 ]
 
 function useTheme() {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'))
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'))
   useEffect(() => {
-    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light')
+    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark')
     else document.documentElement.removeAttribute('data-theme')
     try { localStorage.setItem('cbm-theme', theme) } catch { /* private mode */ }
     window.dispatchEvent(new Event('cbm:theme'))

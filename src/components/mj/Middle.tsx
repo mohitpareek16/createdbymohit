@@ -28,11 +28,11 @@ export function Bento() {
   return (
     <section className="sec" id="fix" aria-labelledby="fix-h" style={{ borderTop: '1px solid var(--line)' }}>
       <div className="cw">
-        <div className="rv" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="fix-h" className="h2">Pick your business. <span className="serif">See your fix.</span></h2>
+        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
+          <h2 id="fix-h" className="h2">Pick your business. See your fix.</h2>
           <p className="sub">Every business loses time in its own way. Here is what that usually looks like, and what I build for it.</p>
         </div>
-        <div className="seg2 rv" role="tablist" aria-label="Business type" onKeyDown={onKey} style={{ marginTop: 32 }}>
+        <div className="seg2" role="tablist" aria-label="Business type" onKeyDown={onKey} style={{ marginTop: 32 }}>
           {INDUSTRIES.map((x, i) => (
             <button key={x.key} ref={el => { tabs.current[i] = el }} role="tab" id={`tab-${x.key}`} aria-selected={i === idx} aria-controls="bento" tabIndex={i === idx ? 0 : -1} onClick={() => go(i)}>{x.label}</button>
           ))}
@@ -47,20 +47,20 @@ export function Bento() {
           </div>
           <div className="card">
             <p className="cap">What you get</p>
-            <ul>{d.builds.map((b, i) => <li key={b} className="tick morph" style={{ transitionDelay: `${i * 60}ms` }}>{b}</li>)}</ul>
+            <ul>{d.builds.map((b, i) => <li key={b} className="tick morph">{b}</li>)}</ul>
           </div>
           <div className="card" style={{ display: 'grid', gap: 10, alignContent: 'start' }}>
             <p className="cap">Example screen</p>
             {d.mock.map((m, i) => (
-              <div key={m.a} className="mockrow morph" style={{ transitionDelay: `${i * 70}ms` }}><span><b>{m.a}</b><small>{m.b}</small></span><em>{m.tag}</em></div>
+              <div key={m.a} className="mockrow morph"><span><b>{m.a}</b><small>{m.b}</small></span><em>{m.tag}</em></div>
             ))}
           </div>
           <div className="card">
             <p className="cap">Works with what you use</p>
-            <div className="tools">{d.tools.map(t => <span key={t} className="morph">{t}</span>)}</div>
+            <p className="tools morph">{d.tools.join(', ')}</p>
           </div>
           <button type="button" className="card bento__cta" onClick={() => pickChip('business', d.label)}>
-            <h3>Fix this for my {SHORT[d.key] ?? 'business'} <span aria-hidden>→</span></h3>
+            <h3>Fix this for my {SHORT[d.key] ?? 'business'}</h3>
             <span>Tell me your problem. It takes two minutes.</span>
           </button>
         </div>
@@ -82,7 +82,7 @@ function Pipeline() {
     return () => window.clearTimeout(t)
   }, [])
   return (
-    <div className="card pipe rv">
+    <div className="pipe">
       <h3>Example: an enquiry that moves on its own</h3>
       <p className="sub" style={{ marginTop: 8 }}>A new lead gets a reply, books a visit and is followed up, without anyone remembering to do it.</p>
       <div className="pipe__cols" aria-hidden>
@@ -101,20 +101,19 @@ export function Services() {
   return (
     <section className="sec" id="services" aria-labelledby="svc-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
       <div className="cw">
-        <div className="rv" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="svc-h" className="h2">Three things I build, <span className="serif">done properly.</span></h2>
+        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
+          <h2 id="svc-h" className="h2">Three things I build, done properly.</h2>
           <p className="sub">Always the smallest thing that fixes the problem. Sometimes that is a website, sometimes a tool, sometimes a few automations.</p>
         </div>
-        <div className="svc">
-          {SERVICES.map((s, i) => (
-            <div key={s.n} className="card rv" style={{ transitionDelay: `${i * 100}ms` }}>
-              <span className="num">{s.n}</span>
+        <ul className="svc">
+          {SERVICES.map(s => (
+            <li key={s.n}>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
-            </div>
+            </li>
           ))}
-          <Pipeline />
-        </div>
+        </ul>
+        <Pipeline />
       </div>
     </section>
   )
@@ -188,15 +187,15 @@ export function Steps() {
   return (
     <section className="sec" id="how" aria-labelledby="how-h">
       <div className="cw">
-        <div className="rv" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="how-h" className="h2">How it works. <span className="serif">No surprises.</span></h2>
+        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
+          <h2 id="how-h" className="h2">How it works. No surprises.</h2>
           <p className="sub">Four steps from “something keeps going wrong” to “that’s fixed”. You see the price before anything is built.</p>
         </div>
         <div className="stack" id="stack" ref={ref}>
           {STEPS.map((s, i) => (
             <article key={s.t} className={`step${s.acc ? ' step--acc' : ''}`}>
               <div>
-                <span className="step__n">0{i + 1}</span>
+                <span className="step__n">Step {i + 1} of 4</span>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
               </div>
