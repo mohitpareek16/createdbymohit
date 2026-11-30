@@ -74,7 +74,7 @@ export default function CaseCustomAdmin() {
 
           <aside className="case-cta">
             <h2>Not sure which way your team should go?</h2>
-            <p className="muted">Tell me how the work moves today. I’ll tell you honestly whether to build, buy or change the process.</p>
+            <p className="muted">Tell us how the work moves today. We’ll tell you honestly whether to build, buy or change the process.</p>
             <Link to="/call" className="btn btn--primary">Book a 30-minute problem call</Link>
           </aside>
         </div>

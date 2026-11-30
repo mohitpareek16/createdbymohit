@@ -1,0 +1,201 @@
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { SITE, esc, loadTs, loadPosts, mdToHtml, mdToText, rfc822 } from './lib/content.mjs'
+
+const DIST = 'dist'
+const template = readFileSync(join(DIST, 'index.html'), 'utf8')
+const posts = loadPosts()
+const { WEBSITES } = await loadTs('src/data/websites.ts')
+const home = await loadTs('src/data/home.ts')
+const studio = await loadTs('src/data/studio.ts')
+
+const today = new Date().toISOString().slice(0, 10)
+const BRAND = 'CreatedByMohit'
+const HOME_TITLE = 'CreatedByMohit: we find what slows your business down and build the fix'
+const HOME_DESC = 'A small team of designers and builders in Jaipur. We find what slows your business down and build the fix: websites, tools and automations. Book a free 30-minute problem call. Projects from ₹1 lakh.'
+
+const ORG_ID = `${SITE}/#studio`
+const organization = {
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': ORG_ID,
+  name: BRAND,
+  url: SITE,
+  logo: `${SITE}/og/home.png`,
+  image: `${SITE}/og/home.png`,
+  email: studio.EMAIL,
+  telephone: '+916350666858',
+  description: HOME_DESC,
+  priceRange: '₹1,00,000+',
+  areaServed: ['India', 'Worldwide'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' },
+  founder: { '@type': 'Person', name: 'Mohit Pareek', url: studio.SOCIALS.find(s => s.label === 'LinkedIn')?.href },
+  sameAs: studio.SOCIALS.map(s => s.href),
+  knowsAbout: ['Business process automation', 'Workflow automation', 'AI automation for businesses', 'Custom business software', 'Website design and development', 'UI/UX design'],
+  makesOffer: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Websites that bring enquiries' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Internal tools and dashboards' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Automation and AI for repetitive work' } },
+  ],
+}
+const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE, name: BRAND, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' }
+const faqPage = {
+  '@type': 'FAQPage',
+  mainEntity: home.FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}
+const crumbs = items => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
+})
+
+const ul = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
+const homeNoscript = `
+<h1>${esc(BRAND)}: find the problem, build the fix</h1>
+<p>${esc(HOME_DESC)}</p>
+<h2>What we build</h2>
+${ul(home.SERVICES.map(s => `<strong>${esc(s.t)}</strong>: ${esc(s.d)}`))}
+<h2>What changes when it is fixed</h2>
+${ul(home.IMPACT.map(s => `<strong>${esc(s.t)}</strong>: ${esc(s.d)}`))}
+<h2>Businesses we have built for</h2>
+<p>${WEBSITES.map(w => `<a href="${esc(w.url)}">${esc(w.title)}</a>`).join(', ')}.</p>
+<h2>How a project works</h2>
+<ol><li>Tell us what keeps going wrong, on a 30-minute problem call.</li><li>We find the real problems.</li><li>You choose from two or three options, each with a price and a date.</li><li>We build it, deliver it and train your team.</li></ol>
+<h2>Pricing</h2>
+<p>Most projects start from ₹1 lakh. You see the price before anything is built.</p>
+<h2>Questions</h2>
+${home.FAQ.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
+<h2>Articles</h2>
+${ul(posts.map(p => `<a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a>: ${esc(p.description)}`))}
+<p><a href="${SITE}/call">Book a 30-minute problem call</a> · <a href="mailto:${studio.EMAIL}">${studio.EMAIL}</a> · WhatsApp +91 63506 66858 · Jaipur, India</p>`
+
+const pages = []
+pages.push({ path: '/', title: HOME_TITLE, description: HOME_DESC, image: '/og/home.png', ld: [organization, website, faqPage], html: homeNoscript, priority: '1.0', changefreq: 'weekly' })
+pages.push({
+  path: '/call', title: 'Book a 30-minute problem call', description: 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.', image: '/og/call.png', priority: '0.9',
+  ld: [crumbs([['Home', '/'], ['Book a call', '/call']])],
+  html: '<h1>Book a 30-minute problem call</h1><p>Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step. After the call we find the problems, propose solutions, your team finalises the plan, and we implement and deliver.</p>',
+})
+pages.push({
+  path: '/checklist', title: 'Free checklist: Where do your hours go?', description: 'Five places to check for lost time, before you hire or buy new software.', image: '/og/checklist.png', priority: '0.8',
+  ld: [crumbs([['Home', '/'], ['Checklist', '/checklist']])],
+  html: '<h1>Where do your hours go?</h1><p>Five places to check for lost time: re-typing the same data, chasing people, looking for things, waiting on one person, and reports built by hand.</p>',
+})
+pages.push({
+  path: '/case-studies/custom-admin', title: 'Case study: Built around how the team works', description: 'Why we chose a custom admin for one team’s editing and visitor journey data, and what that choice involves.', image: '/og/case.png', type: 'article', priority: '0.8',
+  ld: [crumbs([['Home', '/'], ['Case study', '/case-studies/custom-admin']])],
+  html: '<h1>Built around how the team works</h1><p>Why we chose a custom admin for one team’s editing and visitor journey data, and what that choice involves.</p>',
+})
+pages.push({
+  path: '/blog', title: 'Insights: AI, design and business problem solving', description: 'Practical articles on AI automation, digital product design and fixing the operational problems that slow growing businesses down.', image: '/og/home.png', priority: '0.8', changefreq: 'weekly',
+  ld: [crumbs([['Home', '/'], ['Insights', '/blog']]), { '@type': 'CollectionPage', name: 'Insights', url: `${SITE}/blog`, hasPart: posts.map(p => ({ '@type': 'Article', headline: p.title, url: `${SITE}/blog/${p.slug}` })) }],
+  html: `<h1>Insights</h1>${ul(posts.map(p => `<a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a>: ${esc(p.description)}`))}`,
+})
+for (const p of posts) {
+  const image = p.cover || '/og/home.png'
+  const url = `${SITE}/blog/${p.slug}`
+  pages.push({
+    path: `/blog/${p.slug}`, title: p.title, description: p.description, image, type: 'article', priority: '0.8', lastmod: p.date,
+    ld: [
+      {
+        '@type': 'Article', headline: p.title, description: p.description, articleSection: p.category, inLanguage: 'en-IN',
+        datePublished: p.date, dateModified: p.date, image: SITE + image, mainEntityOfPage: url, url,
+        author: { '@type': 'Person', name: 'Mohit Pareek', url: studio.SOCIALS.find(s => s.label === 'LinkedIn')?.href },
+        publisher: { '@id': ORG_ID },
+      },
+      crumbs([['Home', '/'], ['Insights', '/blog'], [p.title, `/blog/${p.slug}`]]),
+    ],
+    html: `<article><h1>${esc(p.title)}</h1><p><em>${esc(p.description)}</em></p>${mdToHtml(p.body)}</article>`,
+  })
+}
+for (const w of WEBSITES) {
+  pages.push({
+    path: `/work/site/${w.slug}`, title: `${w.title}: ${w.category}`, description: `${w.description} ${w.what}`.slice(0, 300), image: '/og/home.png', priority: '0.5',
+    ld: [crumbs([['Home', '/'], ['Work', '/#work'], [w.title, `/work/site/${w.slug}`]])],
+    html: `<h1>${esc(w.title)}</h1><p>${esc(w.description)}</p><p>${esc(w.what)}</p><p><a href="${esc(w.url)}">Visit ${esc(w.domain)}</a></p>`,
+  })
+}
+
+const rssHref = '<link rel="alternate" type="application/rss+xml" title="CreatedByMohit insights" href="/rss.xml" />'
+
+function render(pg) {
+  const url = SITE + (pg.path === '/' ? '/' : pg.path)
+  const title = pg.path === '/' ? pg.title : `${pg.title} | ${BRAND}`
+  const image = SITE + pg.image
+  const set = (html, re, val) => (re.test(html) ? html.replace(re, val) : html.replace('</head>', `${val}\n</head>`))
+  let out = template
+  out = set(out, /<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+  out = set(out, /<meta name="description" content="[^"]*" ?\/?>/, `<meta name="description" content="${esc(pg.description)}" />`)
+  out = set(out, /<link rel="canonical" href="[^"]*" ?\/?>/, `<link rel="canonical" href="${url}" />`)
+  out = set(out, /<meta property="og:type" content="[^"]*" ?\/?>/, `<meta property="og:type" content="${pg.type ?? 'website'}" />`)
+  out = set(out, /<meta property="og:title" content="[^"]*" ?\/?>/, `<meta property="og:title" content="${esc(pg.title)}" />`)
+  out = set(out, /<meta property="og:description" content="[^"]*" ?\/?>/, `<meta property="og:description" content="${esc(pg.description)}" />`)
+  out = set(out, /<meta property="og:url" content="[^"]*" ?\/?>/, `<meta property="og:url" content="${url}" />`)
+  out = set(out, /<meta property="og:image" content="[^"]*" ?\/?>/, `<meta property="og:image" content="${image}" />`)
+  out = set(out, /<meta name="twitter:card" content="[^"]*" ?\/?>/, '<meta name="twitter:card" content="summary_large_image" />')
+  const extra = [
+    `<meta property="og:site_name" content="${BRAND}" />`,
+    `<meta property="og:locale" content="en_IN" />`,
+    `<meta name="twitter:title" content="${esc(pg.title)}" />`,
+    `<meta name="twitter:description" content="${esc(pg.description)}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />',
+    rssHref,
+    `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': pg.ld })}</script>`,
+  ].join('\n')
+  out = out.replace('</head>', `${extra}\n</head>`)
+  out = out.replace('<div id="root"></div>', `<div id="root"></div>\n<noscript><main>${pg.html}</main></noscript>`)
+  return out
+}
+
+for (const pg of pages) {
+  if (pg.path === '/') continue
+  const dir = join(DIST, pg.path)
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'index.html'), render(pg))
+}
+writeFileSync(join(DIST, 'index.html'), render(pages[0]))
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+  .map(p => `  <url>\n    <loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${p.lastmod ?? today}</lastmod>\n    <changefreq>${p.changefreq ?? 'monthly'}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`)
+  .join('\n')}\n</urlset>\n`
+writeFileSync(join(DIST, 'sitemap.xml'), sitemap)
+
+const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>${BRAND} insights</title>\n<link>${SITE}/blog</link>\n<atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />\n<description>Practical articles on AI automation, design and fixing the operational problems that slow businesses down.</description>\n<language>en-in</language>\n${posts
+  .map(p => `<item>\n<title>${esc(p.title)}</title>\n<link>${SITE}/blog/${p.slug}</link>\n<guid>${SITE}/blog/${p.slug}</guid>\n<pubDate>${rfc822(p.date)}</pubDate>\n<category>${esc(p.category)}</category>\n<description>${esc(p.description)}</description>\n</item>`)
+  .join('\n')}\n</channel>\n</rss>\n`
+writeFileSync(join(DIST, 'rss.xml'), rss)
+
+const llms = `# ${BRAND}
+
+> A small team of designers and builders in Jaipur, India. We find what slows a business down and build the fix: websites, internal tools and automations. Free 30-minute problem call. Projects start from ₹1 lakh. Everything we build is owned by the client.
+
+## Pages
+- [Home](${SITE}/): what we build, how a project works, pricing and FAQ
+- [Book a 30-minute problem call](${SITE}/call): the first step, free
+- [Free checklist: where do your hours go?](${SITE}/checklist): five places to find lost time
+- [Case study: built around how the team works](${SITE}/case-studies/custom-admin): why a custom admin won for one team
+- [Insights](${SITE}/blog): articles on AI, design and business problem solving
+
+## Articles
+${posts.map(p => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).join('\n')}
+
+## Work
+${WEBSITES.map(w => `- [${w.title}](${SITE}/work/site/${w.slug}): ${w.category}, ${w.industry}, ${w.year}`).join('\n')}
+
+## Contact
+- Email: ${studio.EMAIL}
+- WhatsApp: +91 63506 66858
+- Location: Jaipur, Rajasthan, India
+
+## Optional
+- [Full text of every article](${SITE}/llms-full.txt)
+- [Sitemap](${SITE}/sitemap.xml)
+- [RSS](${SITE}/rss.xml)
+`
+writeFileSync(join(DIST, 'llms.txt'), llms)
+
+const llmsFull = `# ${BRAND}: full text\n\n${HOME_DESC}\n\n## Frequently asked questions\n\n${home.FAQ.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}\n\n## Articles\n\n${posts
+  .map(p => `### ${p.title}\nURL: ${SITE}/blog/${p.slug}\nPublished: ${p.date}\nCategory: ${p.category}\n\n${mdToText(p.body)}`)
+  .join('\n\n---\n\n')}\n`
+writeFileSync(join(DIST, 'llms-full.txt'), llmsFull)
+
+console.log(`seo build: ${pages.length} pages, ${posts.length} articles, sitemap, rss, llms.txt`)

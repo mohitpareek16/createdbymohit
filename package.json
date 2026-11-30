@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/prerender-meta.mjs",
-    "preview": "vite preview"
+    "build": "tsc && vite build && node scripts/build-seo.mjs",
+    "preview": "vite preview",
+    "blog:check": "node scripts/check-posts.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.0.8",

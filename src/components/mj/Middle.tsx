@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { INDUSTRIES, SERVICES, PIPE } from '../../data/home'
+import { INDUSTRIES, SERVICES } from '../../data/home'
 import { pickChip } from '../../lib/pick'
 
 const SHORT: Record<string, string> = { cafe: 'cafe', realestate: 'property business', retail: 'shop', agency: 'agency' }
@@ -30,7 +30,7 @@ export function Bento() {
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
           <h2 id="fix-h" className="h2">Pick your business. See your fix.</h2>
-          <p className="sub">Every business loses time in its own way. Here is what that usually looks like, and what I build for it.</p>
+          <p className="sub">Every business loses time in its own way. Here is what that usually looks like, and what we build for it.</p>
         </div>
         <div className="seg2" role="tablist" aria-label="Business type" onKeyDown={onKey} style={{ marginTop: 32 }}>
           {INDUSTRIES.map((x, i) => (
@@ -61,39 +61,11 @@ export function Bento() {
           </div>
           <button type="button" className="card bento__cta" onClick={() => pickChip('business', d.label)}>
             <h3>Fix this for my {SHORT[d.key] ?? 'business'}</h3>
-            <span>Tell me your problem. It takes two minutes.</span>
+            <span>Tell us your problem. It takes two minutes.</span>
           </button>
         </div>
       </div>
     </section>
-  )
-}
-
-function Pipeline() {
-  const [pos, setPos] = useState(0)
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setPos(PIPE.length - 1); return }
-    let t: number
-    const step = (p: number) => {
-      setPos(p)
-      t = window.setTimeout(() => step(p === PIPE.length - 1 ? 0 : p + 1), p === PIPE.length - 1 ? 2500 : 1100)
-    }
-    step(0)
-    return () => window.clearTimeout(t)
-  }, [])
-  return (
-    <div className="pipe">
-      <h3>Example: an enquiry that moves on its own</h3>
-      <p className="sub" style={{ marginTop: 8 }}>A new lead gets a reply, books a visit and is followed up, without anyone remembering to do it.</p>
-      <div className="pipe__cols" aria-hidden>
-        {PIPE.map((c, i) => (
-          <div key={c} className="pipe__col">
-            <span>{c}</span>
-            {pos === i && <div className="lead-pill" key={`${i}-${pos}`}><i>R</i><span>Riya, 2 BHK</span></div>}
-          </div>
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -102,7 +74,7 @@ export function Services() {
     <section className="sec" id="services" aria-labelledby="svc-h" style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="svc-h" className="h2">Three things I build, done properly.</h2>
+          <h2 id="svc-h" className="h2">Three things we build, done properly.</h2>
           <p className="sub">Always the smallest thing that fixes the problem. Sometimes that is a website, sometimes a tool, sometimes a few automations.</p>
         </div>
         <ul className="svc">
@@ -113,7 +85,6 @@ export function Services() {
             </li>
           ))}
         </ul>
-        <Pipeline />
       </div>
     </section>
   )
@@ -121,7 +92,7 @@ export function Services() {
 
 const STEPS = [
   {
-    t: 'Tell me what keeps going wrong',
+    t: 'Tell us what keeps going wrong',
     d: 'Book a 30-minute problem call or send a WhatsApp. No technical words needed, just how the work moves today.',
     vis: (
       <div className="vis" aria-hidden>
@@ -133,8 +104,8 @@ const STEPS = [
     ),
   },
   {
-    t: 'I find the real problems',
-    d: 'I map where time, money or customers are lost, and separate the causes from the symptoms.',
+    t: 'We find the real problems',
+    d: 'We map where time, money or customers are lost, and separate the causes from the symptoms.',
     vis: (
       <div className="vis" aria-hidden>
         <span className="cap">Example findings</span>
@@ -157,7 +128,7 @@ const STEPS = [
     ),
   },
   {
-    t: 'I build it and deliver',
+    t: 'We build it and deliver',
     d: 'Design, build, testing and launch, then handover and training for your team. You own everything.',
     acc: true,
     vis: <div className="done" aria-hidden>Problem fixed.</div>,

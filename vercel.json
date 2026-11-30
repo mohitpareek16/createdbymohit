@@ -14,26 +14,6 @@
   ],
   "rewrites": [
     {
-      "source": "/call",
-      "destination": "/call/index.html"
-    },
-    {
-      "source": "/checklist",
-      "destination": "/checklist/index.html"
-    },
-    {
-      "source": "/case-studies/custom-admin",
-      "destination": "/case-studies/custom-admin/index.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog/index.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/blog/:slug/index.html"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

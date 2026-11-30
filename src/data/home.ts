@@ -1,8 +1,16 @@
-export const STATS = [
+export const FACTS = [
   { v: '31', l: 'websites and products shipped' },
-  { v: '40K+', l: 'people follow my work on Instagram' },
+  { v: '40K+', l: 'people follow our work on Instagram' },
   { v: '2–3', l: 'options for every problem' },
   { v: '₹1L+', l: 'where projects start' },
+]
+
+export const IMPACT = [
+  { t: 'Every enquiry gets answered', d: 'Calls, WhatsApp, portals and ads land in one list, and each one gets a first reply in minutes instead of the next morning.' },
+  { t: 'The work stops depending on one person', d: 'The steps the owner keeps in their head become a system the whole team can run.' },
+  { t: 'Numbers without the spreadsheet', d: 'Sales, leads and follow-ups on one screen that updates itself.' },
+  { t: 'Hours come back', d: 'Re-typing, chasing and reporting run on their own, so the team spends its time on the work only people can do.' },
+  { t: 'You stay in control', d: 'You see 2–3 options, each with a price and a date. Nothing starts without your yes, and you own everything we build.' },
 ]
 
 export type Industry = {
@@ -64,13 +72,14 @@ export const SERVICES = [
 export const PIPE = ['New', 'Replied', 'Visit booked', 'Won']
 
 export const FAQ = [
-  { q: 'What kind of businesses do you work with?', a: 'Owner-run businesses and growing teams: cafes, real estate, shops, agencies, education and service businesses. If something keeps going wrong in how the work moves, I can probably help.' },
+  { q: 'Who will we work with?', a: 'A small team of designers and developers in Jaipur, led by Mohit Pareek. You talk to the people who do the work, not to a sales team.' },
+  { q: 'What kind of businesses do you work with?', a: 'Owner-run businesses and growing teams: cafes, real estate, shops, agencies, education and service businesses. If something keeps going wrong in how the work moves, we can probably help.' },
   { q: 'How much does a project cost?', a: 'Most projects start from ₹1 lakh. The final price depends on what we build and how fast you need it. You see the price before anything is built.' },
   { q: 'How long does it take?', a: 'Small fixes take two to three weeks. Bigger tools and websites take four to ten weeks. You get a date in the proposal, before we start.' },
-  { q: 'I’m not technical. Is that a problem?', a: 'No technical words needed. You tell me what goes wrong in your own words. I translate it into the fix and explain every option in plain English.' },
-  { q: 'Who owns what you build?', a: 'You do. The code, the accounts, the data and the domain stay in your name, and I hand over everything at the end.' },
-  { q: 'What if I don’t know what I need?', a: 'That is what the 30-minute problem call is for. We look at how the work moves today, and I suggest the next step, even if it is “don’t build anything yet”.' },
-  { q: 'Do you work outside Jaipur?', a: 'Yes. I work with clients across India and abroad, over WhatsApp and video calls. I reply within one business day.' },
+  { q: 'We’re not technical. Is that a problem?', a: 'No technical words needed. You tell us what goes wrong in your own words. We translate it into the fix and explain every option in plain English.' },
+  { q: 'Who owns what you build?', a: 'You do. The code, the accounts, the data and the domain stay in your name, and we hand over everything at the end.' },
+  { q: 'What if we don’t know what we need?', a: 'That is what the 30-minute problem call is for. We look at how the work moves today and suggest the next step, even if it is “don’t build anything yet”.' },
+  { q: 'Do you work outside Jaipur?', a: 'Yes. We work with clients across India and abroad, over WhatsApp and video calls. We reply within one business day.' },
 ]
 
 export const INCLUDES = [
@@ -87,3 +96,5 @@ export const FEATURED_WORK = ['agrivia', 'ops-kontentmedia', 'kiventures', 'kasb
 export const PROBLEM_CHIPS = ['Missed leads', 'Manual work', 'Billing', 'No clear numbers', 'Team confusion', 'Something else']
 export const BUSINESS_CHIPS = ['Cafe & restaurant', 'Real estate', 'Shop & retail', 'Agency & media', 'Something else']
 export const BUDGET_CHIPS = ['₹1–3 lakh', '₹3–10 lakh', '₹10 lakh+', 'Not sure yet']
+
+export const CALC_DEFAULTS = { enquiries: 120, value: 15000, slow: 40, cold: 40, close: 20, people: 3, hours: 2, rate: 300 }

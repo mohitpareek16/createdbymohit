@@ -5,24 +5,16 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import Notch from '../components/Notch'
 import MobileCTA from '../components/MobileCTA'
-import { Hero, Lift } from '../components/mj/Top'
+import { Hero, Clients, Impact } from '../components/mj/Top'
 import { Bento, Services, Steps } from '../components/mj/Middle'
+import Calculator from '../components/mj/Calculator'
+import Insights from '../components/mj/Insights'
 import { Work, Pricing, Faq, Intake } from '../components/mj/Bottom'
-import { EMAIL, SOCIALS } from '../data/studio'
 import { lenis } from '../lib/lenis'
 import '../home.css'
 
-const TITLE = 'Mohit Pareek: I find what slows your business down and build the fix'
-const DESC = 'Freelance designer and builder in Jaipur. Websites, tools and automations for businesses, from a 30-minute problem call to a working fix. Projects from ₹1 lakh.'
-const URL = 'https://createdbymohit.com/'
-
-const SCHEMA = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'Person', '@id': `${URL}#mohit`, name: 'Mohit Pareek', jobTitle: 'Freelance designer and builder', url: URL, email: EMAIL, image: `${URL}mohit-pareek.jpg`, address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressCountry: 'IN' }, sameAs: SOCIALS.map(s => s.href) },
-    { '@type': 'ProfessionalService', '@id': `${URL}#service`, name: 'CreatedByMohit', url: URL, founder: { '@id': `${URL}#mohit` }, areaServed: 'IN', priceRange: '₹1,00,000+', description: DESC },
-  ],
-}
+const TITLE = 'CreatedByMohit: we find what slows your business down and build the fix'
+const DESC = 'A small team of designers and builders in Jaipur. We find what slows your business down and build the fix: websites, tools and automations. Book a free 30-minute problem call. Projects from ₹1 lakh.'
 
 export default function HomePage() {
   const { hash } = useLocation()
@@ -38,25 +30,23 @@ export default function HomePage() {
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESC} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESC} />
-        <meta property="og:url" content={URL} />
-        <script type="application/ld+json">{JSON.stringify(SCHEMA)}</script>
+        <link rel="canonical" href="https://createdbymohit.com/" />
       </Helmet>
       <Nav />
       <Notch />
       <Hero />
-      <Lift>
-        <Bento />
-        <Services />
-        <Steps />
-        <Work />
-        <Pricing />
-        <Faq />
-        <Intake />
-        <Footer />
-      </Lift>
+      <Clients />
+      <Impact />
+      <Bento />
+      <Calculator />
+      <Services />
+      <Steps />
+      <Work />
+      <Pricing />
+      <Insights />
+      <Faq />
+      <Intake />
+      <Footer />
       <MobileCTA />
     </main>
   )

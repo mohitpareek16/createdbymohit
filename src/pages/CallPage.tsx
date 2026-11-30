@@ -5,14 +5,14 @@ import SEO from '../components/SEO'
 import { CALENDAR_URL, EMAIL, WHATSAPP_NUMBER } from '../data/studio'
 
 const TITLE = 'Book a 30-minute problem call'
-const DESC = 'Tell me what keeps going wrong. We’ll look at how the work moves today and I’ll suggest a next step.'
+const DESC = 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.'
 
 const STEPS = [
-  { t: 'The call', d: '30 minutes. You tell me what keeps going wrong, and we walk through how the work moves today.' },
-  { t: 'Find the problems', d: 'I map where time, money or customers are being lost, and separate the causes from the symptoms.' },
+  { t: 'The call', d: '30 minutes. You tell us what keeps going wrong, and we walk through how the work moves today.' },
+  { t: 'Find the problems', d: 'We map where time, money or customers are being lost, and separate the causes from the symptoms.' },
   { t: 'Propose solutions', d: 'You get a short written proposal: what to change, what to build, what it costs and how long it takes.' },
   { t: 'Your team finalises', d: 'We agree the scope together. Nothing is built until your team is happy with the plan.' },
-  { t: 'Implement and deliver', d: 'I design, build, connect and hand it over working, with your team trained to use it.' },
+  { t: 'Implement and deliver', d: 'We design, build, connect and hand it over working, with your team trained to use it.' },
 ]
 
 const TIMES = ['11:00', '12:30', '15:00', '16:30', '18:00']
@@ -39,7 +39,7 @@ function SlotRequest() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const msg = [
-      `Hi Mohit, I'd like to book a 30-minute problem call.`,
+      `Hi, I'd like to book a 30-minute problem call.`,
       `Preferred slot: ${fmt(days[day])}, ${time} IST`,
       `Name: ${f.get('name')}`,
       `Email: ${f.get('email')}`,
@@ -81,7 +81,7 @@ function SlotRequest() {
         <a className="link" href={`mailto:${EMAIL}?subject=${encodeURIComponent('30-minute problem call')}`}>Or email instead</a>
       </div>
       <p className="form__status" role="status">
-        {sent ? 'Your request is ready in WhatsApp. Send it and I’ll confirm the slot within one working day.' : 'The slot is held once I confirm it on WhatsApp or email.'}
+        {sent ? 'Your request is ready in WhatsApp. Send it and we’ll confirm the slot within one working day.' : 'The slot is held once we confirm it on WhatsApp or email.'}
       </p>
     </form>
   )
