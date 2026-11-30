@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { INDUSTRIES, SERVICES } from '../../data/home'
 import { pickChip } from '../../lib/pick'
 import { workShot } from '../../data/shots'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import Scramble from '../fx/Scramble'
 
 const SHORT: Record<string, string> = { cafe: 'cafe', realestate: 'property business', retail: 'shop', agency: 'agency' }
 
@@ -167,44 +169,31 @@ const STEPS = [
 ]
 
 export function Steps() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const box = ref.current
-    if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const cards = Array.from(box.querySelectorAll<HTMLElement>('.step'))
-    const on = () => {
-      if (window.innerWidth <= 1000) { cards.forEach(c => { c.style.transform = ''; c.style.filter = '' }); return }
-      cards.forEach((c, i) => {
-        const top = c.getBoundingClientRect().top
-        const over = cards.slice(i + 1).filter(n => n.getBoundingClientRect().top - top < 60).length
-        c.style.transform = over ? `scale(${1 - 0.05 * over})` : ''
-        c.style.filter = over ? `brightness(${1 - 0.12 * over})` : ''
-      })
-    }
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
-
+  const sec = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', `-${((STEPS.length - 1) / STEPS.length) * 100}%`])
+  const line = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
   return (
-    <section className="sec" id="how" aria-labelledby="how-h">
-      <div className="cw">
-        <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="how-h" className="h2">How it works. No surprises.</h2>
+    <section ref={sec} className="hs-sec" id="how" aria-labelledby="how-h" style={{ ['--n' as string]: STEPS.length }}>
+      <div className="hs-sticky">
+        <div className="cw hs-head">
+          <h2 id="how-h" className="h2"><Scramble text="How it works. No surprises." /></h2>
           <p className="sub">Four steps from “something keeps going wrong” to “that’s fixed”. You see the price before anything is built.</p>
         </div>
-        <div className="stack" id="stack" ref={ref}>
+        <motion.div className="hs-track" style={{ x }}>
           {STEPS.map((s, i) => (
-            <article key={s.t} className={`step${s.acc ? ' step--acc' : ''}`}>
-              <div>
-                <span className="step__n">Step {i + 1} of 4</span>
+            <article key={s.t} className={`hs-panel${s.acc ? ' hs-panel--acc' : ''}`}>
+              <span className="hs-num" aria-hidden>0{i + 1}</span>
+              <div className="hs-body">
+                <span className="step__n">Step {i + 1} of {STEPS.length}</span>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
               </div>
-              {s.vis}
+              <div className="hs-vis">{s.vis}</div>
             </article>
           ))}
-        </div>
+        </motion.div>
+        <div className="cw"><div className="hs-bar"><motion.i style={{ width: line }} /></div></div>
       </div>
     </section>
   )

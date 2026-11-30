@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getAllWebsites } from '../../data/websites'
 import { FACTS, IMPACT, PIPE } from '../../data/home'
+import Scramble from '../fx/Scramble'
+import { motion, useScroll, useTransform } from 'framer-motion'
 
 const HEAD = ['Find the problem.', 'Build the fix.']
 
@@ -36,11 +38,17 @@ function Flow() {
 
 export function Hero() {
   let i = 0
+  const sec = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end start'] })
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -140])
+  const textO = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const flowS = useTransform(scrollYProgress, [0, 0.5], [0.94, 1.04])
+  const fxY = useTransform(scrollYProgress, [0, 1], [0, 220])
   return (
-    <section className="hero3" id="top" aria-labelledby="hero-h">
-      <div className="hero3__fx" aria-hidden><i className="beams" /><i className="horizon" /></div>
+    <section ref={sec} className="hero3" id="top" aria-labelledby="hero-h">
+      <motion.div className="hero3__fx" aria-hidden style={{ y: fxY }}><i className="beams" /><i className="horizon" /></motion.div>
       <div className="cw hero3__grid">
-        <div className="hero3__text">
+        <motion.div className="hero3__text" style={{ y: textY, opacity: textO }}>
           <h1 id="hero-h" aria-label={HEAD.join(' ')}>
             {HEAD.map((line, l) => (
               <span key={l} aria-hidden className="hero3__line">
@@ -59,8 +67,8 @@ export function Hero() {
             <a href="#contact" className="btn">Tell us your problem</a>
           </div>
           <p className="hero3__facts">The first call is free. Projects start from ₹1 lakh, and you see the price before anything is built.</p>
-        </div>
-        <Flow />
+        </motion.div>
+        <motion.div className="hero3__flowwrap" style={{ scale: flowS }}><Flow /></motion.div>
       </div>
     </section>
   )
@@ -116,10 +124,11 @@ function CountUp({ value }: { value: string }) {
 
 export function Impact() {
   return (
-    <section className="sec impact" id="impact" aria-labelledby="impact-h">
+    <section className="sec impact" id="impact" aria-labelledby="impact-h" onPointerMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--bx', `${((e.clientX - r.left) / r.width) * 100}%`) }}>
+      <div className="beam" aria-hidden />
       <div className="cw impact__grid">
         <div>
-          <h2 id="impact-h" className="h2">What we’ve done, and what changes when it’s fixed.</h2>
+          <h2 id="impact-h" className="h2"><Scramble text="What we’ve done, and what changes when it’s fixed." /></h2>
           <p className="sub" style={{ marginTop: 20 }}>Most businesses don’t need more software. They need the right fix for the one thing that keeps going wrong. We find it, show you two or three ways to solve it, and build the one you choose.</p>
         </div>
         <ol className="points">
