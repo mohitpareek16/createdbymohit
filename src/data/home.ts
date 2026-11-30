@@ -72,14 +72,14 @@ export const SERVICES = [
 export const PIPE = ['New', 'Replied', 'Visit booked', 'Won']
 
 export const FAQ = [
-  { q: 'Who will we work with?', a: 'A small team of designers and developers in Jaipur, led by Mohit Pareek. You talk to the people who do the work, not to a sales team.' },
+  { q: 'Who will work on my project?', a: 'A young team of designers and developers, led by Mohit Pareek. You talk to the people who do the work, not to a sales team.' },
   { q: 'What kind of businesses do you work with?', a: 'Owner-run businesses and growing teams, in any line of work. What matters is not your industry but whether something keeps going wrong in how the work moves. Tell us what it is and we will say honestly whether we can help.' },
   { q: 'How much does a project cost?', a: 'Most projects start from ₹1 lakh. The final price depends on what we build and how fast you need it. You see the price before anything is built.' },
   { q: 'How long does it take?', a: 'Small fixes take two to three weeks. Bigger tools and websites take four to ten weeks. You get a date in the proposal, before we start.' },
   { q: 'We’re not technical. Is that a problem?', a: 'No technical words needed. You tell us what goes wrong in your own words. We translate it into the fix and explain every option in plain English.' },
   { q: 'Who owns what you build?', a: 'You do. The code, the accounts, the data and the domain stay in your name, and we hand over everything at the end.' },
   { q: 'What if we don’t know what we need?', a: 'That is what the 30-minute problem call is for. We look at how the work moves today and suggest the next step, even if it is “don’t build anything yet”.' },
-  { q: 'Do you work outside Jaipur?', a: 'Yes. We work with clients across India and abroad, over WhatsApp and video calls. We reply within one business day.' },
+  { q: 'Where do you work with clients?', a: 'Anywhere. We work with clients across India and abroad, over WhatsApp and video calls. We reply within one business day.' },
 ]
 
 export const INCLUDES = [

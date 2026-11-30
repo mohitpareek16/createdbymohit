@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="mj-foot__cols">
           <div>
             <Logo />
-            <p style={{ color: 'var(--ink2)', marginTop: 14, maxWidth: '38ch' }}>A small team of designers and builders in Jaipur, led by Mohit Pareek. We find what slows a business down and build the fix.</p>
+            <p style={{ color: 'var(--ink2)', marginTop: 14, maxWidth: '38ch' }}>A Gen Z team of designers and builders, led by Mohit Pareek. We find what slows a business down and build the fix.</p>
           </div>
           <div>
             <h3>Explore</h3>
@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
         <AsciiWord word="mohit" />
         <div className="mj-legal">
-          <span>© 2026 CreatedByMohit, Jaipur</span>
+          <span>© 2026 CreatedByMohit</span>
           <span>We reply within one business day</span>
         </div>
       </div>
