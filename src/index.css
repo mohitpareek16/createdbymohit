@@ -11,13 +11,13 @@
 /* ── CreatedByMohit tokens: light by default, dark on [data-theme="dark"] ── */
 :root {
   color-scheme: light;
-  --bg: #F3F6F0; --bg2: #FFFFFF; --card: #FFFFFF; --card2: #F4F7F1;
-  --line: #DCE3D6; --line2: #C7D1C0;
-  --ink: #0A0F0B; --ink2: #343D35; --mut: #5E685F;
+  --bg: #FFFFFF; --bg2: #F7F7F6; --card: #FFFFFF; --card2: #F5F5F4;
+  --line: #E7E7E5; --line2: #D3D3D0;
+  --ink: #0B0C0C; --ink2: #3D4040; --mut: #6B6F6F;
   --acc: #15803D; --acc2: #166534; --acc-ink: #FFFFFF; --acc-text: #15803D;
-  --glow: rgba(22, 163, 74, .16);
-  --shadow-sheet: 0 24px 60px -30px rgba(10, 15, 11, .25);
-  --err: #DC2626; --wa: #25D366; --notch: #0D1310; --notch-line: #26332B; --overlay: rgba(3, 8, 5, .9);
+  --glow: rgba(22, 163, 74, .05);
+  --shadow-sheet: 0 24px 60px -30px rgba(11, 12, 12, .22);
+  --err: #DC2626; --wa: #25D366; --notch: #0E0F10; --notch-line: #2A2D2E; --overlay: rgba(6, 7, 7, .9);
   --ease: cubic-bezier(.16, 1, .3, 1); --r: 16px; --r-sm: 10px; --r-lg: 22px;
 
   /* the names the inner pages use, mapped onto the tokens above */
@@ -38,16 +38,16 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #060907; --bg2: #0B100D; --card: #101713; --card2: #141C17;
-  --line: #1F2A23; --line2: #2C3A31;
-  --ink: #EEF3EC; --ink2: #B7C1B5; --mut: #7F8B7E;
+  --bg: #08090A; --bg2: #0D0E0F; --card: #121415; --card2: #181A1B;
+  --line: #222526; --line2: #323637;
+  --ink: #F3F4F3; --ink2: #B6BAB9; --mut: #7F8483;
   --acc: #4ADE80; --acc2: #22C55E; --acc-ink: #03140A; --acc-text: #4ADE80;
-  --glow: rgba(74, 222, 128, .18);
+  --glow: rgba(74, 222, 128, .05);
   --err: #F87171;
   --wa: #25D366;
   --kontent: #7C3AED;
-  --notch: #0D1310; --notch-line: #26332B;
-  --overlay: rgba(3, 8, 5, .95);
+  --notch: #0E0F10; --notch-line: #2A2D2E;
+  --overlay: rgba(6, 7, 7, .95);
   --shadow-sheet: 0 24px 60px -30px rgba(0, 0, 0, .6);
 }
 

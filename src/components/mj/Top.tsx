@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getAllWebsites } from '../../data/websites'
 import { FACTS, IMPACT, PIPE } from '../../data/home'
@@ -87,6 +87,31 @@ export function Clients() {
   )
 }
 
+function CountUp({ value }: { value: string }) {
+  const m = value.match(/^(\d+)(.*)$/)
+  const target = m ? parseInt(m[1], 10) : 0
+  const [n, setN] = useState(m ? 0 : target)
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!m) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(target); return }
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      const t0 = performance.now()
+      const tick = (t: number) => {
+        const k = Math.min((t - t0) / 1400, 1)
+        setN(Math.round(target * (1 - Math.pow(1 - k, 3))))
+        if (k < 1) requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    }, { threshold: 0.6 })
+    if (ref.current) io.observe(ref.current)
+    return () => io.disconnect()
+  }, [target, m])
+  return <dt ref={ref as React.RefObject<HTMLElement>} aria-label={value}>{m ? `${n}${m[2]}` : value}</dt>
+}
+
 export function Impact() {
   return (
     <section className="sec impact" id="impact" aria-labelledby="impact-h">
@@ -95,7 +120,7 @@ export function Impact() {
           <h2 id="impact-h" className="h2">What we’ve done, and what changes when it’s fixed.</h2>
           <p className="sub" style={{ marginTop: 20 }}>Most businesses don’t need more software. They need the right fix for the one thing that keeps going wrong. We find it, show you two or three ways to solve it, and build the one you choose.</p>
           <dl className="facts2">
-            {FACTS.map(f => <div key={f.l}><dt>{f.v}</dt><dd>{f.l}</dd></div>)}
+            {FACTS.map(f => <div key={f.l}><CountUp value={f.v} /><dd>{f.l}</dd></div>)}
           </dl>
         </div>
         <ol className="points">

@@ -11,6 +11,7 @@ import Calculator from '../components/mj/Calculator'
 import Insights from '../components/mj/Insights'
 import { Work, Pricing, Faq, Intake } from '../components/mj/Bottom'
 import { lenis } from '../lib/lenis'
+import { useReveal, useScrollBar } from '../hooks/useMotion'
 import '../home.css'
 
 const TITLE = 'CreatedByMohit: we find what slows your business down and build the fix'
@@ -18,6 +19,8 @@ const DESC = 'A professional team of designers and builders who know today’s t
 
 export default function HomePage() {
   const { hash } = useLocation()
+  useReveal()
+  useScrollBar()
 
   useEffect(() => {
     if (!hash) return
@@ -32,6 +35,7 @@ export default function HomePage() {
         <meta name="description" content={DESC} />
         <link rel="canonical" href="https://createdbymohit.com/" />
       </Helmet>
+      <div id="scrollbar" className="scrollbar" aria-hidden />
       <Nav />
       <Notch />
       <Hero />

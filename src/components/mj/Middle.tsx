@@ -6,23 +6,13 @@ const SHORT: Record<string, string> = { cafe: 'cafe', realestate: 'property busi
 
 export function Bento() {
   const [idx, setIdx] = useState(0)
-  const [shown, setShown] = useState(0)
-  const [morph, setMorph] = useState(false)
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const d = INDUSTRIES[shown]
-
-  const go = (i: number) => {
-    if (i === idx) return
-    setIdx(i)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(i); return }
-    setMorph(true)
-    window.setTimeout(() => { setShown(i); setMorph(false) }, 350)
-  }
+  const n = INDUSTRIES.length
+  const refs = useRef<(HTMLDivElement | null)[]>([])
   const onKey = (e: KeyboardEvent) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
     e.preventDefault()
-    const n = (idx + (e.key === 'ArrowRight' ? 1 : -1) + INDUSTRIES.length) % INDUSTRIES.length
-    go(n); tabs.current[n]?.focus()
+    const next = (idx + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + n) % n
+    setIdx(next); refs.current[next]?.focus()
   }
 
   return (
@@ -30,39 +20,58 @@ export function Bento() {
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
           <h2 id="fix-h" className="h2">If your business is like this, here is how we help.</h2>
-          <p className="sub">Four examples, not a list of who we work with. Every business loses time in its own way, and we start from yours.</p>
+          <p className="sub">Four examples, not a list of who we work with. Every business loses time in its own way, and we start from yours. Pick a layer to bring it forward.</p>
         </div>
-        <div className="seg2" role="tablist" aria-label="Business type" onKeyDown={onKey} style={{ marginTop: 32 }}>
-          {INDUSTRIES.map((x, i) => (
-            <button key={x.key} ref={el => { tabs.current[i] = el }} role="tab" id={`tab-${x.key}`} aria-selected={i === idx} aria-controls="bento" tabIndex={i === idx ? 0 : -1} onClick={() => go(i)}>{x.label}</button>
-          ))}
-        </div>
-        <div id="bento" role="tabpanel" aria-labelledby={`tab-${INDUSTRIES[idx].key}`} className={`bento${morph ? ' is-morphing' : ''}`}>
-          <div className="card bento__lead">
-            <h3 className="morph">{d.title}</h3>
-            <div className="bento__pf">
-              <div className="morph" style={{ transitionDelay: '50ms' }}><b>The problem</b><p>{d.problem}</p></div>
-              <div className="morph" style={{ transitionDelay: '100ms' }}><b>The fix</b><p style={{ color: 'var(--ink)' }}>{d.fix}</p></div>
-            </div>
-          </div>
-          <div className="card">
-            <p className="cap">What you get</p>
-            <ul>{d.builds.map((b, i) => <li key={b} className="tick morph">{b}</li>)}</ul>
-          </div>
-          <div className="card" style={{ display: 'grid', gap: 10, alignContent: 'start' }}>
-            <p className="cap">Example screen</p>
-            {d.mock.map((m, i) => (
-              <div key={m.a} className="mockrow morph"><span><b>{m.a}</b><small>{m.b}</small></span><em>{m.tag}</em></div>
-            ))}
-          </div>
-          <div className="card">
-            <p className="cap">Works with what you use</p>
-            <p className="tools morph">{d.tools.join(', ')}</p>
-          </div>
-          <button type="button" className="card bento__cta" onClick={() => pickChip('business', d.label)}>
-            <h3>Fix this for my {SHORT[d.key] ?? 'business'}</h3>
-            <span>Tell us your problem. It takes two minutes.</span>
-          </button>
+        <div className="deck" role="tablist" aria-label="Example businesses" onKeyDown={onKey} style={{ ['--n' as string]: n }}>
+          {INDUSTRIES.map((d, i) => {
+            const depth = (i - idx + n) % n
+            const front = depth === 0
+            return (
+              <div
+                key={d.key}
+                ref={el => { refs.current[i] = el }}
+                role="tab"
+                id={`tab-${d.key}`}
+                aria-selected={front}
+                aria-controls={`panel-${d.key}`}
+                tabIndex={front ? 0 : -1}
+                className={`layer${front ? ' is-front' : ''}`}
+                style={{ ['--d' as string]: depth, zIndex: n - depth }}
+                onClick={() => !front && setIdx(i)}
+              >
+                <div className="layer__bar">
+                  <span className="layer__no">0{i + 1}</span>
+                  <span className="layer__label">{d.label}</span>
+                  <span className="layer__hint" aria-hidden>{front ? 'Viewing' : 'Open'}</span>
+                </div>
+                <div className="layer__body" id={`panel-${d.key}`} role="tabpanel" aria-labelledby={`tab-${d.key}`} aria-hidden={!front}>
+                  <div className="layer__main">
+                    <h3>{d.title}</h3>
+                    <div className="layer__pf">
+                      <div><b>The problem</b><p>{d.problem}</p></div>
+                      <div><b>The fix</b><p style={{ color: 'var(--ink)' }}>{d.fix}</p></div>
+                    </div>
+                    <button type="button" className="btn btn--primary" tabIndex={front ? 0 : -1} onClick={e => { e.stopPropagation(); pickChip('business', d.label) }}>
+                      Fix this for my {SHORT[d.key] ?? 'business'}
+                    </button>
+                  </div>
+                  <div className="layer__side">
+                    <div>
+                      <p className="cap">What you get</p>
+                      <ul>{d.builds.map(x => <li key={x} className="tick">{x}</li>)}</ul>
+                    </div>
+                    <div>
+                      <p className="cap">Example screen</p>
+                      {d.mock.map(m => (
+                        <div key={m.a} className="mockrow"><span><b>{m.a}</b><small>{m.b}</small></span><em>{m.tag}</em></div>
+                      ))}
+                    </div>
+                    <p className="layer__tools"><span className="cap">Works with</span> {d.tools.join(', ')}</p>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>
