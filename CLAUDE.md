@@ -1,6 +1,6 @@
 # CreatedByMohit website
 
-React + Vite + TypeScript site for createdbymohit.com, deployed on Vercel from `main`. Voice: a Gen Z team ("we") that knows what to build and what not to; never mention being small or a city in visible copy, plain English, focused on the client's problem. Never invent clients, metrics, prices or testimonials.
+React + Vite + TypeScript site for createdbymohit.com, deployed on Vercel from `main`. Voice: a professional team ("we") that knows what to build and what not to; never mention being small or a city in visible copy, plain English, focused on the client's problem. Never invent clients, metrics, prices or testimonials.
 
 ## Publishing blog articles
 

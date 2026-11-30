@@ -72,7 +72,7 @@ export const SERVICES = [
 export const PIPE = ['New', 'Replied', 'Visit booked', 'Won']
 
 export const FAQ = [
-  { q: 'Who will work on my project?', a: 'A young team of designers and developers, led by Mohit Pareek. You talk to the people who do the work, not to a sales team.' },
+  { q: 'Who will work on my project?', a: 'A professional team of designers and developers, led by Mohit Pareek. You talk to the people who do the work, not to a sales team.' },
   { q: 'What kind of businesses do you work with?', a: 'Owner-run businesses and growing teams, in any line of work. What matters is not your industry but whether something keeps going wrong in how the work moves. Tell us what it is and we will say honestly whether we can help.' },
   { q: 'How much does a project cost?', a: 'Most projects start from ₹1 lakh. The final price depends on what we build and how fast you need it. You see the price before anything is built.' },
   { q: 'How long does it take?', a: 'Small fixes take two to three weeks. Bigger tools and websites take four to ten weeks. You get a date in the proposal, before we start.' },

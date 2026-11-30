@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="mj-foot__cols">
           <div>
             <Logo />
-            <p style={{ color: 'var(--ink2)', marginTop: 14, maxWidth: '38ch' }}>A Gen Z team of designers and builders, led by Mohit Pareek. We find what slows a business down and build the fix.</p>
+            <p style={{ color: 'var(--ink2)', marginTop: 14, maxWidth: '38ch' }}>A professional team of designers and builders, led by Mohit Pareek. We find what slows a business down and build the fix.</p>
           </div>
           <div>
             <h3>Explore</h3>

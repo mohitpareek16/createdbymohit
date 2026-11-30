@@ -51,7 +51,7 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="hero3__lead">We’re a Gen Z team that knows today’s tools and trends, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and AI automations.</p>
+          <p className="hero3__lead">We’re a professional team of designers and builders who know today’s tools, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and AI automations.</p>
           <div className="hero3__actions">
             <Link to="/booking" className="btn btn--primary">Book a 30-minute call</Link>
             <a href="#contact" className="btn">Tell us your problem</a>
