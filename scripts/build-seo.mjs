@@ -12,7 +12,7 @@ const studio = await loadTs('src/data/studio.ts')
 const today = new Date().toISOString().slice(0, 10)
 const BRAND = 'CreatedByMohit'
 const HOME_TITLE = 'CreatedByMohit: we find what slows your business down and build the fix'
-const HOME_DESC = 'A Gen Z team of designers and builders who know today’s tools and trends, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and automations. Book a free 30-minute problem call. Projects from ₹1 lakh.'
+const HOME_DESC = 'A professional team of designers and builders who know today’s tools, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and automations. Book a free 30-minute problem call. Projects from ₹1 lakh.'
 
 const ORG_ID = `${SITE}/#studio`
 const organization = {
@@ -168,7 +168,7 @@ writeFileSync(join(DIST, 'rss.xml'), rss)
 
 const llms = `# ${BRAND}
 
-> A Gen Z team of designers and builders who know today’s tools and trends, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and automations. Free 30-minute problem call. Projects start from ₹1 lakh. Everything we build is owned by the client.
+> A professional team of designers and builders who know today’s tools, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and automations. Free 30-minute problem call. Projects start from ₹1 lakh. Everything we build is owned by the client.
 
 ## Pages
 - [Home](${SITE}/): what we build, how a project works, pricing and FAQ
