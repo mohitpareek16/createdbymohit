@@ -5,7 +5,10 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import Notch from '../components/Notch'
 import MobileCTA from '../components/MobileCTA'
-import { Hero, Clients, Impact } from '../components/mj/Top'
+import { Hero, Impact } from '../components/mj/Top'
+import Ribbon from '../components/fx/Ribbon'
+import Intro from '../components/fx/Intro'
+import Cursor from '../components/fx/Cursor'
 import { Bento, Services, Steps } from '../components/mj/Middle'
 import Calculator from '../components/mj/Calculator'
 import Insights from '../components/mj/Insights'
@@ -37,10 +40,12 @@ export default function HomePage() {
         <link rel="canonical" href="https://createdbymohit.com/" />
       </Helmet>
       <div id="scrollbar" className="scrollbar" aria-hidden />
+      <Intro />
+      <Cursor />
       <Nav />
       <Notch />
       <Hero />
-      <Clients />
+      <Ribbon />
       <Impact />
       <Bento />
       <Calculator />

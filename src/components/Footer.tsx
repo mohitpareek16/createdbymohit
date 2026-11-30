@@ -1,9 +1,29 @@
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SOCIALS, EMAIL, whatsappLink } from '../data/studio'
 import AsciiWord from './AsciiWord'
 import { Logo } from './Nav'
 
+function useMagnet() {
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const letters = Array.from(document.querySelectorAll<HTMLElement>('.talk__c'))
+    const move = (e: PointerEvent) => {
+      letters.forEach(l => {
+        const r = l.getBoundingClientRect()
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2)
+        const d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 260)
+        l.style.transform = `translate(${dx * f * 0.25}px, ${dy * f * 0.25}px)`
+        l.style.color = f > 0.35 ? 'var(--acc)' : ''
+      })
+    }
+    addEventListener('pointermove', move, { passive: true })
+    return () => removeEventListener('pointermove', move)
+  }, [])
+}
+
 export default function Footer() {
+  useMagnet()
   const home = useLocation().pathname === '/'
   const to = (id: string) => (home ? `#${id}` : `/#${id}`)
   return (
@@ -11,7 +31,10 @@ export default function Footer() {
       <div className="orbs" aria-hidden><i className="orb orb--ring" /><i className="orb orb--ball" /></div>
       <div className="cw">
         <div className="mj-foot__cta">
-          <h2>Got a problem? Let’s fix it.</h2>
+          <div>
+            <h2 className="talk" aria-label="Let’s talk."><span aria-hidden>{'Let’s talk.'.split('').map((c, i) => <span key={i} className="talk__c">{c === ' ' ? '\u00a0' : c}</span>)}</span></h2>
+            <p className="talk__sub">Got a problem? Let’s fix it.</p>
+          </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <a href={to('contact')} className="btn btn--primary">Tell us your problem</a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn">Ask on WhatsApp</a>
