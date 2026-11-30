@@ -2,7 +2,10 @@ export const EMAIL = 'hello@createdbymohit.com'
 export const WHATSAPP_NUMBER = '916350666858'
 // Paste the public link to your Cal.com (or Calendly) event, e.g. https://cal.com/your-name/30min
 // The booking section on the homepage and /booking then shows the live calendar.
-export const CALENDAR_URL = ''
+export const CALENDAR_URL = 'https://calendar.app.google/CtBCMpyuxpYAGcfQA'
+// Short Google links cannot be shown inside a page, so they open in a new tab.
+// Cal.com, Calendly and Google embed links (calendar.google.com/calendar/appointments/...) are shown inline.
+export const CALENDAR_EMBED = /^https:\/\/(calendar\.google\.com\/calendar\/appointments|cal\.com|calendly\.com)\//.test(CALENDAR_URL)
 
 export function whatsappLink(message = "Hi, I'd like to talk about a problem in my business.") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`

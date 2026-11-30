@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import { CALENDAR_URL, EMAIL, WHATSAPP_NUMBER } from '../data/studio'
+import { CALENDAR_URL, CALENDAR_EMBED, EMAIL, WHATSAPP_NUMBER } from '../data/studio'
 
 const TITLE = 'Book a 30-minute problem call'
 const DESC = 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.'
@@ -112,9 +112,17 @@ export default function CallPage() {
             <h2 id="book-head">Choose a time</h2>
             <p className="lead" style={{ marginTop: 'var(--space-lg)' }}>Monday to Saturday. If none of these work, write the time that does in your message.</p>
           </div>
-          {CALENDAR_URL
+          {CALENDAR_URL && CALENDAR_EMBED
             ? <iframe title="Book a 30-minute problem call" src={CALENDAR_URL} className="cal-embed" loading="lazy" />
-            : <SlotRequest />}
+            : CALENDAR_URL
+              ? (
+                <div style={{ display: 'grid', gap: 'var(--space-lg)', alignContent: 'start' }}>
+                  <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn--primary" style={{ justifySelf: 'start' }}>Open the calendar and pick a time</a>
+                  <p className="muted">It opens our Google booking page: you choose a 30-minute slot and get a Google Meet link by email. Prefer WhatsApp? Request a slot below.</p>
+                  <SlotRequest />
+                </div>
+              )
+              : <SlotRequest />}
         </div>
       </section>
 
