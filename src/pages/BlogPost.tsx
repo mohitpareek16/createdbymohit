@@ -1,6 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
@@ -8,6 +7,7 @@ import SEO from '../components/SEO'
 import ArticleCover from '../components/home/ArticleCover'
 import { ArticleCard } from '../components/home/Insights'
 import { getPost, getAllPosts } from '../data/blog'
+import { formatDate } from '../lib/posts'
 
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*]+\*)/g).map((part, i) => {
@@ -58,24 +58,9 @@ export default function BlogPost() {
 
   const all = getAllPosts()
   const related = [...all.filter(p => p.slug !== post.slug && p.category === post.category), ...all.filter(p => p.slug !== post.slug && p.category !== post.category)].slice(0, 3)
-  const url = `https://createdbymohit.com/blog/${post.slug}`
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.subtitle,
-    articleSection: post.category,
-    author: { '@type': 'Person', name: 'Mohit Pareek', url: 'https://createdbymohit.com/#about' },
-    publisher: { '@type': 'Organization', name: 'CreatedByMohit', url: 'https://createdbymohit.com/' },
-    mainEntityOfPage: url,
-    datePublished: post.date,
-    image: post.cover ? `https://createdbymohit.com${post.cover}` : 'https://createdbymohit.com/mohit-pareek.jpg',
-  }
-
   return (
     <main>
-      <SEO title={`${post.title} | CreatedByMohit`} description={post.subtitle} canonical={`/blog/${post.slug}`} type="article" image={post.cover ? `https://createdbymohit.com${post.cover}` : undefined} />
-      <Helmet><script type="application/ld+json">{JSON.stringify(schema)}</script></Helmet>
+      <SEO title={`${post.title} | CreatedByMohit`} description={post.subtitle} canonical={`/blog/${post.slug}`} type="article" image={`https://createdbymohit.com${post.cover || '/og/home.png'}`} />
       <motion.div aria-hidden style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 2, background: 'var(--red)', transformOrigin: '0 50%', zIndex: 60, scaleX }} />
       <Nav />
 
@@ -88,7 +73,7 @@ export default function BlogPost() {
             <img src="/mohit-pareek.jpg" alt="" width={40} height={40} style={{ width: 40, height: 40, borderRadius: 99, objectFit: 'cover', objectPosition: 'top' }} />
             <div>
               <p style={{ fontSize: 14.5, fontWeight: 500 }}>Mohit Pareek</p>
-              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-ink-2)' }}>{post.category}, {post.readTime}, <time>{post.date}</time></p>
+              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-ink-2)' }}>{post.category}, {post.readTime}, <time dateTime={post.date}>{formatDate(post.date)}</time></p>
             </div>
           </div>
         </header>

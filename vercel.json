@@ -10,29 +10,19 @@
       ],
       "destination": "https://createdbymohit.com/:path*",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/call",
-      "destination": "/call/index.html"
     },
     {
-      "source": "/checklist",
-      "destination": "/checklist/index.html"
+      "source": "/call",
+      "destination": "/booking",
+      "permanent": true
     },
     {
       "source": "/case-studies/custom-admin",
-      "destination": "/case-studies/custom-admin/index.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog/index.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/blog/:slug/index.html"
-    },
+      "destination": "/case-study",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
     {
       "source": "/(.*)",
       "destination": "/index.html"

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { Link } from 'react-router-dom'
 import { getAllWebsites, type WebsiteProject } from '../../data/websites'
 import { FEATURED_WORK, FAQ, INCLUDES, PROBLEM_CHIPS, BUSINESS_CHIPS, BUDGET_CHIPS } from '../../data/home'
-import { EMAIL, whatsappLink } from '../../data/studio'
+import { EMAIL, CALENDAR_URL, whatsappLink } from '../../data/studio'
 import type { PickGroup } from '../../lib/pick'
 
 const openWA = (text: string) => window.open(whatsappLink(text), '_blank', 'noopener')
@@ -40,7 +40,7 @@ export function Work() {
             <div className="cc__name"><span>Your business next</span></div>
             <div className="cc__info">
               <h3 style={{ fontSize: 'clamp(28px, 3vw, 44px)', color: 'var(--acc-ink)' }}>Your business next.</h3>
-              <a href="#contact" style={{ color: 'var(--acc-ink)' }} tabIndex={on === items.length ? 0 : -1}>Tell me your problem</a>
+              <a href="#contact" style={{ color: 'var(--acc-ink)' }} tabIndex={on === items.length ? 0 : -1}>Tell us your problem</a>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@ function Modal({ summary, onClose }: { summary: string; onClose: () => void }) {
     const phone = String(f.get('phone') || '').replace(/\D/g, '')
     if (!/^(91)?[6-9]\d{9}$/.test(phone)) { setErr('Enter a 10-digit Indian mobile number.'); return }
     setErr('')
-    openWA([`Hi Mohit, I'd like to start a project.`, summary, `Name: ${f.get('name')}`, `Phone: ${phone}`, f.get('email') ? `Email: ${f.get('email')}` : ''].filter(Boolean).join('\n'))
+    openWA([`Hi, I'd like to start a project.`, summary, `Name: ${f.get('name')}`, `Phone: ${phone}`, f.get('email') ? `Email: ${f.get('email')}` : ''].filter(Boolean).join('\n'))
     setDone(true)
   }
   return (
@@ -79,7 +79,7 @@ function Modal({ summary, onClose }: { summary: string; onClose: () => void }) {
         {done ? (
           <>
             <h3 id="modal-h">Your message is ready in WhatsApp.</h3>
-            <p className="sub">Send it and I’ll reply within one business day with the next step.</p>
+            <p className="sub">Send it and we’ll reply within one business day with the next step.</p>
             <button type="button" className="btn" onClick={onClose}>Close</button>
           </>
         ) : (
@@ -137,8 +137,8 @@ export function Pricing() {
             ) : (
               <div style={{ display: 'grid', gap: 20, marginTop: 28 }}>
                 <p className="amt" style={{ fontSize: 'clamp(40px, 4.4vw, 64px)' }}>Start with a call.</p>
-                <p className="sub">Not sure what you need yet? In 30 minutes we look at how the work moves today and I suggest the next step, even if it is “don’t build anything yet”.</p>
-                <Link to="/call" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call</Link>
+                <p className="sub">Not sure what you need yet? In 30 minutes we look at how the work moves today and we suggest the next step, even if it is “don’t build anything yet”.</p>
+                <Link to="/booking" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call</Link>
               </div>
             )}
           </div>
@@ -166,7 +166,7 @@ export function Faq() {
             <h3>Ask on WhatsApp</h3>
             <textarea aria-label="Your question" id="askq" rows={3} value={q} onChange={e => setQ(e.target.value)} placeholder="Can you connect our booking form to WhatsApp?"
               style={{ width: '100%', padding: '12px 16px', borderRadius: 14, border: '1px solid var(--line2)', background: 'var(--bg2)', color: 'var(--ink)', font: '400 16px/1.4 var(--font-body)', resize: 'vertical' }} />
-            <button type="button" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => openWA(q ? `Hi Mohit, a question: ${q}` : 'Hi Mohit, I have a question.')}>Ask on WhatsApp</button>
+            <button type="button" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => openWA(q ? `Hi, I have a question: ${q}` : 'Hi, I have a question.')}>Ask on WhatsApp</button>
           </div>
         </div>
         <div id="faqlist" className="sec-head" style={{ borderTop: '1px solid var(--line)' }}>
@@ -214,7 +214,7 @@ export function Intake() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const text = [
-      'Hi Mohit, here is my problem.',
+      'Hi, here is my problem.',
       `Problem: ${problem || 'Not picked'}${detail ? `. ${detail}` : ''}`,
       `Business: ${business || 'Not picked'}${bizName ? ` (${bizName})` : ''}`,
       `Budget: ${budget || 'Not sure yet'}`,
@@ -236,10 +236,18 @@ export function Intake() {
     <section className="sec" id="contact" aria-labelledby="contact-h">
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="contact-h" className="h2">Tell me your problem. I’ll take it from there.</h2>
-          <p className="sub">Four quick questions. It ends in WhatsApp, and I reply within one business day.</p>
+          <h2 id="contact-h" className="h2">Book a call, or tell us the problem.</h2>
+          <p className="sub">Pick a time for a free 30-minute call, or answer four quick questions and we’ll come back to you on WhatsApp within one business day.</p>
         </div>
-        <div className="intake" id="form">
+        <div className="book">
+          <div className="book__call" id="book">
+            <h3>Book a 30-minute problem call</h3>
+            <p className="sub" style={{ marginTop: 10 }}>We look at how the work moves today and suggest a next step, even if it is “don’t build anything yet”. Free, online, no preparation needed.</p>
+            {CALENDAR_URL
+              ? <iframe title="Book a 30-minute problem call" src={CALENDAR_URL} className="cal-embed" loading="lazy" />
+              : <Link to="/booking" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</Link>}
+          </div>
+          <div className="intake" id="form">
           <div className="prog" aria-hidden>{[0, 1, 2, 3].map(i => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
           <p className="cap" style={{ marginBottom: 12 }}>Step {step + 1} of 4</p>
           {step === 0 && (
@@ -268,7 +276,7 @@ export function Intake() {
           )}
           {step === 3 && (
             <form className="pane" key="p3" onSubmit={finish}>
-              <h3>Where should I reply?</h3>
+              <h3>Where should we reply?</h3>
               <div className="form2">
                 <label className="field2"><span>Your name</span><input name="name" type="text" required autoComplete="name" /></label>
                 <label className="field2"><span>WhatsApp number or email</span><input name="contact" type="text" required autoComplete="tel" /></label>
@@ -288,6 +296,7 @@ export function Intake() {
               )}
             </form>
           )}
+          </div>
         </div>
       </div>
     </section>

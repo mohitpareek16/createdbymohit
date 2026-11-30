@@ -1,9 +1,10 @@
 export const EMAIL = 'hello@createdbymohit.com'
 export const WHATSAPP_NUMBER = '916350666858'
-export const WEB3FORMS_KEY = ''
+// Paste the public link to your Cal.com (or Calendly) event, e.g. https://cal.com/your-name/30min
+// The booking section on the homepage and /booking then shows the live calendar.
 export const CALENDAR_URL = ''
 
-export function whatsappLink(message = "Hi Mohit, I'd like to talk about a problem in my business.") {
+export function whatsappLink(message = "Hi, I'd like to talk about a problem in my business.") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
@@ -59,25 +60,25 @@ export const SUPPORTING_SLUGS = ['ops-kontentmedia', 'kontentmedia', 'growumedia
 
 export const CREDIBILITY = [
   { v: '31', l: 'websites and products shipped' },
-  { v: '40K+', l: 'people following on Instagram' },
+  { v: '50K+', l: 'people following across LinkedIn, Instagram, Facebook, Threads and X' },
   { v: '2 + 1', l: 'workshops and a live session' },
   { v: 'Host', l: 'and guest on design podcasts' },
 ]
 
 export const COMMUNITY = {
   hosted: {
-    title: "Conversations I've hosted",
-    body: 'My own interview series with designers, creators and founders about how they think, build and work.',
+    title: "Conversations we've hosted",
+    body: 'Our own interview series with designers, creators and founders about how they think, build and work.',
     href: 'https://www.youtube.com/@createdbymohit',
     cta: 'Watch on YouTube',
   },
   guest: {
-    title: "Conversations I've been part of",
-    body: 'Invited as a guest to talk about design, building products and the journey from designer to problem solver.',
+    title: "Conversations we've been part of",
+    body: 'Invited as guests to talk about design, building products and the journey from design to problem solving.',
   },
   teaching: {
     title: 'Workshops & live sessions',
-    body: 'Two workshops and a live session on design and building digital products, plus the content I share every week.',
+    body: 'Two workshops and a live session on design and building digital products, plus the content we share every week.',
   },
 }
 

@@ -12,22 +12,22 @@ export default function Footer() {
         <div className="mj-foot__cta">
           <h2>Got a problem? Let’s fix it.</h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <a href={to('contact')} className="btn btn--primary">Tell me your problem</a>
+            <a href={to('contact')} className="btn btn--primary">Tell us your problem</a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn">Ask on WhatsApp</a>
           </div>
         </div>
         <div className="mj-foot__cols">
           <div>
             <Logo />
-            <p style={{ color: 'var(--ink2)', marginTop: 14, maxWidth: '38ch' }}>Mohit Pareek, a freelance designer and builder in Jaipur. I find what slows a business down and build the fix.</p>
+            <p style={{ color: 'var(--ink2)', marginTop: 14, maxWidth: '38ch' }}>A small team of designers and builders in Jaipur, led by Mohit Pareek. We find what slows a business down and build the fix.</p>
           </div>
           <div>
             <h3>Explore</h3>
             <ul>
-              <li><a href={to('fix')}>What I fix</a></li>
+              <li><a href={to('fix')}>What we fix</a></li>
               <li><a href={to('work')}>Work</a></li>
               <li><a href={to('pricing')}>Pricing</a></li>
-              <li><Link to="/call">Book a problem call</Link></li>
+              <li><Link to="/booking">Book a call</Link></li>
               <li><Link to="/checklist">Free checklist</Link></li>
               <li><Link to="/blog">Insights</Link></li>
             </ul>
@@ -43,8 +43,8 @@ export default function Footer() {
         </div>
         <AsciiWord word="mohit" />
         <div className="mj-legal">
-          <span>© 2026 Mohit Pareek, Jaipur</span>
-          <span>I reply within one business day</span>
+          <span>© 2026 CreatedByMohit, Jaipur</span>
+          <span>We reply within one business day</span>
         </div>
       </div>
     </footer>

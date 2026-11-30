@@ -44,7 +44,7 @@ export default function Notch() {
       <div className="notch__body">
         <div>
           {done
-            ? <p className="notch__thanks" role="status">Thanks. I’ve added it to your form below.</p>
+            ? <p className="notch__thanks" role="status">Thanks. We’ve added it to your form below.</p>
             : (
               <div className="notch__opts">
                 {OPTIONS.map((o, i) => (
