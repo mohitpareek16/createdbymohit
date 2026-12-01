@@ -3,10 +3,9 @@ import { useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
-import Notch from '../components/Notch'
 import MobileCTA from '../components/MobileCTA'
 import { Hero, Impact } from '../components/mj/Top'
-import Ribbon from '../components/fx/Ribbon'
+import Brands from '../components/fx/Brands'
 import Intro from '../components/fx/Intro'
 import Cursor from '../components/fx/Cursor'
 import { Bento, Services, Steps } from '../components/mj/Middle'
@@ -43,9 +42,8 @@ export default function HomePage() {
       <Intro />
       <Cursor />
       <Nav />
-      <Notch />
       <Hero />
-      <Ribbon />
+      <Brands />
       <Impact />
       <Bento />
       <Calculator />
