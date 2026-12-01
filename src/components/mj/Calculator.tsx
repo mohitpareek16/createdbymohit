@@ -54,6 +54,10 @@ export default function Calculator() {
           <p className="sub">Slow replies and manual work both cost money, and neither shows up on a bill. Move the sliders to match your business and see a rough monthly figure.</p>
         </div>
         <div className="calc">
+          <div className="calc__live" aria-hidden>
+            <span>Cost of the status quo</span>
+            <b>{inr(total)}<small> /month</small></b>
+          </div>
           <div className="calc__inputs">
             <fieldset>
               <legend>Enquiries and replies</legend>
