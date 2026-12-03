@@ -42,7 +42,7 @@ for (const f of files) {
     if (/lorem ipsum|TODO|TBD|\[INSERT/i.test(body)) fail(f, 'contains placeholder text')
     for (const im of body.matchAll(/!\[[^\]]*\]\((\/[^)]+)\)/g)) if (!existsSync(join('public', im[1]))) fail(f, `image not found: public${im[1]}`)
     for (const l of body.matchAll(/(?<!!\[[^\]]*)\]\((\/blog\/[^)#.]+)\)/g)) if (!seen.has(l[1].replace('/blog/', '')) && !files.includes(l[1].replace('/blog/', '') + '.md')) fail(f, `internal link to a missing post: ${l[1]}`)
-    if (!/\]\(\/(call|#contact)\)/.test(body)) warn(f, 'no call to action link (/booking or /#contact)')
+    if (!/\]\(\/(booking|checklist|#contact)\)/.test(body)) warn(f, "no call to action link (/booking, /checklist or /#contact)")
   }
 }
 console.log(`${files.length} posts checked, ${problems} problem${problems === 1 ? '' : 's'}`)
