@@ -1,0 +1,27 @@
+name: SEO check
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'content/**'
+      - 'scripts/**'
+      - 'index.html'
+      - 'public/**'
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build
+      # Fails the check on any Critical or High finding. Medium and Low are listed in the report.
+      - run: FAIL_ON=High bash scripts/seo-audit.sh
+      - if: always()
+        run: cat seo-report/REPORT.md >> "$GITHUB_STEP_SUMMARY"

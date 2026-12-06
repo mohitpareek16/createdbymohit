@@ -16,8 +16,8 @@ import { lenis } from '../lib/lenis'
 import { useReveal, useScrollBar, useSpotlight } from '../hooks/useMotion'
 import '../home.css'
 
-const TITLE = 'CreatedByMohit: we find what slows your business down and build the fix'
-const DESC = 'A professional team of designers and builders who know today’s tools, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and automations. Book a free 30-minute problem call. Projects from ₹1 lakh.'
+const TITLE = 'CreatedByMohit: we find the problem and build the fix'
+const DESC = 'A professional team of designers and builders. We find what slows your business down and build the fix: websites, tools and automations. First call free.'
 
 export default function HomePage() {
   const { hash } = useLocation()

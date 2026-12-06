@@ -11,8 +11,8 @@ const studio = await loadTs('src/data/studio.ts')
 
 const today = new Date().toISOString().slice(0, 10)
 const BRAND = 'CreatedByMohit'
-const HOME_TITLE = 'CreatedByMohit: we find what slows your business down and build the fix'
-const HOME_DESC = 'A professional team of designers and builders who know today’s tools, and what to build and what not to. We find what slows your business down and build the fix: websites, tools and automations. Book a free 30-minute problem call. Projects from ₹1 lakh.'
+const HOME_TITLE = 'CreatedByMohit: we find the problem and build the fix'
+const HOME_DESC = 'A professional team of designers and builders. We find what slows your business down and build the fix: websites, tools and automations. First call free.'
 
 const ORG_ID = `${SITE}/#studio`
 const organization = {
@@ -118,9 +118,21 @@ for (const w of WEBSITES) {
 
 const rssHref = '<link rel="alternate" type="application/rss+xml" title="CreatedByMohit insights" href="/rss.xml" />'
 
+// Search results show about 160 characters. Cut at a sentence end if there is one, else at a word.
+function trimDesc(s, max = 160) {
+  const t = s.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max)
+  const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '))
+  if (stop > 80) return cut.slice(0, stop + 1)
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\u2014-]+$/, '') + '\u2026'
+}
+
 function render(pg) {
+  pg = { ...pg, description: trimDesc(pg.description) }
   const url = SITE + (pg.path === '/' ? '/' : pg.path)
-  const title = pg.path === '/' ? pg.title : `${pg.title} | ${BRAND}`
+  const withBrand = `${pg.title} | ${BRAND}`
+  const title = pg.path === '/' ? pg.title : (withBrand.length <= 60 ? withBrand : pg.title)
   const image = SITE + pg.image
   const set = (html, re, val) => (re.test(html) ? html.replace(re, val) : html.replace('</head>', `${val}\n</head>`))
   let out = template
@@ -132,6 +144,7 @@ function render(pg) {
   out = set(out, /<meta property="og:description" content="[^"]*" ?\/?>/, `<meta property="og:description" content="${esc(pg.description)}" />`)
   out = set(out, /<meta property="og:url" content="[^"]*" ?\/?>/, `<meta property="og:url" content="${url}" />`)
   out = set(out, /<meta property="og:image" content="[^"]*" ?\/?>/, `<meta property="og:image" content="${image}" />`)
+  out = out.replace(/<meta name="robots"[^>]*>\s*/g, '')
   out = set(out, /<meta name="twitter:card" content="[^"]*" ?\/?>/, '<meta name="twitter:card" content="summary_large_image" />')
   const extra = [
     `<meta property="og:site_name" content="${BRAND}" />`,
