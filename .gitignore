@@ -6,3 +6,5 @@ dist/
 # Agent skills are restored from skills-lock.json: npx skills experimental_install
 .claude/skills/
 .agents/
+
+seo-report/
