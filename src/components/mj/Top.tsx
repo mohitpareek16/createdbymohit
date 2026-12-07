@@ -191,8 +191,8 @@ export function Impact() {
         </div>
       </div>
       <div className="cw">
-        <dl className="proof">
-          {FACTS.map(f => <div key={f.l} className="proof__c"><CountUp value={f.v} /><dd>{f.l}</dd></div>)}
+        <dl className="proofs">
+          {FACTS.map(f => <div key={f.l} className="proofs__c"><CountUp value={f.v} /><dd>{f.l}</dd></div>)}
         </dl>
       </div>
     </section>

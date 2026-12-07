@@ -347,13 +347,13 @@ main > section:nth-of-type(even)::before { right: auto; left: -12%; top: auto; b
 @media (max-width: 900px) { .impact2 { grid-template-columns: 1fr; } .impact2__head { position: static; } .ba-row { grid-template-columns: 38px minmax(0, 1fr); gap: 14px; } }
 
 /* Proof numbers: glass, mostly neutral */
-.proof { margin: clamp(48px, 6vw, 88px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.proof__c { position: relative; padding: 26px 22px 24px; border-radius: 20px; background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.025)); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); overflow: hidden; }
-:root:not([data-theme="dark"]) .proof__c { background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.6)); box-shadow: 0 20px 40px -30px rgba(0,0,0,.25); }
-.proof__c::before { content: ""; position: absolute; left: 22px; top: 0; width: 36px; height: 2px; background: var(--acc); border-radius: 2px; }
-.proof__c dt { font-size: clamp(36px, 4.2vw, 60px); font-weight: 800; letter-spacing: -.045em; line-height: 1; font-variant-numeric: lining-nums; min-width: 4ch; }
-.proof__c dd { margin: 12px 0 0; color: var(--ink2); font-size: 15px; line-height: 1.4; }
-@media (max-width: 900px) { .proof { grid-template-columns: 1fr 1fr; } .proof__c { padding: 20px 16px; } }
+.proofs { margin: clamp(48px, 6vw, 88px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.proofs__c { position: relative; padding: 26px 22px 24px; border-radius: 20px; background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.025)); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); overflow: hidden; }
+:root:not([data-theme="dark"]) .proofs__c { background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.6)); box-shadow: 0 20px 40px -30px rgba(0,0,0,.25); }
+.proofs__c::before { content: ""; position: absolute; left: 22px; top: 0; width: 36px; height: 2px; background: var(--acc); border-radius: 2px; }
+.proofs__c dt { font-size: clamp(36px, 4.2vw, 60px); font-weight: 800; letter-spacing: -.045em; line-height: 1; font-variant-numeric: lining-nums; min-width: 4ch; }
+.proofs__c dd { margin: 12px 0 0; color: var(--ink2); font-size: 15px; line-height: 1.4; }
+@media (max-width: 900px) { .proofs { grid-template-columns: 1fr 1fr; } .proofs__c { padding: 20px 16px; } }
 
 /* Calculator on a phone: a live total that stays in view, a flat receipt, smaller numbers */
 .calc__live { display: none; }
