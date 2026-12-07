@@ -4,6 +4,7 @@
 //   node scripts/indexnow.mjs /blog/my-article      only these paths
 // Run it after a deploy is live, not before: the engines fetch the key file to check it.
 import { readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 
 const HOST = 'createdbymohit.com'
 const KEY = 'e01d44ccee6930e7bfefc911d7df3b0c'
@@ -12,10 +13,9 @@ let urls
 if (args.length) urls = args.map(a => (a.startsWith('http') ? a : `https://${HOST}${a.startsWith('/') ? a : '/' + a}`))
 else urls = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 
-const res = await fetch('https://api.indexnow.org/IndexNow', {
-  method: 'POST',
-  headers: { 'content-type': 'application/json; charset=utf-8' },
-  body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: urls }),
-})
-console.log(`IndexNow: ${urls.length} URLs, HTTP ${res.status}${res.status === 200 || res.status === 202 ? ' (accepted)' : ''}`)
-if (![200, 202].includes(res.status)) process.exit(1)
+// curl, not fetch: it honours the proxy settings that cloud sessions and many CI runners use.
+const body = JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: urls })
+const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', '-H', 'content-type: application/json; charset=utf-8', '-d', body, 'https://api.indexnow.org/IndexNow'], { encoding: 'utf8' })
+const status = Number(r.stdout) || 0
+console.log(`IndexNow: ${urls.length} URLs, HTTP ${status}${[200, 202].includes(status) ? ' (accepted)' : ''}`)
+if (![200, 202].includes(status)) process.exit(1)
