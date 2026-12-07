@@ -41,3 +41,7 @@ status: published                      # or draft to keep it out of the site
 ## Design
 
 Light by default, dark on `[data-theme="dark"]`. Schibsted Grotesk, green accent, flat sections, no decorative cards-in-cards. Run `.claude/skills/impeccable/scripts/impeccable detect <url>` on the built site after UI changes; it should report zero findings. Skills are restored with `npx skills experimental_install`.
+
+## Article cover images
+
+Each article can have a cover at `public/blog/<slug>/cover.webp` (1600x1000, 16:10) and `cover: "/blog/<slug>/cover.webp"` in its frontmatter. Without one, the site draws a branded tile from the title and category. Convert a PNG with: `ffmpeg -i cover.png -vf scale=1600:1000 -c:v libwebp -quality 82 cover.webp`.
