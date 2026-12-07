@@ -138,6 +138,13 @@ function Modal({ summary, onClose }: { summary: string; onClose: () => void }) {
   )
 }
 
+const BANDS = [
+  { max: 3, label: 'One focused fix', buys: 'A website that brings enquiries, a few automations, or one tool for your team.', time: '2 to 3 weeks' },
+  { max: 10, label: 'A bigger build', buys: 'A larger website or tool, or several fixes connected so they work as one.', time: '4 to 10 weeks' },
+  { max: 25, label: 'A multi-part project', buys: 'Several connected pieces built in stages, so each one is live before the next starts.', time: 'Set in your proposal' },
+]
+const FASTER: Record<string, string> = { Standard: 'Normal pace', Faster: 'Prioritised: we start sooner', Urgent: 'Rush: we confirm what is possible on the call' }
+
 export function Pricing() {
   const [tab, setTab] = useState<'custom' | 'unsure'>('custom')
   const [lakh, setLakh] = useState(3)
@@ -145,46 +152,56 @@ export function Pricing() {
   const [req, setReq] = useState('')
   const [modal, setModal] = useState(false)
   const amount = lakh >= 25 ? '₹25 lakh+' : `₹${lakh} lakh`
+  const band = BANDS.find(x => lakh <= x.max) ?? BANDS[2]
   const summary = `Budget: ${amount}. Speed: ${speed}.${req ? ` Needs: ${req}` : ''}`
   return (
     <section className="sec" id="pricing" aria-labelledby="price-h">
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
           <h2 id="price-h" className="h2">Clear prices, before we build.</h2>
-          <p className="sub">Most projects start from ₹1 lakh. The final price depends on what we build and how fast you need it.</p>
+          <p className="sub">Most projects start from ₹1 lakh. Move the slider to see what that usually looks like.</p>
         </div>
-        <div className="price">
-          <div>
-            <div className="seg2" role="tablist" aria-label="Pricing">
-              <button role="tab" aria-selected={tab === 'custom'} onClick={() => setTab('custom')}>Custom project</button>
-              <button role="tab" aria-selected={tab === 'unsure'} onClick={() => setTab('unsure')}>Not sure yet</button>
+        <div className="seg2" role="tablist" aria-label="Pricing" style={{ marginTop: 28 }}>
+          <button role="tab" aria-selected={tab === 'custom'} onClick={() => setTab('custom')}>Custom project</button>
+          <button role="tab" aria-selected={tab === 'unsure'} onClick={() => setTab('unsure')}>Not sure yet</button>
+        </div>
+        {tab === 'custom' ? (
+          <div className="quote">
+            <div className="quote__in">
+              <div>
+                <label className="cap" htmlFor="budget">Your budget</label>
+                <input id="budget" className="range" type="range" min={1} max={25} step={1} value={lakh} onChange={e => setLakh(Number(e.target.value))} aria-valuetext={amount} />
+                <div className="quote__scale" aria-hidden><span>₹1 lakh</span><span>₹25 lakh+</span></div>
+              </div>
+              <div className="field2"><span>How fast do you need it?</span>
+                <div className="seg2" role="group" aria-label="Speed">{SPEEDS.map(x => <button key={x} type="button" aria-pressed={speed === x} onClick={() => setSpeed(x)}>{x}</button>)}</div>
+              </div>
+              <label className="field2"><span>What should it do? (optional)</span><textarea rows={3} value={req} onChange={e => setReq(e.target.value)} placeholder="Bookings on WhatsApp, a dashboard for daily sales…" /></label>
             </div>
-            {tab === 'custom' ? (
-              <div style={{ display: 'grid', gap: 20 }}>
-                <div>
-                  <p className="amt" id="amt" aria-live="polite">{amount}</p>
-                  <label className="cap" htmlFor="budget">Your budget</label>
-                  <input id="budget" className="range" type="range" min={1} max={25} step={1} value={lakh} onChange={e => setLakh(Number(e.target.value))} aria-valuetext={amount} />
-                </div>
-                <div className="field2"><span>How fast do you need it?</span>
-                  <div className="seg2" role="group" aria-label="Speed">{SPEEDS.map(s => <button key={s} type="button" aria-selected={speed === s} aria-pressed={speed === s} onClick={() => setSpeed(s)}>{s}</button>)}</div>
-                </div>
-                <label className="field2"><span>What should it do? (optional)</span><textarea rows={3} value={req} onChange={e => setReq(e.target.value)} placeholder="Bookings on WhatsApp, a dashboard for daily sales…" /></label>
-                <button type="button" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => setModal(true)}>Start the project</button>
-              </div>
-            ) : (
-              <div style={{ display: 'grid', gap: 20, marginTop: 28 }}>
-                <p className="amt" style={{ fontSize: 'clamp(40px, 4.4vw, 64px)' }}>Start with a call.</p>
-                <p className="sub">Not sure what you need yet? In 30 minutes we look at how the work moves today and we suggest the next step, even if it is “don’t build anything yet”.</p>
-                <Link to="/booking" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call</Link>
-              </div>
-            )}
+            <aside className="qcard" aria-live="polite" aria-label="Your quote request">
+              <div className="qcard__head"><span>Quote request</span><span>Draft</span></div>
+              <p className="qcard__amt" key={amount}>{amount}</p>
+              <p className="qcard__kind">{band.label}</p>
+              <dl className="qcard__rows">
+                <div><dt>Usually covers</dt><dd>{band.buys}</dd></div>
+                <div><dt>Typical time</dt><dd>{band.time}</dd></div>
+                <div><dt>Pace</dt><dd>{speed}. {FASTER[speed]}.</dd></div>
+                {req && <div><dt>Your note</dt><dd>{req}</dd></div>}
+              </dl>
+              <ul className="qcard__inc">{INCLUDES.map(x => <li key={x} className="tick">{x}</li>)}</ul>
+              <p className="qcard__fine">A guide, not a final price. You get 2 to 3 options, each with a price and a date, before anything is built.</p>
+              <button type="button" className="btn btn--primary" onClick={() => setModal(true)}>Send this quote request</button>
+            </aside>
           </div>
-          <div>
-            <h3>Every project includes</h3>
-            <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 14, marginTop: 20 }}>{INCLUDES.map(x => <li key={x} className="tick">{x}</li>)}</ul>
+        ) : (
+          <div className="quote quote--solo">
+            <div style={{ display: 'grid', gap: 20 }}>
+              <p className="amt" style={{ fontSize: 'clamp(40px, 4.4vw, 64px)' }}>Start with a call.</p>
+              <p className="sub">Not sure what you need yet? In 30 minutes we look at how the work moves today and we suggest the next step, even if it is “don’t build anything yet”.</p>
+              <Link to="/booking" className="btn btn--primary" style={{ justifySelf: 'start' }}>Book a problem call</Link>
+            </div>
           </div>
-        </div>
+        )}
       </div>
       {modal && <Modal summary={summary} onClose={() => setModal(false)} />}
     </section>
@@ -237,28 +254,38 @@ export function Faq() {
 }
 
 /* Intake form */
+type Turn = { q: string; a: string }
+
 export function Intake() {
-  const [step, setStep] = useState(0)
-  const [problem, setProblem] = useState('')
+  const [turns, setTurns] = useState<Turn[]>([])
   const [detail, setDetail] = useState('')
-  const [business, setBusiness] = useState('')
   const [bizName, setBizName] = useState('')
+  const [problem, setProblem] = useState('')
+  const [business, setBusiness] = useState('')
   const [budget, setBudget] = useState('')
   const [sent, setSent] = useState('')
+  const log = useRef<HTMLDivElement>(null)
+  const step = turns.length
 
+  // the "I'd like to talk about..." buttons elsewhere on the page fill in answers
   useEffect(() => {
     const on = (e: Event) => {
       const { group, value } = (e as CustomEvent<{ group: PickGroup; value: string }>).detail
       if (group === 'problem') setProblem(value)
-      if (group === 'business') { setBusiness(value); setStep(s => Math.max(s, 1)) }
+      if (group === 'business') setBusiness(value)
       if (group === 'budget') setBudget(value)
     }
     window.addEventListener('cbm:pick', on)
     return () => window.removeEventListener('cbm:pick', on)
   }, [])
+  useEffect(() => { const el = log.current; if (el) el.scrollTop = el.scrollHeight }, [turns, sent])
+
+  const QS = ['What is slowing your business down?', 'What kind of business is it?', 'Roughly what budget do you have in mind?', 'Where should we reply?']
+  const answer = (a: string) => setTurns(t => [...t, { q: QS[t.length], a }])
+  const undo = () => setTurns(t => t.slice(0, -1))
 
   const chips = (list: string[], val: string, set: (v: string) => void) => (
-    <div className="chips">{list.map(c => <button key={c} type="button" className="chip" aria-pressed={val === c} onClick={() => set(c)}>{c}</button>)}</div>
+    <div className="chips">{list.map(c => <button key={c} type="button" className="chip" aria-pressed={val === c} onClick={() => { set(c); answer(c + (list === PROBLEM_CHIPS && detail ? `. ${detail}` : '')) }}>{c}</button>)}</div>
   )
 
   const finish = (e: FormEvent<HTMLFormElement>) => {
@@ -266,89 +293,71 @@ export function Intake() {
     const f = new FormData(e.currentTarget)
     const text = [
       'Hi, here is my problem.',
-      `Problem: ${problem || 'Not picked'}${detail ? `. ${detail}` : ''}`,
-      `Business: ${business || 'Not picked'}${bizName ? ` (${bizName})` : ''}`,
-      `Budget: ${budget || 'Not sure yet'}`,
+      `Problem: ${problem || turns[0]?.a || 'Not picked'}${detail ? `. ${detail}` : ''}`,
+      `Business: ${business || turns[1]?.a || 'Not picked'}${bizName ? ` (${bizName})` : ''}`,
+      `Budget: ${budget || turns[2]?.a || 'Not sure yet'}`,
       `Name: ${f.get('name')}`,
       `Contact: ${f.get('contact')}`,
     ].join('\n')
     setSent(text)
-    openWA(text)
+    answer(`${f.get('name')}, ${f.get('contact')}`)
   }
-
-  const Nav2 = ({ next, ok = true }: { next?: boolean; ok?: boolean }) => (
-    <div className="pane__nav">
-      {step > 0 ? <button type="button" className="btn" onClick={() => setStep(step - 1)}>Back</button> : <span />}
-      {next && <button type="button" className="btn btn--primary" disabled={!ok} onClick={() => setStep(step + 1)}>Next</button>}
-    </div>
-  )
 
   return (
     <section className="sec" id="contact" aria-labelledby="contact-h">
-      <div className="cw">
+      <div className="cw talkwrap">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
-          <h2 id="contact-h" className="h2">Book a call, or tell us the problem.</h2>
-          <p className="sub">Pick a time for a free 30-minute call, or answer four quick questions and we’ll come back to you on WhatsApp within one business day.</p>
+          <h2 id="contact-h" className="h2">Tell us the problem. We’ll take it from there.</h2>
+          <p className="sub">Four quick questions, then pick how you want to continue: book a time or send it on WhatsApp. We reply within one business day.</p>
+          <ul className="talkwrap__pts">
+            <li className="tick">First call is free</li>
+            <li className="tick">No technical words needed</li>
+            <li className="tick">You see the price before anything is built</li>
+          </ul>
         </div>
-        <div className="book">
-          <div className="book__call" id="book">
-            <h3>Book a 30-minute problem call</h3>
-            <p className="sub" style={{ marginTop: 10 }}>We look at how the work moves today and suggest a next step, even if it is “don’t build anything yet”. Free, online, no preparation needed.</p>
-            {CALENDAR_URL && CALENDAR_EMBED
-              ? <iframe title="Book a 30-minute problem call" src={CALENDAR_URL} className="cal-embed" loading="lazy" />
-              : CALENDAR_URL
-                ? <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</a>
-                : <Link to="/booking" className="btn btn--primary" style={{ marginTop: 24 }}>Choose a time</Link>}
+        <div className="chat chat--form" id="form">
+          <div className="chat__top"><span className="chat__av">cbm</span><div><b>CreatedByMohit</b><small>Usually replies within a business day</small></div></div>
+          <div className="chat__log" ref={log} role="log" aria-live="polite">
+            <p className="chat__b">Hi! We’ll ask four quick things so the first call is useful.</p>
+            {turns.map((t, i) => (
+              <div key={i} className="chat__pair">
+                <p className="chat__b">{t.q}</p>
+                <p className="chat__b chat__b--me">{t.a}</p>
+              </div>
+            ))}
+            {step < 4 && <p className="chat__b chat__b--ask" key={`ask${step}`}>{QS[step]}</p>}
+            {step === 4 && (
+              <div className="chat__pair">
+                <p className="chat__b">Thanks. How would you like to continue?</p>
+                <div className="ending">
+                  {CALENDAR_URL
+                    ? <a className="btn btn--primary" href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">Pick a time</a>
+                    : <Link className="btn btn--primary" to="/booking">Pick a time</Link>}
+                  <button type="button" className="btn" onClick={() => openWA(sent)}>Send on WhatsApp</button>
+                  <a className="btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent('My problem')}&body=${encodeURIComponent(sent)}`}>Send by email</a>
+                </div>
+              </div>
+            )}
           </div>
-          <div className="intake" id="form">
-          <div className="prog" aria-hidden>{[0, 1, 2, 3].map(i => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
-          <p className="cap" style={{ marginBottom: 12 }}>Step {step + 1} of 4</p>
-          {step === 0 && (
-            <div className="pane" key="p0">
-              <h3>What’s slowing your business down?</h3>
+          <div className="chat__ans">
+            {step === 0 && (<>
               {chips(PROBLEM_CHIPS, problem, setProblem)}
-              <label className="field2"><span>Anything to add? (optional)</span><textarea rows={2} value={detail} onChange={e => setDetail(e.target.value)} placeholder="Leads come in at night and we reply next morning." /></label>
-              <Nav2 next ok={!!problem} />
-            </div>
-          )}
-          {step === 1 && (
-            <div className="pane" key="p1">
-              <h3>What kind of business is it?</h3>
+              <label className="field2"><span>Anything to add? (optional)</span><input type="text" value={detail} onChange={e => setDetail(e.target.value)} placeholder="Leads come in at night and we reply next morning." /></label>
+            </>)}
+            {step === 1 && (<>
               {chips(BUSINESS_CHIPS, business, setBusiness)}
               <label className="field2"><span>Business name (optional)</span><input type="text" value={bizName} onChange={e => setBizName(e.target.value)} autoComplete="organization" /></label>
-              <Nav2 next ok={!!business} />
-            </div>
-          )}
-          {step === 2 && (
-            <div className="pane" key="p2">
-              <h3>Roughly what budget do you have in mind?</h3>
-              {chips(BUDGET_CHIPS, budget, setBudget)}
-              <p className="cap">Most projects start from ₹1 lakh. You see the exact price before anything is built.</p>
-              <Nav2 next ok={!!budget} />
-            </div>
-          )}
-          {step === 3 && (
-            <form className="pane" key="p3" onSubmit={finish}>
-              <h3>Where should we reply?</h3>
-              <div className="form2">
+            </>)}
+            {step === 2 && chips(BUDGET_CHIPS, budget, setBudget)}
+            {step === 3 && (
+              <form onSubmit={finish} className="chat__form">
                 <label className="field2"><span>Your name</span><input name="name" type="text" required autoComplete="name" /></label>
                 <label className="field2"><span>WhatsApp number or email</span><input name="contact" type="text" required autoComplete="tel" /></label>
-              </div>
-              <div className="pane__nav">
-                <button type="button" className="btn" onClick={() => setStep(2)}>Back</button>
-                <button type="submit" className="btn btn--primary">Send on WhatsApp</button>
-              </div>
-              {sent && (
-                <div role="status" className="card" style={{ padding: 20, display: 'grid', gap: 10 }}>
-                  <p>Your message is ready in WhatsApp. Prefer email?</p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                    <a className="btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent('My problem')}&body=${encodeURIComponent(sent)}`}>Send by email</a>
-                    <button type="button" className="btn" onClick={() => { navigator.clipboard?.writeText(sent).catch(() => {}) }}>Copy the message</button>
-                  </div>
-                </div>
-              )}
-            </form>
-          )}
+                <button type="submit" className="btn btn--primary">Continue</button>
+              </form>
+            )}
+            {step === 4 && <p className="cap">Nothing is sent until you choose an option above.</p>}
+            {step > 0 && <button type="button" className="chat__undo" onClick={undo}>Change my last answer</button>}
           </div>
         </div>
       </div>

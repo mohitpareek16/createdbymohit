@@ -15,10 +15,11 @@ export default function ArticleCover({ post, large = false }: { post: BlogPost; 
     )
   }
   return (
-    <div aria-hidden className={`cover crop ${TONE[post.category] ?? 'cover--paper'}`}>
-      <div style={{ position: 'absolute', inset: 0, padding: large ? 'var(--space-2xl)' : 'var(--space-lg)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 'var(--text-sm)', opacity: 0.75 }}>{post.category}</span>
-        <span className="font-display" style={{ fontSize: large ? 'var(--text-display-s)' : 'var(--text-xl)', lineHeight: 1.02, maxWidth: '18ch' }}>{post.title}</span>
+    <div aria-hidden className={`cover crop cover--gen ${TONE[post.category] ?? 'cover--paper'}`}>
+      <div className="gen__art" />
+      <div className="gen__in" style={{ padding: large ? 'var(--space-2xl)' : 'var(--space-lg)' }}>
+        <span className="gen__cat">{post.category}</span>
+        <span className="gen__title font-display" style={{ fontSize: large ? 'var(--text-display-s)' : 'var(--text-xl)' }}>{post.title}</span>
       </div>
     </div>
   )
