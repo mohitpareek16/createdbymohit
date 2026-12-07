@@ -41,12 +41,19 @@ Decide the maximum number of messages before you start, and make the last one a 
 
 ## What to automate, and what to leave to a person
 
-| Automate | Leave to a person |
-| --- | --- |
-| Instant first reply so no one waits | Anything about price changes or exceptions |
-| Reminders before a visit, call or deadline | Complaints and upset customers |
-| A gentle nudge when a quote has gone quiet | Complicated questions with unclear answers |
-| Marking a lead as cold after the last touch | The decision to close or keep chasing |
+**Good to automate**
+
+- An instant first reply, so no one waits.
+- Reminders before a visit, call or deadline.
+- A gentle nudge when a quote has gone quiet.
+- Marking a lead as cold after the last touch.
+
+**Leave to a person**
+
+- Anything about price changes or exceptions.
+- Complaints and upset customers.
+- Complicated questions with unclear answers.
+- The decision to close a lead or keep chasing it.
 
 A useful test: if the message would still be fine if the customer read it a week later, it is safe to automate. If a wrong or badly timed message could cost you the customer, a person should send it.
 

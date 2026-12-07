@@ -1,0 +1,125 @@
+{
+  "url": "https://createdbymohit.com/blog/ten-skills-that-teach-your-ai-agent-taste/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Ten Skills That Teach Your AI Agent Taste | CreatedByMohit",
+    "title_length": 58,
+    "title_count": 1,
+    "meta_description": "Free, mostly one-line installs that stop Claude Code, Codex and Cursor from shipping the same generic interface every time.",
+    "meta_description_length": 123,
+    "h1": [
+      "Ten Skills That Teach Your AI Agent Taste"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://createdbymohit.com/blog/ten-skills-that-teach-your-ai-agent-taste",
+    "canonical_status": "self",
+    "canonical_note": "differs from the page URL only by a trailing slash, treated as self-referencing",
+    "meta_robots": "robots: index, follow, max-image-preview:large, max-snippet:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 10,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 10,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 11,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 74,
+      "query_params": []
+    },
+    "html_bytes": 14690,
+    "dom": {
+      "nodes": 198,
+      "max_depth": 8,
+      "max_children": 65,
+      "widest_element": "article"
+    },
+    "open_graph": {
+      "og:type": "article",
+      "og:title": "Ten Skills That Teach Your AI Agent Taste",
+      "og:description": "Free, mostly one-line installs that stop Claude Code, Codex and Cursor from shipping the same generic interface every time.",
+      "og:url": "https://createdbymohit.com/blog/ten-skills-that-teach-your-ai-agent-taste",
+      "og:image": "https://createdbymohit.com/blog/agent-skills/cover.webp",
+      "og:site_name": "CreatedByMohit",
+      "og:locale": "en_IN"
+    },
+    "jsonld_blocks": 1,
+    "jsonld_invalid": 0,
+    "word_count": 0,
+    "words_measured": true,
+    "title_relevance": 0.0,
+    "description_relevance": 0.0
+  },
+  "findings": [
+    {
+      "id": "images-missing-dimensions",
+      "severity": "Medium",
+      "message": "Some images have no width and height attributes, which lets the layout shift while they load.",
+      "evidence": "10 of 10 images: https://createdbymohit.com/blog/agent-skills/frontend-des..., https://createdbymohit.com/blog/agent-skills/impeccable.webp, https://createdbymohit.com/blog/agent-skills/taste-skill...",
+      "count": 10
+    },
+    {
+      "id": "thin-content",
+      "severity": "Medium",
+      "message": "The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.",
+      "evidence": "0 words of visible body text"
+    },
+    {
+      "id": "wide-dom-node",
+      "severity": "Low",
+      "message": "One element has more than 60 direct children, which is slow to lay out (Lighthouse guidance).",
+      "evidence": "<article> has 65 direct children"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 2,
+    "Low": 1,
+    "total": 3,
+    "checks_run": 45
+  }
+}
