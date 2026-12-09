@@ -52,7 +52,7 @@ export default function Calculator() {
       <div className="cw">
         <div className="sec-head">
           <h2 id="calc-h" className="h2">How much revenue are you missing?</h2>
-          <p className="sub">Slow replies and manual work both cost money, and neither shows up on a bill. Move the sliders to match your business and see a rough monthly figure.</p>
+          <p className="sub">Slow replies and manual work both cost money, and neither shows up on a bill. Adjust four sliders for a rough monthly figure, or open more detail.</p>
         </div>
         <div className="calc">
           <div className="calc__live" aria-hidden>
@@ -60,20 +60,17 @@ export default function Calculator() {
             <b>{inr(total)}<small> /month</small></b>
           </div>
           <div className="calc__inputs">
-            <fieldset>
-              <legend>Enquiries and replies</legend>
-              <Range id="c-enq" label="Enquiries a month" value={enquiries} set={setEnquiries} min={10} max={1000} step={10} show={v => String(v)} />
-              <Range id="c-val" label="Average value of one customer" value={value} set={setValue} min={1000} max={500000} step={1000} show={inr} />
+            <Range id="c-enq" label="Enquiries a month" value={enquiries} set={setEnquiries} min={10} max={1000} step={10} show={v => String(v)} />
+            <Range id="c-val" label="Average value of one customer" value={value} set={setValue} min={1000} max={500000} step={1000} show={inr} />
+            <Range id="c-ppl" label="People doing repetitive work" value={people} set={setPeople} min={1} max={30} step={1} show={v => String(v)} />
+            <Range id="c-hrs" label="Hours a day each person loses to it" value={hours} set={setHours} min={0.5} max={6} step={0.5} show={v => `${v}`} />
+            <details className="calc__more">
+              <summary>More detail</summary>
               <Range id="c-slow" label="Enquiries that wait more than an hour for a reply" value={slow} set={setSlow} min={0} max={100} step={5} show={v => `${v}%`} />
               <Range id="c-cold" label="Of those, how many go cold" hint="An assumption. Ask yourself how many you think you lose." value={cold} set={setCold} min={0} max={100} step={5} show={v => `${v}%`} />
               <Range id="c-close" label="Enquiries that normally become customers" value={close} set={setClose} min={1} max={80} step={1} show={v => `${v}%`} />
-            </fieldset>
-            <fieldset>
-              <legend>Manual work</legend>
-              <Range id="c-ppl" label="People doing repetitive work" value={people} set={setPeople} min={1} max={30} step={1} show={v => String(v)} />
-              <Range id="c-hrs" label="Hours a day each person loses to it" value={hours} set={setHours} min={0.5} max={6} step={0.5} show={v => `${v}`} />
               <Range id="c-rate" label="Cost of one hour of their time" value={rate} set={setRate} min={100} max={2000} step={50} show={inr} />
-            </fieldset>
+            </details>
           </div>
           <div className="calc__out receipt" aria-live="polite">
             <div className="receipt__head" aria-hidden><b>CREATEDBYMOHIT</b><span>Estimate, cost of doing nothing</span></div>
