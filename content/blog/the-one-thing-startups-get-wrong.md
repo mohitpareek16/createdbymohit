@@ -4,7 +4,7 @@ description: "They hire a designer to make things beautiful. They should be hiri
 category: "Design & Digital Products"
 date: 2026-06-16
 readTime: "4 min read"
-cover: ""
+cover: "/blog/the-one-thing-startups-get-wrong/cover.svg"
 status: published
 ---
 When a startup finally decides to "invest in design," the brief is usually some version of: make this look better, fix the UI, make us look like a real company.

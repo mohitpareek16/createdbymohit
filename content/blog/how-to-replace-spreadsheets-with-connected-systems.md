@@ -4,7 +4,7 @@ description: "Spreadsheets are a brilliant first tool and a terrible operating s
 category: "Business Problem Solving"
 date: 2026-10-08
 readTime: "6 min read"
-cover: ""
+cover: "/blog/how-to-replace-spreadsheets-with-connected-systems/cover.svg"
 status: published
 ---
 Almost every growing business runs on spreadsheets at some point, and that's not a mistake. A spreadsheet is the fastest way to start tracking anything. The problem starts when five of them become the operating system for the whole company.

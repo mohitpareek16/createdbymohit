@@ -4,7 +4,7 @@ description: "It was designed around the database, not around the person doing t
 category: "Design & Digital Products"
 date: 2026-09-24
 readTime: "5 min read"
-cover: ""
+cover: "/blog/why-most-business-software-is-hard-to-use/cover.svg"
 status: published
 ---
 Customer-facing apps have become remarkably easy to use. The software people use at work every day often hasn't. Internal tools, admin panels and operations dashboards are still full of cluttered forms, mystery buttons and ten-step processes for a two-step job.

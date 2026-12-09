@@ -92,7 +92,7 @@ pages.push({
   html: `<h1>Insights</h1>${ul(posts.map(p => `<a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a>: ${esc(p.description)}`))}`,
 })
 for (const p of posts) {
-  const image = p.cover || '/og/home.png'
+  const image = p.cover ? p.cover.replace(/\.svg$/, '-og.png') : '/og/home.png'
   const url = `${SITE}/blog/${p.slug}`
   pages.push({
     path: `/blog/${p.slug}`, title: p.title, description: p.description, image, type: 'article', priority: '0.8', lastmod: p.date,

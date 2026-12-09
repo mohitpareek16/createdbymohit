@@ -4,7 +4,7 @@ description: "Before you hire anyone to build software, check whether a ready-ma
 category: "Business Problem Solving"
 date: 2026-12-07
 readTime: "6 min read"
-cover: ""
+cover: "/blog/build-buy-or-change-the-process/cover.svg"
 status: published
 ---
 When something keeps going wrong in a business, there are three ways to fix it: change how people work, buy a ready-made tool, or build something custom. Most of the time the right answer is the first or the second. Custom software is the right answer less often than people who sell it will tell you.

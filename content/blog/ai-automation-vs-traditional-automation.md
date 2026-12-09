@@ -4,7 +4,7 @@ description: "One follows rules and the other handles mess. Most businesses need
 category: "AI & Automation"
 date: 2026-10-22
 readTime: "5 min read"
-cover: ""
+cover: "/blog/ai-automation-vs-traditional-automation/cover.svg"
 status: published
 ---
 "Automation" and "AI automation" get used as if they mean the same thing. They don't, and mixing them up leads to expensive mistakes in both directions.

@@ -4,7 +4,7 @@ description: "Most feedback kills momentum. This is what good feedback looks lik
 category: "Design & Digital Products"
 date: 2026-03-10
 readTime: "5 min read"
-cover: ""
+cover: "/blog/giving-design-feedback/cover.svg"
 status: published
 ---
 Design feedback is one of the most expensive things a team does badly. A single poorly run feedback session can send a designer down a week-long rabbit hole, produce a worse outcome than before, and damage the trust between design and the rest of the business.
