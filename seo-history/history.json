@@ -1,0 +1,13 @@
+[
+ {
+  "date": "2026-12-09",
+  "health": {
+   "sitemap_urls": 47,
+   "non_200": 0,
+   "core_failing": [],
+   "ttfb_s": 0.172679,
+   "bad_urls": []
+  },
+  "bing": null
+ }
+]
