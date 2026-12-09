@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CALC_DEFAULTS } from '../../data/home'
 import { whatsappLink } from '../../data/studio'
+import { sendLead } from '../../lib/leads'
 
 const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN')
 
@@ -85,7 +86,7 @@ export default function Calculator() {
             </dl>
             <p className="calc__note">A rough estimate built from your own numbers, not a promise of results. A 30-minute call replaces the guesses with real figures.</p>
             <div className="calc__actions">
-              <a className="btn btn--primary" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Send my numbers on WhatsApp</a>
+              <a className="btn btn--primary" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" onClick={() => sendLead('calculator', { note: message })}>Send my numbers on WhatsApp</a>
               <Link className="btn" to="/booking">Book a call to check them</Link>
             </div>
           </div>

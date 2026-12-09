@@ -4,6 +4,7 @@ import { getAllWebsites } from '../../data/websites'
 import { workShot } from '../../data/shots'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { lenis } from '../../lib/lenis'
+import { sendLead } from '../../lib/leads'
 import { FAQ, INCLUDES, PROBLEM_CHIPS, BUSINESS_CHIPS, BUDGET_CHIPS } from '../../data/home'
 import { EMAIL, CALENDAR_URL, CALENDAR_EMBED, whatsappLink } from '../../data/studio'
 import type { PickGroup } from '../../lib/pick'
@@ -107,6 +108,7 @@ function Modal({ summary, onClose }: { summary: string; onClose: () => void }) {
     const phone = String(f.get('phone') || '').replace(/\D/g, '')
     if (!/^(91)?[6-9]\d{9}$/.test(phone)) { setErr('Enter a 10-digit Indian mobile number.'); return }
     setErr('')
+    sendLead('quote', { name: String(f.get('name') || ''), contact: phone + (f.get('email') ? ' / ' + f.get('email') : ''), note: summary, website: String(f.get('website') || '') })
     openWA([`Hi, I'd like to start a project.`, summary, `Name: ${f.get('name')}`, `Phone: ${phone}`, f.get('email') ? `Email: ${f.get('email')}` : ''].filter(Boolean).join('\n'))
     setDone(true)
   }
@@ -127,6 +129,7 @@ function Modal({ summary, onClose }: { summary: string; onClose: () => void }) {
             <label className="field2"><span>Name</span><input name="name" type="text" required autoComplete="name" /></label>
             <label className={`field2${err ? ' has-err' : ''}`}><span>WhatsApp number</span><input name="phone" type="tel" inputMode="tel" required autoComplete="tel" placeholder="98765 43210" aria-invalid={!!err} aria-describedby="phone-err" />{err && <span className="err" id="phone-err">{err}</span>}</label>
             <label className="field2"><span>Email (optional)</span><input name="email" type="email" autoComplete="email" /></label>
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hp" />
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <button type="submit" className="btn btn--primary">Send on WhatsApp</button>
               <button type="button" className="btn" onClick={onClose}>Cancel</button>
@@ -300,6 +303,7 @@ export function Intake() {
       `Contact: ${f.get('contact')}`,
     ].join('\n')
     setSent(text)
+    sendLead('contact', { name: String(f.get('name') || ''), contact: String(f.get('contact') || ''), problem: problem || turns[0]?.a || '', business: business || turns[1]?.a || '', business_name: bizName, budget: budget || turns[2]?.a || '', note: detail, website: String(f.get('website') || '') })
     answer(`${f.get('name')}, ${f.get('contact')}`)
   }
 
@@ -353,6 +357,7 @@ export function Intake() {
               <form onSubmit={finish} className="chat__form">
                 <label className="field2"><span>Your name</span><input name="name" type="text" required autoComplete="name" /></label>
                 <label className="field2"><span>WhatsApp number or email</span><input name="contact" type="text" required autoComplete="tel" /></label>
+                <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hp" />
                 <button type="submit" className="btn btn--primary">Continue</button>
               </form>
             )}

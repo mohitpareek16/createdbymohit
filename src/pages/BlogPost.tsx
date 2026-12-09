@@ -1,10 +1,12 @@
 import { Fragment, type ReactNode } from 'react'
-import { useParams, Link, Navigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import ArticleCover from '../components/home/ArticleCover'
+import NotFound from './NotFound'
+import { SOCIALS } from '../data/studio'
 import { ArticleCard } from '../components/home/Insights'
 import { getPost, getAllPosts } from '../data/blog'
 import imageSizes from '../data/image-sizes.json'
@@ -60,7 +62,7 @@ export default function BlogPost() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 300, damping: 40 })
 
-  if (!post) return <Navigate to="/blog" replace />
+  if (!post) return <NotFound />
 
   const all = getAllPosts()
   const related = [...all.filter(p => p.slug !== post.slug && p.category === post.category), ...all.filter(p => p.slug !== post.slug && p.category !== post.category)].slice(0, 3)
@@ -78,7 +80,7 @@ export default function BlogPost() {
           <h1 className="font-display" style={{ fontSize: 'clamp(42px, 6vw, 84px)', lineHeight: 1, letterSpacing: '-0.03em', marginTop: 18 }}>{post.title}</h1>
           <p style={{ fontSize: 'clamp(18px, 1.8vw, 22px)', lineHeight: 1.55, color: 'var(--ink-soft)', marginTop: 20, maxWidth: '46ch' }}>{post.subtitle}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 28 }}>
-            <img src="/mohit-pareek.jpg" alt="" width={40} height={40} style={{ width: 40, height: 40, borderRadius: 99, objectFit: 'cover', objectPosition: 'top' }} />
+            <img src="/team/mohit-avatar.webp" alt="" width={40} height={40} style={{ width: 40, height: 40, borderRadius: 99, objectFit: 'cover', objectPosition: 'top' }} />
             <div>
               <p style={{ fontSize: 14.5, fontWeight: 500 }}>Mohit Pareek</p>
               <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-ink-2)' }}>{post.category}, {post.readTime}, <time dateTime={post.date}>{formatDate(post.date)}</time></p>
@@ -91,7 +93,16 @@ export default function BlogPost() {
         <div className="wrap" style={{ maxWidth: 760, marginTop: 'clamp(40px, 6vw, 72px)' }}>
           <Body text={post.body} />
 
-          <aside style={{ marginTop: 56, padding: 'var(--space-xl)', background: 'var(--color-ink)', color: 'var(--color-paper)', borderRadius: 'var(--radius-card)' }}>
+          <section className="authorbox" aria-label="About the author">
+            <img src="/team/mohit-avatar.webp" alt="Mohit Pareek" width={72} height={72} loading="lazy" />
+            <div>
+              <p className="authorbox__name">Mohit Pareek</p>
+              <p className="authorbox__bio">Founder of CreatedByMohit. We solve business problems nobody has rethought in 10 to 15 years, with websites, internal tools and automations built to production level.</p>
+              <p className="authorbox__links"><Link to="/about">About us</Link>{SOCIALS.filter(s => ['LinkedIn', 'Instagram', 'YouTube'].includes(s.label)).map(s => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</p>
+            </div>
+          </section>
+
+          <aside style={{ marginTop: 40, padding: 'var(--space-xl)', background: 'var(--color-ink)', color: 'var(--color-paper)', borderRadius: 'var(--radius-card)' }}>
             <p className="label" style={{ color: 'var(--color-paper-3)' }}>Have a problem like this?</p>
             <p className="font-display" style={{ fontSize: 'clamp(28px, 3vw, 38px)', lineHeight: 1.1, marginTop: 12 }}>Tell us what’s slowing your business down.</p>
             <Link to="/#contact" className="btn btn--primary" style={{ marginTop: 22 }}>Discuss your problem</Link>

@@ -87,6 +87,21 @@ pages.push({
   html: '<h1>Built around how the team works</h1><p>Why we chose a custom admin for one team’s editing and visitor journey data, and what that choice involves.</p>',
 })
 pages.push({
+  path: '/about', title: 'About CreatedByMohit', description: 'We solve business problems that nobody has rethought in 10 to 15 years. Meet the team and see how we work.', image: '/og/home.png', priority: '0.7',
+  ld: [crumbs([['Home', '/'], ['About', '/about']])],
+  html: '<h1>We solve business problems nobody has rethought in 10 to 15 years.</h1><p>Led by Mohit Pareek. We sit with you, see how the work really moves, and bring it up to date with today’s tools: websites, internal tools and automations built to production level.</p>',
+})
+pages.push({
+  path: '/privacy', title: 'Privacy policy', description: 'What CreatedByMohit collects when you use this website, why, who sees it, and how to ask us to delete it.', image: '/og/home.png', priority: '0.3',
+  ld: [crumbs([['Home', '/'], ['Privacy policy', '/privacy']])],
+  html: '<h1>Privacy policy</h1><p>What we collect when you use this website, why, who handles it and how to ask us to delete it. Contact: ' + studio.EMAIL + '.</p>',
+})
+pages.push({
+  path: '/terms', title: 'Terms of use', description: 'The ground rules for using the CreatedByMohit website and how our project work is agreed.', image: '/og/home.png', priority: '0.3',
+  ld: [crumbs([['Home', '/'], ['Terms of use', '/terms']])],
+  html: '<h1>Terms of use</h1><p>The ground rules for using this website, and how project work is agreed in writing before it starts.</p>',
+})
+pages.push({
   path: '/blog', title: 'Insights: AI, design and business problem solving', description: 'Practical articles on AI automation, digital product design and fixing the operational problems that slow growing businesses down.', image: '/og/home.png', priority: '0.8', changefreq: 'weekly',
   ld: [crumbs([['Home', '/'], ['Insights', '/blog']]), { '@type': 'CollectionPage', name: 'Insights', url: `${SITE}/blog`, hasPart: posts.map(p => ({ '@type': 'Article', headline: p.title, url: `${SITE}/blog/${p.slug}` })) }],
   html: `<h1>Insights</h1>${ul(posts.map(p => `<a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a>: ${esc(p.description)}`))}`,
@@ -168,6 +183,14 @@ for (const pg of pages) {
   writeFileSync(join(dir, 'index.html'), render(pg))
 }
 writeFileSync(join(DIST, 'index.html'), render(pages[0]))
+
+// A real 404 page: Vercel serves dist/404.html with status 404 for any address that is not a built page.
+{
+  const nf = pages[0]
+  let html = render({ ...nf, path: '/404', title: 'Page not found', description: 'That page does not exist.', html: '<h1>This page isn’t here.</h1><p><a href="' + SITE + '">Go to the homepage</a></p>', ld: [] })
+  html = html.replace(/<meta name="robots"[^>]*>/g, '<meta name="robots" content="noindex, follow" />').replace(/<link rel="canonical"[^>]*>\s*/g, '')
+  writeFileSync(join(DIST, '404.html'), html)
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
   .map(p => `  <url>\n    <loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${p.lastmod ?? today}</lastmod>\n    <changefreq>${p.changefreq ?? 'monthly'}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`)

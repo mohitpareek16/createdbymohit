@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 
 const BASE_URL = 'https://createdbymohit.com'
-const DEFAULT_IMAGE = `${BASE_URL}/mohit-pareek.jpg`
+const DEFAULT_IMAGE = `${BASE_URL}/og/home.png`
 
 interface SEOProps {
   title: string
@@ -9,6 +9,7 @@ interface SEOProps {
   canonical?: string
   image?: string
   type?: 'website' | 'article'
+  noindex?: boolean
 }
 
 export default function SEO({
@@ -17,6 +18,7 @@ export default function SEO({
   canonical,
   image = DEFAULT_IMAGE,
   type = 'website',
+  noindex = false,
 }: SEOProps) {
   const url = canonical ? `${BASE_URL}${canonical}` : BASE_URL
 
@@ -25,6 +27,7 @@ export default function SEO({
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {noindex && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:type" content={type} />
       <meta property="og:title" content={title} />

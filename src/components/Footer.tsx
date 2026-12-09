@@ -53,6 +53,7 @@ export default function Footer() {
               <li><a href={to('pricing')}>Pricing</a></li>
               <li><Link to="/booking">Book a call</Link></li>
               <li><Link to="/checklist">Free checklist</Link></li>
+              <li><Link to="/about">About</Link></li>
               <li><Link to="/blog">Insights</Link></li>
             </ul>
           </div>
@@ -68,7 +69,7 @@ export default function Footer() {
         <AsciiWord word="mohit" />
         <div className="mj-legal">
           <span>© 2026 CreatedByMohit</span>
-          <span>We reply within one business day</span>
+          <span className="mj-legal__links"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><span>We reply within one business day</span></span>
         </div>
       </div>
     </footer>

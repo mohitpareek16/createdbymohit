@@ -3,6 +3,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import { CALENDAR_URL, CALENDAR_EMBED, EMAIL, WHATSAPP_NUMBER } from '../data/studio'
+import { sendLead } from '../lib/leads'
 
 const TITLE = 'Book a 30-minute problem call'
 const DESC = 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.'
@@ -46,6 +47,7 @@ function SlotRequest() {
       f.get('company') ? `Company: ${f.get('company')}` : '',
       `What keeps going wrong: ${f.get('problem')}`,
     ].filter(Boolean).join('\n')
+    sendLead('call', { name: String(f.get('name') || ''), contact: String(f.get('email') || ''), business_name: String(f.get('company') || ''), problem: String(f.get('problem') || ''), note: `${fmt(days[day])}, ${time} IST`, website: String(f.get('website') || '') })
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
     setSent(true)
   }
@@ -73,6 +75,7 @@ function SlotRequest() {
         <label className="field"><span>Email</span><input type="email" name="email" required autoComplete="email" inputMode="email" /></label>
       </div>
       <label className="field"><span>Company (optional)</span><input type="text" name="company" autoComplete="organization" /></label>
+      <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hp" />
       <label className="field"><span>What keeps going wrong?</span>
         <textarea name="problem" required rows={3} placeholder="Orders get re-typed into three tools and follow-ups slip." />
       </label>
