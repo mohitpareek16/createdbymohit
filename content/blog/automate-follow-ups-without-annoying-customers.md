@@ -4,7 +4,7 @@ description: "Follow-ups are the easiest job to automate and the easiest to get 
 category: "AI & Automation"
 date: 2026-12-03
 readTime: "5 min read"
-cover: ""
+cover: "/blog/automate-follow-ups-without-annoying-customers/cover.svg"
 status: published
 ---
 Yes, you can automate follow-ups without annoying anyone. The trick is to automate the reminder, not the relationship. A good automated follow-up stops the moment the customer replies, says something new each time, uses the channel they chose, and hands over to a person when it matters.

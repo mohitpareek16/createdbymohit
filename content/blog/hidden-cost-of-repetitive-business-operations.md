@@ -4,7 +4,7 @@ description: "The work nobody notices is usually the work costing you the most, 
 category: "Business Problem Solving"
 date: 2026-11-12
 readTime: "6 min read"
-cover: ""
+cover: "/blog/hidden-cost-of-repetitive-business-operations/cover.svg"
 status: published
 ---
 Ask a founder where their team's time goes and you'll hear about sales calls, client work and product. Sit with the team for a day and you'll see something else: copying a lead from Instagram into a sheet, forwarding the same PDF for the fortieth time, chasing a payment by hand, re-typing an order into a second system.

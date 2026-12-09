@@ -11,6 +11,10 @@ import imageSizes from '../data/image-sizes.json'
 const SIZES = imageSizes as Record<string, { w: number; h: number }>
 import { formatDate } from '../lib/posts'
 
+function BackArrow() {
+  return <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M15 9H3M8 4L3 9l5 5" /></svg>
+}
+
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*]+\*)/g).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={i} style={{ color: 'var(--ink)', fontWeight: 600 }}>{part.slice(2, -2)}</strong>
@@ -62,13 +66,15 @@ export default function BlogPost() {
   const related = [...all.filter(p => p.slug !== post.slug && p.category === post.category), ...all.filter(p => p.slug !== post.slug && p.category !== post.category)].slice(0, 3)
   return (
     <main>
-      <SEO title={`${post.title} | CreatedByMohit`} description={post.subtitle} canonical={`/blog/${post.slug}`} type="article" image={`https://createdbymohit.com${post.cover || '/og/home.png'}`} />
+      <SEO title={`${post.title} | CreatedByMohit`} description={post.subtitle} canonical={`/blog/${post.slug}`} type="article" image={`https://createdbymohit.com${post.cover ? post.cover.replace(/\.svg$/, '-og.png') : '/og/home.png'}`} />
       <motion.div aria-hidden style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 2, background: 'var(--red)', transformOrigin: '0 50%', zIndex: 60, scaleX }} />
       <Nav />
 
       <article style={{ paddingTop: 'clamp(120px, 14vw, 160px)' }}>
+        <div className="wrap backbar" style={{ maxWidth: 900 }}>
+          <Link to="/blog" className="backbtn"><BackArrow />All articles</Link>
+        </div>
         <header className="wrap" style={{ maxWidth: 900 }}>
-          <Link to="/blog" className="label link-u">Back to insights</Link>
           <h1 className="font-display" style={{ fontSize: 'clamp(42px, 6vw, 84px)', lineHeight: 1, letterSpacing: '-0.03em', marginTop: 18 }}>{post.title}</h1>
           <p style={{ fontSize: 'clamp(18px, 1.8vw, 22px)', lineHeight: 1.55, color: 'var(--ink-soft)', marginTop: 20, maxWidth: '46ch' }}>{post.subtitle}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 28 }}>
@@ -90,6 +96,7 @@ export default function BlogPost() {
             <p className="font-display" style={{ fontSize: 'clamp(28px, 3vw, 38px)', lineHeight: 1.1, marginTop: 12 }}>Tell us what’s slowing your business down.</p>
             <Link to="/#contact" className="btn btn--primary" style={{ marginTop: 22 }}>Discuss your problem</Link>
           </aside>
+          <Link to="/blog" className="backbtn backbtn--end"><BackArrow />Back to all articles</Link>
         </div>
       </article>
 

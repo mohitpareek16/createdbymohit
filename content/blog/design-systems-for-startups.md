@@ -4,7 +4,7 @@ description: "You don't need a design system. Until you do. Then you needed it t
 category: "Design & Digital Products"
 date: 2026-04-14
 readTime: "6 min read"
-cover: ""
+cover: "/blog/design-systems-for-startups/cover.svg"
 status: published
 ---
 "We're moving too fast to think about a design system right now."

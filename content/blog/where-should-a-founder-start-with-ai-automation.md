@@ -4,7 +4,7 @@ description: "Not with a chatbot. With the most boring, repetitive job in your b
 category: "AI & Automation"
 date: 2026-11-05
 readTime: "7 min read"
-cover: ""
+cover: "/blog/where-should-a-founder-start-with-ai-automation/cover.svg"
 status: published
 ---
 Every founder we talk to has the same question right now: "We should be doing something with AI. Where do we start?"
