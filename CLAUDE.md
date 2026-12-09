@@ -2,14 +2,18 @@
 
 React + Vite + TypeScript site for createdbymohit.com, deployed on Vercel from `main`. Voice: a professional team ("we") that knows what to build and what not to; never mention being small or a city in visible copy, plain English, focused on the client's problem. Never invent clients, metrics, prices or testimonials.
 
+## Branches
+
+This repo has exactly two branches: `main` (live; Vercel deploys it) and `update` (where all work happens). Never create any other branch. Start work with `git fetch origin && git checkout update && git merge origin/main`. To ship, open a PR from `update` to `main`, merge it, then reset `update` to `main` with `git push origin main:update`.
+
 ## Publishing blog articles
 
-Articles are markdown files in `content/blog/<slug>.md`. Merging a PR that adds one is the approval: Vercel deploys `main` automatically, and the build adds the page to the sitemap, RSS feed, `llms.txt` and per-page SEO tags.
+Articles are markdown files in `content/blog/<slug>.md`. A file with `status: published` goes live when `update` is merged into `main`; Vercel deploys `main` automatically, and the build adds the page to the sitemap, RSS feed, `llms.txt` and per-page SEO tags. The owner approves every article.
 
 Workflow for a new article (use the installed `blog` skills, e.g. `/blog write`, then `/blog seo-check`, `/blog geo`):
 
-1. Create a branch `blog/<slug>` from `main`. Never push articles straight to `main`.
-2. Add `content/blog/<slug>.md` with this frontmatter, then the body:
+1. Work on `update` (see Branches). Do not make an article branch.
+2. Add `content/blog/<slug>.md` as a PENDING draft: `status: draft` and `review: pending`. A draft is not published anywhere on the site, so `update` can be merged into `main` at any time without releasing it. Frontmatter:
 
 ```
 ---
@@ -19,14 +23,15 @@ category: "AI & Automation"            # or "Design & Digital Products", "Busine
 date: 2026-12-01                       # YYYY-MM-DD, today's date
 readTime: "6 min read"
 cover: ""                              # optional, e.g. "/blog/<slug>/cover.webp"; images live in public/blog/<slug>/
-status: published                      # or draft to keep it out of the site
+status: draft                          # becomes published only when the owner approves
+review: pending                        # removed when the owner approves
 ---
 ```
 
-3. Body format (a small markdown subset): `## ` and `### ` headings, `- ` and `1. ` lists, `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, fenced code, and images as `![alt](/blog/<slug>/file.webp)` with the caption on the next line. Internal links start with `/`.
+3. Body format (a small markdown subset): `## ` and `### ` headings, `- ` and `1. ` lists, `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, fenced code, and images as `![alt](/blog/<slug>/file.webp)` with the caption on the next line. No tables. Internal links start with `/`.
 4. Write as "we", original and sourced, 800 or more words, answer-first, with at least one link to `/booking` or `/checklist`. No invented statistics. No em dashes.
-5. Run `npm run blog:check` and `npm run build`; fix every failure.
-6. Open a PR titled `Article: <title>`. The "Blog check" GitHub Action runs `blog:check`. Do not merge it: the owner reviews the preview and merges to publish.
+5. Run `npm run blog:check` and `npm run build`; fix every failure. Commit and push to `update`.
+6. Show the article to the owner. Only after the owner approves in chat: set `status: published`, delete the `review:` line, commit, open a PR from `update` to `main`, merge it, then `git push origin main:update`.
 
 ## Settings the owner may change
 
