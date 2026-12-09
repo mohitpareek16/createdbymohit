@@ -31,7 +31,7 @@
       "total": 10,
       "missing_alt": 0,
       "empty_alt": 0,
-      "missing_dimensions": 10,
+      "missing_dimensions": 0,
       "first_image_lazy": false
     },
     "links": {
@@ -45,7 +45,7 @@
       "length": 74,
       "query_params": []
     },
-    "html_bytes": 14690,
+    "html_bytes": 15075,
     "dom": {
       "nodes": 198,
       "max_depth": 8,
@@ -69,13 +69,6 @@
     "description_relevance": 0.0
   },
   "findings": [
-    {
-      "id": "images-missing-dimensions",
-      "severity": "Medium",
-      "message": "Some images have no width and height attributes, which lets the layout shift while they load.",
-      "evidence": "10 of 10 images: https://createdbymohit.com/blog/agent-skills/frontend-des..., https://createdbymohit.com/blog/agent-skills/impeccable.webp, https://createdbymohit.com/blog/agent-skills/taste-skill...",
-      "count": 10
-    },
     {
       "id": "thin-content",
       "severity": "Medium",
@@ -117,9 +110,9 @@
   "summary": {
     "Critical": 0,
     "High": 0,
-    "Medium": 2,
+    "Medium": 1,
     "Low": 1,
-    "total": 3,
+    "total": 2,
     "checks_run": 45
   }
 }

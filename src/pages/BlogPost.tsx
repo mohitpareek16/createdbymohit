@@ -7,6 +7,8 @@ import SEO from '../components/SEO'
 import ArticleCover from '../components/home/ArticleCover'
 import { ArticleCard } from '../components/home/Insights'
 import { getPost, getAllPosts } from '../data/blog'
+import imageSizes from '../data/image-sizes.json'
+const SIZES = imageSizes as Record<string, { w: number; h: number }>
 import { formatDate } from '../lib/posts'
 
 function inline(text: string): ReactNode[] {
@@ -35,7 +37,7 @@ function Body({ text }: { text: string }) {
         const img = block.match(/^!\[([^\]]*)\]\(([^)]+)\)(?:\n(.+))?$/)
         if (img) return (
           <figure key={i}>
-            <img src={img[2]} alt={img[1]} loading="lazy" decoding="async" />
+            <img src={img[2]} alt={img[1]} loading="lazy" decoding="async" width={SIZES[img[2]]?.w} height={SIZES[img[2]]?.h} />
             {img[3] && <figcaption>{inline(img[3])}</figcaption>}
           </figure>
         )
