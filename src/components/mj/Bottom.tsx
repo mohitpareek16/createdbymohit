@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { getAllWebsites } from '../../data/websites'
+import { getAllWebsites, FEATURED, isLive } from '../../data/websites'
 import { workShot } from '../../data/shots'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { lenis } from '../../lib/lenis'
@@ -11,19 +11,11 @@ import type { PickGroup } from '../../lib/pick'
 
 const openWA = (text: string) => window.open(whatsappLink(text), '_blank', 'noopener')
 
-/* Work: collapsing cards */
-const WORK_GROUPS: { label: string; industries: string[] }[] = [
-  { label: 'Brands & agencies', industries: ['Marketing & Media', 'Marketing', 'Digital Marketing', 'Creator Economy', 'Commerce', 'Food & Beverage', 'Technology & Media'] },
-  { label: 'Travel & events', industries: ['Travel & Hospitality', 'Travel & Tourism', 'Events & Entertainment'] },
-  { label: 'Products & platforms', industries: ['Technology', 'Technology & Engineering', 'Technology & Education', 'Education & Technology', 'Education & Publishing', 'Agriculture & Technology', 'Finance & Investment', 'Real Estate & Rentals'] },
-  { label: 'Community', industries: ['Social Impact', 'Spirituality & Wellness', 'Culture & Spirituality', 'Culture & Community', 'Arts & Culture', 'Health & Wellness'] },
-]
-
+/* Work: every project on a 3D drum that turns as you scroll */
 export function Work() {
-  const all = getAllWebsites()
-  const groups = WORK_GROUPS.map(g => ({ ...g, items: all.filter(p => g.industries.includes(p.industry)) })).filter(g => g.items.length)
-  const list = groups.flatMap(g => g.items)
+  const list = getAllWebsites()
   const n = list.length
+  const nFeat = FEATURED.filter(slug => list.some(p => p.slug === slug)).length
   const sec = useRef<HTMLElement>(null)
   const [on, setOn] = useState(0)
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
@@ -34,8 +26,10 @@ export function Work() {
     const top = el.getBoundingClientRect().top + scrollY
     lenis.scrollTo(top + (i / (n - 1)) * (el.offsetHeight - innerHeight) + 2, { duration: 1.2 })
   }
+  const skip = () => { const nx = document.getElementById('pricing'); if (nx) lenis.scrollTo(nx, { offset: -72, duration: 1.2 }) }
   const p = list[on]
   const R = Math.round((n * 470) / (2 * Math.PI))
+  const status = isLive(p) ? 'Completed · Live' : 'Completed'
   return (
     <section ref={sec} className="drum-sec" id="work" aria-labelledby="work-h" style={{ ['--n' as string]: n }}>
       <div className="drum-sticky">
@@ -50,40 +44,44 @@ export function Work() {
         </div>
         <div className="cw drum-ui">
           <div className="drum-left">
-            <h2 id="work-h" className="h2">Real work, live today.</h2>
-            <p className="drum-count">{String(on + 1).padStart(2, '0')} / {n}</p>
+            <h2 id="work-h" className="h2">Real work, delivered.</h2>
+            <p className="drum-count">{String(on + 1).padStart(2, '0')} / {n} <span>of 50+ projects</span></p>
             <div className="drum-now" key={p.slug}>
               <h3>{p.title}</h3>
-              <p className="drum-meta">{p.category}, {p.year}</p>
+              <p className="drum-meta">{p.category} · {status}</p>
               <p className="drum-desc">{p.description}</p>
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn--primary">Visit the site</a>
+              <div className="drum-btns">
+                {isLive(p)
+                  ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn--primary">Visit the site</a>
+                  : <Link to={`/work/site/${p.slug}`} className="btn btn--primary">About this project</Link>}
+                {isLive(p) && <Link to={`/work/site/${p.slug}`} className="btn">Details</Link>}
+              </div>
             </div>
+            <button type="button" className="skipbtn" onClick={skip}>Skip to pricing <span aria-hidden>↓</span></button>
           </div>
           <nav className="drum-index" aria-label="All projects">
-            {groups.map(g => (
-              <div key={g.label}>
-                <p className="drum-index__h">{g.label}</p>
-                <ul>
-                  {g.items.map(s => {
-                    const i = list.indexOf(s)
-                    return <li key={s.slug}><button type="button" className={i === on ? 'is-on' : ''} aria-current={i === on} onClick={() => go(i)}>{s.title}</button></li>
-                  })}
-                </ul>
-              </div>
-            ))}
+            <p className="drum-index__h">Featured</p>
+            <ul>
+              {list.slice(0, nFeat).map((s, i) => <li key={s.slug}><button type="button" className={i === on ? 'is-on' : ''} aria-current={i === on} onClick={() => go(i)}>{s.title}</button></li>)}
+            </ul>
+            <p className="drum-index__h">More projects</p>
+            <ul>
+              {list.slice(nFeat).map((s, k) => { const i = nFeat + k; return <li key={s.slug}><button type="button" className={i === on ? 'is-on' : ''} aria-current={i === on} onClick={() => go(i)}>{s.title}</button></li> })}
+            </ul>
           </nav>
         </div>
       </div>
       <ul className="drum-mobile" aria-label="Projects">
         {list.map(s => (
           <li key={s.slug}>
-            <a href={s.url} target="_blank" rel="noopener noreferrer">
+            <Link to={`/work/site/${s.slug}`}>
               {workShot(s.slug) ? <img src={workShot(s.slug)} alt="" loading="lazy" decoding="async" /> : <span className="ribbon__ph" style={{ background: s.gradient }}><b>{s.title}</b></span>}
-              <b>{s.title}</b><span>{s.category}, {s.year}</span>
-            </a>
+              <b>{s.title}</b><span>{s.category} · {isLive(s) ? 'Completed · Live' : 'Completed'}</span>
+            </Link>
           </li>
         ))}
       </ul>
+      <p className="cw drum-mobile-more">Plus 50+ projects in total. <Link to="/booking">Ask us about one like yours.</Link></p>
     </section>
   )
 }
@@ -162,7 +160,7 @@ export function Pricing() {
       <div className="cw">
         <div className="sec-head" style={{ display: 'grid', gap: 20 }}>
           <h2 id="price-h" className="h2">Clear prices, before we build.</h2>
-          <p className="sub">Most projects start from ₹1 lakh. Move the slider to see what that usually looks like.</p>
+          <p className="sub">Most projects start from ₹1 lakh. If your need is smaller, tell us and we’ll say honestly whether we can help, or point you to a simpler option. Move the slider to see what a budget usually covers.</p>
         </div>
         <div className="seg2" role="tablist" aria-label="Pricing" style={{ marginTop: 28 }}>
           <button role="tab" aria-selected={tab === 'custom'} onClick={() => setTab('custom')}>Custom project</button>

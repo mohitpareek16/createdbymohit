@@ -1,45 +1,49 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getAllWebsites } from '../../data/websites'
-import { FACTS, IMPACT, PIPE } from '../../data/home'
+import { FACTS, IMPACT } from '../../data/home'
 import Scramble from '../fx/Scramble'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 const HEAD = ['Find the problem.', 'Build the fix.']
 
+const PROCESS = [
+  { t: 'Understand your business', d: 'We sit with you and learn how the business really runs.' },
+  { t: 'See how work flows today', d: 'We walk through your current flow and mark where it slows down.' },
+  { t: 'Propose ideas and features', d: 'You get two or three options, each with a price and a date.' },
+  { t: 'Research and design', d: 'We study what works elsewhere, then design the screens and steps.' },
+  { t: 'Build in phases', d: 'Working pieces ship one phase at a time, built to production standard.' },
+  { t: 'Test everything', d: 'Automated code tests and real-device checks before anything goes live.' },
+  { t: 'Review, fix and deliver', d: 'Your changes, then launch, handover and training. You own it all.' },
+]
+
 function Flow() {
   const [pos, setPos] = useState(0)
+  const [hold, setHold] = useState(false)
+  const reduce = useRef(false)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setPos(PIPE.length - 1); return }
-    let t: number
-    const step = (p: number) => {
-      setPos(p)
-      t = window.setTimeout(() => step(p === PIPE.length - 1 ? 0 : p + 1), p === PIPE.length - 1 ? 2600 : 1300)
-    }
-    step(0)
-    return () => window.clearTimeout(t)
+    reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce.current) setPos(PROCESS.length - 1)
   }, [])
+  useEffect(() => {
+    if (hold || reduce.current) return
+    const t = window.setTimeout(() => setPos(p => (p === PROCESS.length - 1 ? 0 : p + 1)), pos === PROCESS.length - 1 ? 2600 : 1900)
+    return () => window.clearTimeout(t)
+  }, [pos, hold])
   return (
-    <div className="flow" aria-label="Example: a late-night enquiry, before and after the fix">
-      <span className="flow__ex">Example</span>
-      <div className="flow__side flow__side--problem">
-        <span className="flow__tag">The problem</span>
-        <p className="msg" aria-hidden>hi do u do 2bhk?? need to see sat <span>11:42 pm</span></p>
-        <p className="flow__note">Seen the next morning. By then they have called someone else.</p>
-      </div>
-      <div className="flow__arrow" aria-hidden><i /></div>
-      <div className="flow__side flow__side--fix">
-        <span className="flow__tag flow__tag--fix">The fix</span>
-        <ol style={{ ['--p' as string]: pos }}>
-          {PIPE.map((label, i) => (
-            <li key={label} className={i === pos ? 'is-now' : i < pos ? 'is-done' : ''}>
-              <span className="flow__dot" aria-hidden />
-              <span className="flow__label">{label}</span>
-              {i === pos && <span className="lead-pill" key={pos}><i>R</i>Riya, 2 BHK enquiry</span>}
-            </li>
-          ))}
-        </ol>
-      </div>
+    <div className="pf" aria-label="How we solve a problem, in seven steps">
+      <span className="pf__cap">How we solve it</span>
+      <ol className="pf__list" style={{ ['--p' as string]: pos }}>
+        {PROCESS.map((s, i) => (
+          <li key={s.t} className={i === pos ? 'is-now' : i < pos ? 'is-done' : ''}>
+            <button type="button" onClick={() => { setPos(i); setHold(true) }} aria-current={i === pos ? 'step' : undefined}>
+              <span className="pf__n" aria-hidden>{i < pos ? '✓' : i + 1}</span>
+              <span className="pf__t">{s.t}</span>
+            </button>
+            <p className="pf__d">{s.d}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
@@ -88,7 +92,7 @@ export function Clients() {
   return (
     <section className="clients" id="clients" aria-labelledby="clients-h">
       <div className="cw">
-        <h2 id="clients-h" className="clients__h">{sites.length} brands we’ve built for</h2>
+        <h2 id="clients-h" className="clients__h">50+ projects we’ve built</h2>
       </div>
       <div className="logos">
         <ul className="logos__track">

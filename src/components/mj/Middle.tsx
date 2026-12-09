@@ -124,48 +124,13 @@ export function Services() {
 }
 
 const STEPS = [
-  {
-    t: 'Tell us what keeps going wrong',
-    d: 'Book a 30-minute problem call or send a WhatsApp. No technical words needed, just how the work moves today.',
-    vis: (
-      <div className="vis" aria-hidden>
-        <span className="cap">Example chat</span>
-        <span className="bub">Leads come in at night and we reply the next day.</span>
-        <span className="bub bub--me">Where do they come from, and who replies?</span>
-        <span className="bub">WhatsApp and 99acres. Mostly me.</span>
-      </div>
-    ),
-  },
-  {
-    t: 'We find the real problems',
-    d: 'We map where time, money or customers are lost, and separate the causes from the symptoms.',
-    vis: (
-      <div className="vis" aria-hidden>
-        <span className="cap">Example findings</span>
-        <div className="chips">
-          {['Slow first reply', 'No follow-up', 'Leads in three places', 'Founder answers everything', 'No clear numbers'].map((c, i) => <span key={c} className={`chip${i < 3 ? ' is-on' : ''}`} style={{ cursor: 'default' }}>{c}</span>)}
-        </div>
-      </div>
-    ),
-  },
-  {
-    t: 'You choose from 2–3 options',
-    d: 'Each option comes with a price and a date. Your team finalises the plan. Nothing starts without your yes.',
-    vis: (
-      <div className="vis" aria-hidden>
-        <span className="cap">Example proposal</span>
-        <div className="opt"><b>A. Change the process</b><span>No build</span></div>
-        <div className="opt is-pick"><b>B. Connect your tools</b><span>Chosen</span></div>
-        <div className="opt"><b>C. A custom tool</b><span>Bigger build</span></div>
-      </div>
-    ),
-  },
-  {
-    t: 'We build it and deliver',
-    d: 'Design, build, testing and launch, then handover and training for your team. You own everything.',
-    acc: true,
-    vis: <div className="done" aria-hidden>Problem fixed.</div>,
-  },
+  { t: 'We sit with you and understand the business', d: 'A 30-minute call, or a visit. You tell us how the work runs and what keeps going wrong. No technical words needed.', acc: false },
+  { t: 'We map how work flows today', d: 'We follow one enquiry, order or task from start to end and mark where time, money or customers are lost.', acc: false },
+  { t: 'We propose ideas and features', d: 'You get two or three options, each with a price and a date. Nothing starts without your yes.', acc: false },
+  { t: 'We research and design', d: 'We study what already works, then design the screens and steps with you, in your own look and voice.', acc: false },
+  { t: 'We build in phases', d: 'Working pieces ship phase by phase. We use AI where it speeds things up, and hand-check security, servers and production concerns.', acc: false },
+  { t: 'We test everything', d: 'Automated code tests, plus checks on real phones and browsers, before anything reaches your customers.', acc: false },
+  { t: 'You review, we fix and deliver', d: 'Your changes first, then launch, handover and training for your team. You own everything.', acc: true },
 ]
 
 export function Steps() {
@@ -178,7 +143,7 @@ export function Steps() {
       <div className="hs-sticky">
         <div className="cw hs-head">
           <h2 id="how-h" className="h2"><Scramble text="How it works. No surprises." /></h2>
-          <p className="sub">Four steps from “something keeps going wrong” to “that’s fixed”. You see the price before anything is built.</p>
+          <p className="sub">Seven steps from “something keeps going wrong” to “that’s fixed”. You see the price before anything is built.</p>
         </div>
         <motion.div className="hs-track" style={{ x }}>
           {STEPS.map((s, i) => (
@@ -189,11 +154,11 @@ export function Steps() {
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
               </div>
-              <div className="hs-vis">{s.vis}</div>
+              
             </article>
           ))}
         </motion.div>
-        <div className="cw"><div className="hs-bar"><motion.i style={{ width: line }} /></div></div>
+        <div className="cw hs-foot"><div className="hs-bar"><motion.i style={{ width: line }} /></div><a href="#work" className="skipbtn">Skip to our work ↓</a></div>
       </div>
     </section>
   )

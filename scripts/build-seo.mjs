@@ -217,7 +217,7 @@ const llms = `# ${BRAND}
 ${posts.map(p => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).join('\n')}
 
 ## Work
-${WEBSITES.map(w => `- [${w.title}](${SITE}/work/site/${w.slug}): ${w.category}, ${w.industry}, ${w.year}`).join('\n')}
+${WEBSITES.map(w => `- [${w.title}](${SITE}/work/site/${w.slug}): ${w.category}, ${w.industry}`).join('\n')}
 
 ## Contact
 - Email: ${studio.EMAIL}

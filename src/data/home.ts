@@ -1,5 +1,5 @@
 export const FACTS = [
-  { v: '31', l: 'websites and products shipped' },
+  { v: '50+', l: 'websites and products shipped' },
   { v: '50K+', l: 'people follow our work across LinkedIn, Instagram, Facebook, Threads and X' },
   { v: '2–3', l: 'options for every problem' },
   { v: '₹1L+', l: 'where projects start' },
@@ -69,7 +69,6 @@ export const SERVICES = [
   { n: '03', t: 'Automation and AI for the boring work', d: 'Follow-ups, reminders, data entry and first replies that run on their own, with a person stepping in when it matters.' },
 ]
 
-export const PIPE = ['New', 'Replied', 'Visit booked', 'Won']
 
 export const FAQ = [
   { q: 'Who will work on my project?', a: 'A professional team of designers and developers, led by Mohit Pareek. You talk to the people who do the work, not to a sales team.' },
