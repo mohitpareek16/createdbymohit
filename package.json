@@ -10,6 +10,7 @@
     "blog:check": "node scripts/check-posts.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^11.0.8",
     "lenis": "^1.3.26",
     "lucide-react": "^0.344.0",

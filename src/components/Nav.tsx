@@ -50,8 +50,10 @@ export default function Nav() {
     const io = new IntersectionObserver(es => {
       es.forEach(e => { if (e.isIntersecting) setActive(e.target.id) })
     }, { rootMargin: '-45% 0px -50% 0px' })
-    TABS.forEach(t => { const el = document.getElementById(t.id); if (el) io.observe(el) })
-    return () => io.disconnect()
+    const watch = () => { io.disconnect(); TABS.forEach(t => { const el = document.getElementById(t.id); if (el) io.observe(el) }) }
+    watch()
+    window.addEventListener('cbm:sections', watch)
+    return () => { io.disconnect(); window.removeEventListener('cbm:sections', watch) }
   }, [home])
 
   const movePill = (el: HTMLElement | null) => {
@@ -100,6 +102,7 @@ export default function Nav() {
         <nav id="mj-sheet" className="mj-sheet" aria-label="Menu">
           <div className="cw">
             {TABS.map(t => <a key={t.id} href={href(t.id)} onClick={() => setOpen(false)}>{t.label}</a>)}
+            <Link to="/about">About</Link>
             <Link to="/blog">All articles</Link>
             <Link to="/booking">Book a call</Link>
             <p style={{ marginTop: 24 }}><a href="mailto:hello@createdbymohit.com" style={{ fontSize: 16, fontWeight: 400, border: 0 }}>hello@createdbymohit.com</a></p>

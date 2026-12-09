@@ -1,31 +1,13 @@
 {
   "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.createdbymohit.com"
-        }
-      ],
-      "destination": "https://createdbymohit.com/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/call",
-      "destination": "/booking",
-      "permanent": true
-    },
-    {
-      "source": "/case-studies/custom-admin",
-      "destination": "/case-study",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.createdbymohit.com" }], "destination": "https://createdbymohit.com/:path*", "permanent": true },
+    { "source": "/call", "destination": "/booking", "permanent": true },
+    { "source": "/book", "destination": "/booking", "permanent": true },
+    { "source": "/case-studies/custom-admin", "destination": "/case-study", "permanent": true },
+    { "source": "/work", "destination": "/#work", "permanent": true },
+    { "source": "/services", "destination": "/#services", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/starting-core", "destination": "/about", "permanent": true },
+    { "source": "/testimonials", "destination": "/#testimonials", "permanent": true }
   ]
 }
