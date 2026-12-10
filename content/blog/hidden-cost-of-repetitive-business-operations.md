@@ -40,3 +40,7 @@ A well-run operation doesn't feel automated. It feels calm. Leads land in one pl
 That's the real return. Not the hours saved, but the ceiling removed.
 
 If you're not sure where your own team's hours are going, our [free hours checklist](/checklist) gives you a way to measure it in a week, and a [30-minute problem call](/booking) turns the answer into a plan.
+
+## Keep reading
+
+Once you know the cost, decide how to fix it with [build, buy or change the process](/blog/build-buy-or-change-the-process). Spreadsheets are often the first thing to go, see [how to replace spreadsheets with connected systems](/blog/how-to-replace-spreadsheets-with-connected-systems), and [where to start with AI automation](/blog/where-should-a-founder-start-with-ai-automation).

@@ -48,3 +48,7 @@ You've now told them: there's a goal, there are options, there's a rationale, an
 "What would need to be true for this to work for you?"
 
 It moves the conversation from subjective reaction to stated requirements. It gives the designer something to respond to. And it usually surfaces the real concern — which is almost never about the design itself.
+
+## Keep reading
+
+Feedback lands better on a shared base, see [design systems for startups](/blog/design-systems-for-startups). Also read [the one thing startups get wrong about design](/blog/the-one-thing-startups-get-wrong) and [why most business software is hard to use](/blog/why-most-business-software-is-hard-to-use).

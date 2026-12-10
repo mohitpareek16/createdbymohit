@@ -81,3 +81,7 @@ Before it goes live, send yourself an enquiry and let the whole sequence run. Re
 ## Where to start
 
 If you are not sure where your follow-ups are slipping, start by finding out. Our free [hours checklist](/checklist) shows five common places a business loses time, and follow-ups are usually one of them. If you would rather talk it through, you can [book a free 30-minute problem call](/booking). We will look at how enquiries move through your business today and tell you honestly whether you need automation, a better list, or just a clearer process.
+
+## Keep reading
+
+Choosing the tool is a separate question, covered in [AI automation versus traditional automation](/blog/ai-automation-vs-traditional-automation). If you are unsure whether to automate at all, start with [where a founder should begin](/blog/where-should-a-founder-start-with-ai-automation). Follow-ups only help if the first screen gets the enquiry, see [what a website needs to turn visitors into enquiries](/blog/website-that-turns-visitors-into-enquiries).

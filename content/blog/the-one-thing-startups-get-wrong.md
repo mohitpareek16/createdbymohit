@@ -36,3 +36,7 @@ Hire for judgment, not output. The portfolio question isn't "did they make beaut
 Early-stage design success isn't measured in Dribbble shots or pixel perfection. It's measured in: how fast does the team align after a design review? How often do we ship something and immediately know it's wrong?
 
 Great design at an early startup means fewer bad bets. That's it.
+
+## Keep reading
+
+Two practical next reads: [design systems for startups](/blog/design-systems-for-startups) and [how to give design feedback that helps](/blog/giving-design-feedback). For a live example, see [what a website needs to turn visitors into enquiries](/blog/website-that-turns-visitors-into-enquiries).

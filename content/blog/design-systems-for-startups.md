@@ -55,3 +55,7 @@ When two designers are working in parallel. When handoff documentation is taking
 Don't wait for the pain to be unbearable. The best time to build a system is when you have exactly one designer and two developers and a product that works.
 
 That's the moment everything is still small enough to fix properly.
+
+## Keep reading
+
+Design systems work best when feedback is clear, see [how to give design feedback that helps](/blog/giving-design-feedback). For the bigger picture, read [the one thing startups get wrong about design](/blog/the-one-thing-startups-get-wrong), and how it plays out on [a website that turns visitors into enquiries](/blog/website-that-turns-visitors-into-enquiries).

@@ -82,3 +82,7 @@ If every conversation ends in "we should build it", be careful. A good partner i
 Take the problem you wrote down at the start and run it through the four questions above. If the answer is clear, you have just saved yourself a consultation. If it is not, that is exactly what a conversation is for.
 
 We offer a free 30-minute call for this. You tell us what keeps going wrong, we look at how the work moves today, and we tell you honestly which of the three paths fits, even if the answer is that you should not build anything yet. You can [book a time here](/booking).
+
+## Keep reading
+
+If the answer is to change the process first, [the hidden cost of repetitive operations](/blog/hidden-cost-of-repetitive-business-operations) shows how to put a number on it. If it is to build, see [how to replace spreadsheets with connected systems](/blog/how-to-replace-spreadsheets-with-connected-systems), and [why most business software is hard to use](/blog/why-most-business-software-is-hard-to-use) before you commission anything.
