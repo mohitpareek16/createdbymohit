@@ -4,9 +4,8 @@ description: "A website gets enquiries when visitors know what you do, what happ
 category: "Design & Digital Products"
 date: 2026-12-10
 readTime: "6 min read"
-cover: ""
-status: draft
-review: pending
+cover: "/blog/website-that-turns-visitors-into-enquiries/cover.svg"
+status: published
 ---
 
 A website turns visitors into enquiries when three things are clear within the first screen: what you do, who it is for, and the one easy way to get in touch. Everything else, from animations to fancy sections, is secondary. If a visitor has to hunt for any of these three, most of them will simply leave.
