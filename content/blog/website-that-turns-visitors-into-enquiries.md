@@ -90,3 +90,7 @@ If two or more of these fail, you have found where enquiries are leaking, and yo
 Many of these fixes are small enough to do yourself. If you work through the list and enquiries still do not move, the cause is usually deeper: the offer is unclear, the process behind the website is slow, or the site is built in a way that makes changes hard.
 
 That is the kind of problem we look at first. We start with how your enquiries actually flow, then recommend the smallest fix that works, which is sometimes a new website and sometimes not. If you want a second pair of eyes, [book a free 30-minute call](/booking) and bring your current site. Or run through our [free checklist](/checklist) first to see where the gaps are.
+
+## Keep reading
+
+Design choices matter here, see [the one thing startups get wrong about design](/blog/the-one-thing-startups-get-wrong) and [why most business software is hard to use](/blog/why-most-business-software-is-hard-to-use). If enquiries pile up, [the hidden cost of repetitive operations](/blog/hidden-cost-of-repetitive-business-operations) explains what slow handling costs.

@@ -49,3 +49,7 @@ Sometimes the honest answer is no. If a task follows a fixed rule every time, tr
 The question was never "how do we use AI?" It's "what problem are we solving, and is AI the simplest way to solve it?"
 
 If you would like a second pair of eyes on which job to automate first, [book a free 30-minute problem call](/booking). We will look at how the work moves today and tell you honestly where to start, even if the answer is not to build anything yet.
+
+## Keep reading
+
+Next, read [AI automation versus traditional automation](/blog/ai-automation-vs-traditional-automation) to pick the right kind, and [how to automate follow-ups without annoying customers](/blog/automate-follow-ups-without-annoying-customers) for a safe first project. To judge the payoff, see [the hidden cost of repetitive operations](/blog/hidden-cost-of-repetitive-business-operations).

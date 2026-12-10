@@ -46,3 +46,7 @@ Pick one repetitive job and answer three questions. What goes in: a form with fi
 If the input is structured and the rule is clear, use traditional automation and stop there. If the input is messy but a mistake is cheap, add AI for that one step. If a mistake is expensive, let AI draft and keep a person in charge of sending.
 
 Most businesses end up with a small number of each: a handful of reliable rules, plus one or two narrow AI steps where the input is genuinely messy. If you want help working out which is which for your business, [book a 30-minute problem call](/booking).
+
+## Keep reading
+
+Not sure where to begin? Read [where a founder should start with AI automation](/blog/where-should-a-founder-start-with-ai-automation). Once something is automated, [follow-ups that do not annoy customers](/blog/automate-follow-ups-without-annoying-customers) is a good first use. To see what manual work costs you today, read [the hidden cost of repetitive operations](/blog/hidden-cost-of-repetitive-business-operations).
