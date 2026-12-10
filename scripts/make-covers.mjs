@@ -2,7 +2,7 @@
 // plus a 1200x630 cover-og.png for social previews (needs Playwright).
 //   node scripts/make-covers.mjs            draw every cover below
 //   node scripts/make-covers.mjs <slug>     draw one
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
 
 const G = '#4ADE80', G2 = '#1FA55A', W = '#F3F5F4', DIM = '#8E9894', BG = '#0A0C0B'
 const FONT = "Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif"
@@ -107,6 +107,15 @@ ${t(150, 870, 'Twenty fields, one job', { size: 36, w: 600, fill: DIM, ls: 0 })}
 ${card(860, 290, 640, 590, { stroke: G })}${t(910, 370, 'Built around you', { size: 54, fill: G })}
 ${t(910, 520, 'What do you', { size: 60 })}${t(910, 590, 'need to do?', { size: 60 })}
 ${pill(910, 650, 540, 120, 'Book a visit', { size: 56 })}${t(910, 850, 'One job, one clear step', { size: 36, w: 600, fill: DIM, ls: 0 })}`,
+  'website-that-turns-visitors-into-enquiries': () => `${head('Visitor to enquiry', 'Three things on the first screen')}
+${card(100, 270, 820, 620)}${card(100, 270, 820, 80, { r: 30, fill: 'rgba(255,255,255,.05)' })}${circ(150, 310, 9, { fill: DIM })}${circ(182, 310, 9, { fill: DIM })}${circ(214, 310, 9, { fill: DIM })}
+${t(160, 460, 'Dental clinic', { size: 64 })}${t(160, 535, 'for families.', { size: 64, fill: G })}
+${t(160, 595, 'Open six days. Reply within a day.', { size: 34, w: 600, fill: DIM, ls: 0 })}
+${pill(160, 650, 440, 110, 'Message us', { size: 48 })}${card(640, 650, 220, 110, { r: 55, fill: 'none', stroke: 'rgba(255,255,255,.3)' })}${t(750, 718, 'Call', { size: 44, anchor: 'middle', w: 700, ls: 0 })}
+${t(160, 840, 'What, for whom, how to reach us', { size: 32, w: 600, fill: DIM, ls: 0 })}
+${[['1', 'What you do', 410], ['2', 'Who it is for', 560], ['3', 'One easy way in', 710]].map(([n, l, y]) => `${tick(1010, +y, 40)}${t(1090, +y + 18, l, { size: 52, ls: 0 })}`).join('\n')}
+${arrow(1010, 790, 1010, 850, { sw: 7 })}${t(1090, 880, 'Enquiry', { size: 64, fill: G })}`,
+
 }
 
 // small helpers used above
@@ -128,9 +137,12 @@ try {
   const pg = await b.newPage({ viewport: { width: 1200, height: 630 } })
   for (const slug of Object.keys(scenes)) {
     if (only && only !== slug) continue
-    await pg.setContent(`<body style="margin:0"><img src="file://${process.cwd()}/public/blog/${slug}/cover.svg" style="width:1200px;height:630px;object-fit:cover;display:block">`)
+    const html = `${process.cwd()}/public/blog/${slug}/.og.html`
+    writeFileSync(html, `<body style="margin:0"><img src="cover.svg" style="width:1200px;height:630px;object-fit:cover">`)
+    await pg.goto(`file://${html}`)
     await pg.waitForTimeout(150)
     await pg.screenshot({ path: `public/blog/${slug}/cover-og.png` })
+    unlinkSync(html)
   }
   await b.close()
   console.log('social previews written')
