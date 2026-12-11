@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Scramble from '../fx/Scramble'
+import Explainer from '../Explainer'
 
 const POINTS = [
   { t: 'A product is built for the average company', d: 'Yours is not average. The way your business moves is the thing that makes it yours, and a ready-made product cannot know it.' },
@@ -26,6 +27,7 @@ export function Thesis() {
             <p>Your system decides what gets built, so every tool fits how you already work.</p>
           </div>
         </div>
+        <Explainer title="Watch: why products should fit the system" sub="A short explainer of how we think about it." />
         <ul className="th__pts">
           {POINTS.map((p, i) => <li key={p.t}><span aria-hidden>0{i + 1}</span><h3>{p.t}</h3><p>{p.d}</p></li>)}
         </ul>
