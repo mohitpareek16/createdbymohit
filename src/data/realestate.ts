@@ -74,10 +74,17 @@ export const RE_PROCESS = [
 ]
 
 export const RE_PACKS = [
-  { n: 'Never Miss a Lead', h: 'Enquiry Collector, Instant Reply, Buyer Checker, Follow-up Helper', g: 'Any agent or broker' },
-  { n: 'Close More', h: 'Never Miss a Lead, plus Property Matcher, Visit Booker, Deal Tracker, Daily Summary', g: 'Teams with several agents' },
-  { n: 'Full Office', h: 'Chosen helpers across all steps, built around your process', g: 'Larger agencies and developers’ sales teams' },
+  { n: 'Never Miss a Lead', g: 'Any agent or broker', items: ['Enquiry Collector', 'Instant Reply', 'Buyer Checker', 'Follow-up Helper'] },
+  { n: 'Close More', g: 'Teams with several agents', items: ['Everything in Never Miss a Lead', 'Property Matcher', 'Visit Booker', 'Deal Tracker', 'Daily Summary'] },
+  { n: 'Full Office', g: 'Larger agencies and developers’ sales teams', items: ['Chosen helpers across all steps', 'Built around your process', 'Connected to your WhatsApp, phone, email, website and CRM'] },
 ]
+
+export const RE_CHECKS: Record<string, string[][]> = {
+  India: [['RERA registration details', 'Added to every ad'], ['Language', 'Hindi, local languages and English'], ['Channel', 'WhatsApp first'], ['Marketing messages', 'Consent recorded']],
+  Dubai: [['Trakheesi permit', 'Added to every ad'], ['Language', 'Arabic and English'], ['Marketing calls', '9 am to 6 pm only'], ['Do-not-call check', 'Done before each call']],
+  USA: [['AI voice calls', 'Consent first'], ['Do-not-call list', 'Checked'], ['State rules', 'Applied by state'], ['Fair housing wording', 'Reviewed']],
+  UK: [['Marketing calls', 'Specific consent'], ['UK GDPR', 'Applied'], ['Anti-money laundering', 'Checks prompted'], ['Valuations', 'Booked into open slots']],
+}
 
 export const RE_SUPPORT = [
   'We reply to problems the same working day.',
