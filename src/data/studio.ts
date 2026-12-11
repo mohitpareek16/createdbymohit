@@ -32,5 +32,5 @@ export const ARTICLE_CATEGORIES = ['AI & Automation', 'Design & Digital Products
 
 // Explainer video on YouTube (unlisted works). Paste the video id or the full link, e.g. https://youtu.be/AbC123xyz_- .
 // Empty means no video section is shown.
-export const EXPLAINER_VIDEO = ''
+export const EXPLAINER_VIDEO = 'https://youtu.be/okDHRyBv-fs'
 export const explainerId = (EXPLAINER_VIDEO.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [, /^[\w-]{11}$/.test(EXPLAINER_VIDEO) ? EXPLAINER_VIDEO : ''])[1] || ''
