@@ -26,8 +26,8 @@ function frame(body, seed = 0) {
   const flip = seed % 2 ? 1 : 0
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="${FONT}" role="img">
 <defs>
-<radialGradient id="g1" cx="${flip ? .12 : .88}" cy=".05" r=".75"><stop offset="0" stop-color="${G}" stop-opacity=".45"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2" cx="${flip ? .9 : .08}" cy="1" r=".6"><stop offset="0" stop-color="${G}" stop-opacity=".16"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient>
+<radialGradient id="g1" cx="${flip ? .12 : .88}" cy=".05" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="${flip ? .9 : .08}" cy="1" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".13"/></pattern>
 </defs>
 <rect width="1600" height="1000" fill="${BG}"/><rect width="1600" height="1000" fill="url(#dots)"/><rect width="1600" height="1000" fill="url(#g1)"/><rect width="1600" height="1000" fill="url(#g2)"/>

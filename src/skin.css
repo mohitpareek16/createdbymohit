@@ -1,0 +1,88 @@
+/* ══ Site skin: the real estate page style across the whole site. Loaded last.
+   Monochrome (ink on paper, white on black), solid rounded cards, green only as the accent. ══ */
+:root {
+  --bg: #fafafa; --bg2: #f4f4f4; --card: #f1f1f1; --card2: #ebebeb;
+  --line: rgba(11,11,11,.1); --line2: rgba(11,11,11,.2);
+  --ink: #0b0b0b; --ink2: #3a3a3a; --mut: rgba(11,11,11,.58);
+  --acc: #1a8f4c; --acc2: #15803d; --acc-ink: #ffffff; --acc-text: #1a8f4c;
+  --glass: var(--card); --glass-line: transparent;
+  --halo: transparent; --spot: transparent; --beam: rgba(74,222,128,.35); --beam-edge: #4ade80;
+  --glow: transparent; --shadow-sheet: 0 30px 70px -40px rgba(0,0,0,.25);
+  --r: 20px; --r-lg: 28px;
+}
+[data-theme="dark"] {
+  --bg: #070707; --bg2: #0b0b0b; --card: #121212; --card2: #181818;
+  --line: rgba(255,255,255,.12); --line2: rgba(255,255,255,.22);
+  --ink: #f5f5f5; --ink2: #c4c4c4; --mut: rgba(245,245,245,.58);
+  --acc: #4ade80; --acc2: #22c55e; --acc-ink: #04210f; --acc-text: #4ade80;
+  --glass: var(--card); --glass-line: transparent;
+  --halo: transparent; --spot: transparent; --beam: rgba(74,222,128,.35); --beam-edge: #4ade80;
+  --glow: transparent; --shadow-sheet: 0 30px 80px -40px rgba(0,0,0,.9);
+}
+body { background: var(--bg); }
+
+/* no ambient green light, no frosted glass: solid rounded cards */
+.sec::before, main > section:nth-of-type(even)::before { display: none; }
+.layer, .calc__out, .step, .intake, .stem, .card, .qcard, .quote, .tm__c, .faqi, .ba-list, .proofs__c, .modal__box {
+  background: var(--card); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: var(--r-lg);
+}
+.sec[style*="background"] { background: var(--bg2) !important; }
+
+/* headings and eyebrows as on the real estate page */
+.h2, .th__h { font-weight: 600; letter-spacing: -.04em; }
+.sub, .th__lead { color: var(--mut); }
+.th__eye, .cap, .step__n { color: var(--mut); letter-spacing: .16em; }
+.th__eye { display: inline-flex; align-items: center; gap: 8px; }
+.th__eye::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+
+/* buttons: inverse pill as the main action, outline otherwise */
+.btn { border-radius: 99px; }
+.btn--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn--primary:hover { background: var(--ink); filter: none; transform: translateY(-2px); }
+.nav .btn--primary, .nav__cta { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.calc__actions .btn--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.step--acc { background: var(--ink); color: var(--bg); }
+.step--acc * { color: inherit; }
+
+/* hero: rounded black panel with a soft white spotlight, always dark inside */
+.hero3 { --ink: #f5f5f5; --ink2: #c4c4c4; --mut: rgba(245,245,245,.6); --line: rgba(255,255,255,.14); --line2: rgba(255,255,255,.25); --bg: #050505; --card: #121212; --acc-text: #4ade80; --acc: #4ade80; --acc-ink: #04210f;
+  margin: 84px clamp(8px, 1.4vw, 20px) 0; border-radius: clamp(24px, 3vw, 40px); background: #050505; color: var(--ink); border: 1px solid rgba(255,255,255,.08); padding-top: clamp(48px, 6vw, 88px) !important; }
+.hero3::before { display: block !important; content: ""; position: absolute; inset: -30% auto auto -10%; width: 70%; height: 90%; z-index: -1; background: radial-gradient(closest-side, rgba(255,255,255,.2), transparent 70%); filter: blur(30px); transform: rotate(-18deg); animation: none; border-radius: 0; right: auto; top: -30%; }
+.hero3::after { display: none !important; }
+.hero3__fx { display: none; }
+.hero3 .btn--primary { background: #f5f5f5; color: #050505; border-color: #f5f5f5; }
+.hero3 .btn { color: #f5f5f5; border-color: rgba(255,255,255,.25); }
+.hero3 .btn--primary { color: #050505; }
+.hero3 h1 { font-weight: 500; }
+.hero3__word.is-mark { color: #04210f; }
+.pf { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); backdrop-filter: none; }
+.pf__n { background: #050505; }
+.pf li.is-done .pf__n, .pf li.is-now .pf__n { background: #f5f5f5; border-color: #f5f5f5; color: #050505; }
+.pf li.is-now .pf__n { box-shadow: 0 0 0 6px rgba(255,255,255,.15); }
+.pf__list::after { background: #f5f5f5; }
+.pf__cap { color: rgba(245,245,245,.6); }
+
+/* logo strip and chips stay quiet */
+.logos__track a { color: var(--mut); }
+.logos__track i { background: var(--ink) !important; opacity: .35; }
+
+/* gradients and glows from the old look */
+.stem, .bento__cta { background-image: none; }
+.bento__cta { background: var(--ink); color: var(--bg); }
+.bento__cta * { color: inherit; }
+.opener { background: #050505; }
+
+/* more overrides */
+.calc__actions .btn--primary, .calc__actions .btn--primary:hover { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
+.th__way--new { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.th__way--new > span, .th__way--new .th__row i { color: color-mix(in srgb, var(--bg) 60%, transparent); }
+.th__way--new p { color: color-mix(in srgb, var(--bg) 75%, transparent); }
+.th__way--new .th__row b { border-color: color-mix(in srgb, var(--bg) 30%, transparent); color: var(--bg); }
+.th__way--new .th__row b:first-child { background: #4ade80; color: #04210f; border-color: #4ade80; }
+.orbs { display: none; }
+.mj-foot { margin: 0 clamp(8px, 1.4vw, 20px) clamp(8px, 1.4vw, 20px); border-radius: clamp(24px, 3vw, 40px); background: var(--card); }
+.gen__art { background: radial-gradient(70% 90% at 85% 8%, rgba(255,255,255,.2), transparent 62%), radial-gradient(rgba(255,255,255,.14) 1px, transparent 1.4px) 0 0 / 22px 22px !important; }
+.gen__cat { background: rgba(255,255,255,.1); color: #f5f5f5; border-color: rgba(255,255,255,.2); }
+.drum-sec .drum__card, .drum-card { box-shadow: none; }
+.ba-mark { background: #4ade80; color: #04210f; }
+.drum__card.is-on { box-shadow: 0 0 0 1px var(--line2), 0 30px 80px -30px rgba(0,0,0,.4); }
