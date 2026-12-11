@@ -87,6 +87,11 @@ pages.push({
   html: '<h1>Built around how the team works</h1><p>Why we chose a custom admin for one team’s editing and visitor journey data, and what that choice involves.</p>',
 })
 pages.push({
+  path: '/real-estate', title: 'AI helpers for real estate agents and brokers', description: 'Every enquiry gets a quick reply and a follow-up. 32 AI helpers built around how your real estate company works, for India, Dubai, the USA and the UK.', image: '/og/home.png', priority: '0.9',
+  ld: [crumbs([['Home', '/'], ['Real estate', '/real-estate']])],
+  html: '<h1>Every enquiry answered. Every lead followed up.</h1><p>For real estate agents, brokers and agencies. We add AI to the way your company already works, from the first enquiry to after the deal: instant replies, steady follow-up, visit booking, listings, paperwork and a daily summary for the owner. 32 helpers, and you pick only the ones you need. Set up for India, Dubai, the USA and the UK. Backed by Kontent Media Private Limited and Founders of UAE.</p><p>Contact us on WhatsApp, by email, or book a free 30-minute call.</p>',
+})
+pages.push({
   path: '/about', title: 'About CreatedByMohit', description: 'We solve business problems that nobody has rethought in 10 to 15 years. Meet the team and see how we work.', image: '/og/home.png', priority: '0.7',
   ld: [crumbs([['Home', '/'], ['About', '/about']])],
   html: '<h1>We solve business problems nobody has rethought in 10 to 15 years.</h1><p>Led by Mohit Pareek. We sit with you, see how the work really moves, and bring it up to date with today’s tools: websites, internal tools and automations built to production level.</p>',

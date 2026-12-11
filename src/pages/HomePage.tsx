@@ -9,6 +9,7 @@ import Brands from '../components/fx/Brands'
 import Intro from '../components/fx/Intro'
 import Cursor from '../components/fx/Cursor'
 import Testimonials from '../components/mj/Testimonials'
+import { Thesis, Industries } from '../components/mj/Thesis'
 import LazySection from '../components/LazySection'
 import { lenis } from '../lib/lenis'
 import { useReveal, useScrollBar, useSpotlight } from '../hooks/useMotion'
@@ -54,11 +55,12 @@ export default function HomePage() {
       <Nav />
       <Hero />
       <Brands />
+      <Thesis />
       <Impact />
       <Testimonials />
+      <Industries />
       <LazySection delay={1700} id="fix" load={() => import('../components/mj/Middle').then(m => ({ default: m.Bento }))} minHeight={720} />
       <LazySection delay={1920} id="calculator" load={() => import('../components/mj/Calculator')} minHeight={640} />
-      <LazySection delay={2140} id="services" load={() => import('../components/mj/Middle').then(m => ({ default: m.Services }))} minHeight={640} />
       <LazySection delay={2360} id="how" load={() => import('../components/mj/Middle').then(m => ({ default: m.Steps }))} minHeight={720} />
       <LazySection delay={2580} id="work" load={() => import('../components/mj/Bottom').then(m => ({ default: m.Work }))} minHeight={800} />
       <LazySection delay={2800} id="pricing" load={() => import('../components/mj/Bottom').then(m => ({ default: m.Pricing }))} minHeight={720} />

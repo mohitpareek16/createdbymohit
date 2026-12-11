@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 const TABS = [
-  { label: 'What we fix', id: 'fix' },
-  { label: 'Services', id: 'services' },
+  { label: 'Our view', id: 'view' },
+  { label: 'Industries', id: 'industries' },
   { label: 'How it works', id: 'how' },
   { label: 'Work', id: 'work' },
   { label: 'Pricing', id: 'pricing' },
@@ -102,6 +102,7 @@ export default function Nav() {
         <nav id="mj-sheet" className="mj-sheet" aria-label="Menu">
           <div className="cw">
             {TABS.map(t => <a key={t.id} href={href(t.id)} onClick={() => setOpen(false)}>{t.label}</a>)}
+            <Link to="/real-estate">Real estate</Link>
             <Link to="/about">About</Link>
             <Link to="/blog">All articles</Link>
             <Link to="/booking">Book a call</Link>
