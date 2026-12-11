@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img">
 <defs>
-<radialGradient id="g1" cx="0.88" cy=".05" r=".75"><stop offset="0" stop-color="#4ADE80" stop-opacity=".45"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2" cx="0.08" cy="1" r=".6"><stop offset="0" stop-color="#4ADE80" stop-opacity=".16"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></radialGradient>
+<radialGradient id="g1" cx="0.88" cy=".05" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="0.08" cy="1" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".13"/></pattern>
 </defs>
 <rect width="1600" height="1000" fill="#0A0C0B"/><rect width="1600" height="1000" fill="url(#dots)"/><rect width="1600" height="1000" fill="url(#g1)"/><rect width="1600" height="1000" fill="url(#g2)"/>

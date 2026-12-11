@@ -8,6 +8,7 @@ import App from './App.tsx'
 import './index.css'
 import './site.css'
 import './scenes.css'
+import './skin.css'
 
 initAnalytics()
 
