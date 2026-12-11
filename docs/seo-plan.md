@@ -18,3 +18,8 @@ Not based on search-volume data (no keyword tool is connected). Topics are chose
 - Every new article links to 2 to 3 articles in its cluster, using different anchor wording each time, and ends with the Keep reading block.
 - Buying-intent angle first (cost, how to choose, comparison, "near me" for local pages), then education.
 - No statistics we cannot source; no invented clients or prices.
+
+## Industry cluster: real estate (page: /real-estate)
+Articles for agents, brokers and agencies, written in the AI & Automation or Business Problem Solving category, each linking to /real-estate and to 2 to 3 related articles.
+Ideas: how fast should a real estate agent reply to an enquiry; follow-up schedule for property leads; WhatsApp for real estate agents (India and Dubai); how to qualify a buyer with three questions; reviving old leads; a daily report for a brokerage owner; RERA and Trakheesi basics for ads (pointing readers to their adviser); site visit no-shows and reminders; CRM vs AI helpers for small brokerages.
+Next industry after real estate: agencies.
