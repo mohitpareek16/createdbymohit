@@ -5,7 +5,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import { EMAIL, whatsappLink } from '../data/studio'
-import { RE_COMPARE, RE_STEPS, RE_MARKETS, RE_PROCESS, RE_PACKS, RE_SUPPORT } from '../data/realestate'
+import { RE_COMPARE, RE_STEPS, RE_MARKETS, RE_PROCESS, RE_PACKS, RE_SUPPORT, RE_CHECKS } from '../data/realestate'
 import '../realestate.css'
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -49,11 +49,63 @@ function Statement({ text }: { text: string }) {
   )
 }
 
-const HERO_CARDS = [
-  { n: 'Instant Reply', d: 'Answered in a minute, day or night', c: 'is-l' },
-  { n: 'Visit Booker', d: 'Viewings booked, reminders sent', c: 'is-c' },
-  { n: 'Daily Summary', d: 'Leads, visits and deals each morning', c: 'is-r' },
+const LEADS = [
+  ['Portal', '2 BHK, budget 80 lakh', 'Replied in 38 s', 'ok'],
+  ['WhatsApp', '3 BHK rent, needs this week', 'Visit booked', 'ok'],
+  ['Call', 'Missed call after hours', 'Callback set', 'mid'],
+  ['Website chat', 'Villa, budget 2 crore', 'Qualified', 'ok'],
+  ['Ad', 'Plot enquiry', 'New', 'new'],
 ]
+const COLS = [['New', 12], ['Replied', 9], ['Visit', 5], ['Deal', 2]] as const
+const BARS = [38, 52, 44, 66, 58, 80, 72]
+
+function DashLeads() {
+  return (
+    <div className="db db--leads">
+      <div className="db__top"><b>Leads</b><span>Today · 24</span></div>
+      <ul className="db__rows">
+        {LEADS.map(l => (
+          <li key={l[1]}>
+            <i aria-hidden>{l[0][0]}</i>
+            <div><b>{l[1]}</b><span>{l[0]}</span></div>
+            <em className={`st st--${l[3]}`}>{l[2]}</em>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+function DashPipeline() {
+  return (
+    <div className="db db--pipe">
+      <div className="db__top"><b>Deal pipeline</b><span>This month</span></div>
+      <div className="db__cols">
+        {COLS.map(([n, c], i) => (
+          <div key={n}>
+            <p><span>{n}</span><b>{c}</b></p>
+            {Array.from({ length: Math.min(3, 4 - i) }).map((_, k) => <div className="db__card" key={k}><u style={{ width: `${70 - k * 14}%` }} /><u style={{ width: `${46 + k * 8}%` }} /></div>)}
+          </div>
+        ))}
+      </div>
+      <div className="db__line" aria-hidden>
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 44 C40 40 60 20 100 26 S170 48 210 22 S270 10 300 8" /></svg>
+        <span>First reply time, getting faster</span>
+      </div>
+    </div>
+  )
+}
+function DashOwner() {
+  return (
+    <div className="db db--own">
+      <div className="db__top"><b>Owner summary</b><span>Every morning</span></div>
+      <div className="db__kpi">
+        {[['24', 'Leads'], ['6', 'Visits'], ['2', 'Deals'], ['0:42', 'Avg reply']].map(k => <div key={k[1]}><em>{k[0]}</em><span>{k[1]}</span></div>)}
+      </div>
+      <div className="db__bars" aria-hidden>{BARS.map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 70}ms` }} />)}</div>
+      <p className="db__note"><i aria-hidden />No slow replies since yesterday</p>
+    </div>
+  )
+}
 
 const STAGES = [
   { t: 'An enquiry arrives', d: 'From a portal, an ad, your website, a call or WhatsApp. All of them land in one list.', k: 'Enquiry Collector' },
@@ -125,6 +177,53 @@ function PhoneStory() {
   )
 }
 
+function Markets() {
+  const [i, setI] = useState(0)
+  const m = RE_MARKETS[i]
+  return (
+    <div className="re-mkt">
+      <div className="re-mkt__nav" role="tablist" aria-label="Markets">
+        {RE_MARKETS.map((x, k) => (
+          <button key={x.m} role="tab" aria-selected={i === k} onClick={() => setI(k)}>
+            <b>{x.m}</b><span>{x.add.split(',')[0]}</span>
+          </button>
+        ))}
+      </div>
+      <div className="re-mkt__frame" key={m.m}>
+        <p className="re-k">What we add</p>
+        <ul className="re-mkt__chips">{m.add.split(', ').map(c => <li key={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</li>)}</ul>
+        <div className="re-ui">
+          <div className="re-ui__top"><b>Checks built in · {m.m}</b><span>Example</span></div>
+          <ul>
+            {RE_CHECKS[m.m].map(([a, b]) => (
+              <li key={a}><i aria-hidden /><div><b>{a}</b><span>{b}</span></div></li>
+            ))}
+          </ul>
+        </div>
+        <p className="re-mkt__rules"><b>Rules we build around:</b> {m.rules}.</p>
+      </div>
+    </div>
+  )
+}
+
+function Flow() {
+  const ref = useRef<HTMLOListElement>(null)
+  const [act, setAct] = useState(0)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.6', 'end 0.6'] })
+  useMotionValueEvent(scrollYProgress, 'change', v => setAct(Math.min(RE_PROCESS.length - 1, Math.max(0, Math.floor(v * RE_PROCESS.length)))))
+  return (
+    <ol ref={ref} className="re-flow">
+      <motion.i className="re-flow__bar" style={{ scaleY: scrollYProgress }} aria-hidden />
+      {RE_PROCESS.map(([t, d], k) => (
+        <li key={t} className={k === act ? 'is-now' : k < act ? 'is-done' : ''}>
+          <span>{String(k + 1).padStart(2, '0')}</span>
+          <div><h3>{t}</h3><p>{d}</p></div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 export default function RealEstate() {
   const [tab, setTab] = useState(0)
   const hero = useRef<HTMLElement>(null)
@@ -152,15 +251,12 @@ export default function RealEstate() {
           <Contact />
           <p className="re-backed">Backed by <b>Kontent Media Private Limited</b> and <b>Founders of UAE</b> · India, UAE, USA and UK</p>
         </div>
-        <div className="re-fan" aria-hidden>
-          {HERO_CARDS.map((c, i) => (
-            <motion.div key={c.n} className={`re-fan__c ${c.c}`} style={{ y: [y1, y2, y3][i] }}>
-              <i />
-              <b>{c.n}</b>
-              <span>{c.d}</span>
-            </motion.div>
-          ))}
+        <div className="re-dash" role="img" aria-label="Sample dashboards: leads inbox, deal pipeline and owner summary, shown with sample data">
+          <motion.div className="re-dash__a" style={{ y: y1 }}><DashLeads /></motion.div>
+          <motion.div className="re-dash__b" style={{ y: y2 }}><DashPipeline /></motion.div>
+          <motion.div className="re-dash__c" style={{ y: y3 }}><DashOwner /></motion.div>
         </div>
+        <p className="re-dash__cap">Your dashboards, as you will see them. Sample data.</p>
       </section>
 
       <section className="re-sec re-about" aria-label="About our approach">
@@ -241,30 +337,20 @@ export default function RealEstate() {
             <h2 id="re-mk-h" className="re-h2">Each country gets its own channels and safety rules.</h2>
             <p className="re-sub">Please confirm the legal points with your own adviser, as rules change and vary by area.</p>
           </Reveal>
-          <div className="re-mk">
-            {RE_MARKETS.map(m => (
-              <Reveal key={m.m} className="re-card">
-                <h3>{m.m}</h3>
-                <p className="re-k">What we add</p><p>{m.add}</p>
-                <p className="re-k">Rules we build around</p><p>{m.rules}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Markets />
         </div>
       </section>
 
       <section className="re-sec" aria-labelledby="re-pr-h">
-        <div className="cw">
-          <Reveal>
-            <p className="re-eyebrow">How we work with your company</p>
-            <h2 id="re-pr-h" className="re-h2">We learn how you work first, then build in small steps.</h2>
-            <p className="re-sub">Your team is never overwhelmed.</p>
-          </Reveal>
-          <ol className="re-steps">
-            {RE_PROCESS.map(([t, d], i) => (
-              <li key={t}><span>{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
-            ))}
-          </ol>
+        <div className="cw re-proc">
+          <div className="re-proc__head">
+            <Reveal>
+              <p className="re-eyebrow">How we work with your company</p>
+              <h2 id="re-pr-h" className="re-h2">We learn how you work first, then build in small steps.</h2>
+              <p className="re-sub">Your team is never overwhelmed.</p>
+            </Reveal>
+          </div>
+          <Flow />
         </div>
       </section>
 
@@ -274,15 +360,16 @@ export default function RealEstate() {
             <p className="re-eyebrow">Where to start</p>
             <h2 id="re-pk-h" className="re-h2">Three ways in.</h2>
           </Reveal>
-          <div className="re-packs">
+          <Reveal className="re-packs">
             {RE_PACKS.map((p, i) => (
-              <Reveal key={p.n} className={`re-card re-pack${i === 1 ? ' re-card--acc' : ''}`}>
+              <div key={p.n} className={`re-pack${i === 1 ? ' is-mid' : ''}`}>
                 <h3>{p.n}</h3>
-                <p className="re-pack__h">{p.h}</p>
-                <p className="re-k">Good for</p><p>{p.g}</p>
-              </Reveal>
+                <p className="re-pack__g">Good for: {p.g}</p>
+                <ul>{p.items.map(x => <li key={x}>{x}</li>)}</ul>
+                <a href="#contact" className="re-pack__btn">Talk to us</a>
+              </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -294,23 +381,28 @@ export default function RealEstate() {
             <p className="re-sub">You get one named tech person who knows your setup, so you never have to explain it twice.</p>
             <p className="re-people"><b>People stay in charge.</b> AI prepares and reminds, while your team approves prices, contracts and important messages.</p>
           </Reveal>
-          <Reveal>
-            <ul className="re-list">
-              {RE_SUPPORT.map(s => <li key={s}>{s}</li>)}
+          <Reveal className="re-status">
+            <div className="re-ui">
+              <div className="re-ui__top"><b>System status</b><span>Example</span></div>
+              <ul>
+                {['WhatsApp connected', 'Portal leads syncing', 'Website chat live', 'CRM connected'].map(x => <li key={x}><i aria-hidden /><div><b>{x}</b><span>Checked by us</span></div></li>)}
+              </ul>
+            </div>
+            <ul className="re-sup">
+              {RE_SUPPORT.map(x => <li key={x}>{x}</li>)}
             </ul>
           </Reveal>
         </div>
       </section>
 
       <section className="re-final" aria-labelledby="re-end-h">
-        <div className="re-floor re-floor--end" aria-hidden />
         <div className="cw">
-          <Reveal>
+          <Reveal className="re-final__panel">
             <p className="re-eyebrow">Next step</p>
             <h2 id="re-end-h" className="re-h2 re-h2--c">Tell us how an enquiry moves through your company today.</h2>
             <p className="re-sub re-sub--c">We will show you the first three helpers worth building. Working in India, UAE, USA and UK.</p>
+            <Contact id="contact" />
           </Reveal>
-          <Contact id="contact" />
         </div>
       </section>
       <Footer />
