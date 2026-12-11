@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SOCIALS, EMAIL, whatsappLink } from '../data/studio'
-import AsciiWord from './AsciiWord'
 import { Logo } from './Nav'
 
 function useMagnet() {
@@ -67,7 +66,6 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <AsciiWord word="mohit" />
         <div className="mj-legal">
           <span>© 2026 CreatedByMohit</span>
           <span className="mj-legal__links"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><span>We reply within one business day</span></span>
