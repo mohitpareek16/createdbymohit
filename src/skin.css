@@ -86,3 +86,23 @@ body { background: var(--bg); }
 .drum-sec .drum__card, .drum-card { box-shadow: none; }
 .ba-mark { background: #4ade80; color: #04210f; }
 .drum__card.is-on { box-shadow: 0 0 0 1px var(--line2), 0 30px 80px -30px rgba(0,0,0,.4); }
+
+/* link builder */
+.lb { padding-top: clamp(110px, 14vw, 160px); }
+.lb__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.lb__card { display: grid; gap: 18px; padding: clamp(20px, 3vw, 36px); border-radius: var(--r-lg); background: var(--card); }
+.lb label, .lb legend { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+.lb fieldset { border: 0; margin: 0; padding: 0; }
+.lb input, .lb select { font: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line2); background: var(--bg); color: var(--ink); width: 100%; }
+.lb__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.lb__chips button { padding: 9px 14px; border-radius: 99px; border: 1px solid var(--line2); background: transparent; color: var(--mut); font: 600 13.5px inherit; font-family: inherit; cursor: pointer; }
+.lb__chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.lb__out { display: grid; gap: 12px; padding: 16px; border-radius: 18px; background: var(--bg); }
+.lb code { font-size: 13px; word-break: break-all; color: var(--ink2); }
+.lb__note { margin: 0; font-size: 13.5px; color: var(--mut); line-height: 1.5; }
+.lb__saved { margin-top: 48px; }
+.lb__saved h2 { font-size: 24px; margin: 0 0 16px; }
+.lb__saved ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.lb__saved li { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding: 16px 18px; border-radius: 18px; background: var(--card); }
+.lb__saved li div { display: grid; gap: 4px; min-width: 0; }
+@media (max-width: 900px) { .lb__grid { grid-template-columns: 1fr; } .lb__saved li { flex-direction: column; align-items: stretch; } }

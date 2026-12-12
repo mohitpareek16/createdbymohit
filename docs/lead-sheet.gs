@@ -4,7 +4,7 @@
  */
 const SHEET_NAME = 'Leads'
 const NOTIFY_EMAIL = 'hello@createdbymohit.com'
-const COLUMNS = ['at', 'kind', 'name', 'contact', 'problem', 'business', 'business_name', 'budget', 'note', 'page']
+const COLUMNS = ['at', 'kind', 'name', 'contact', 'problem', 'business', 'business_name', 'budget', 'note', 'page', 'channel', 'source', 'medium', 'campaign', 'content', 'click_id', 'landing', 'first_channel', 'first_source', 'first_medium', 'first_campaign', 'first_landing', 'first_seen']
 
 function doPost(e) {
   try {

@@ -31,5 +31,16 @@
    "bad_urls": []
   },
   "bing": null
+ },
+ {
+  "date": "2026-12-12",
+  "health": {
+   "sitemap_urls": 52,
+   "non_200": 0,
+   "core_failing": [],
+   "ttfb_s": 0.129701,
+   "bad_urls": []
+  },
+  "bing": null
  }
 ]
