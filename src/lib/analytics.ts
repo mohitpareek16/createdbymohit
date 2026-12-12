@@ -1,10 +1,13 @@
 import { inject, track as vaTrack } from '@vercel/analytics'
 import { ANALYTICS, CALENDAR_URL } from '../data/studio'
+import { captureAttribution, attribution } from './attribution'
 
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void } }
 
 // One call for every tracked action. Goes to whichever tools are switched on; does nothing otherwise.
 export function track(name: string, props: Record<string, string | number> = {}) {
+  const a = attribution()
+  props = { ...props, channel: a.channel || 'direct', source: a.source || 'direct', campaign: a.campaign || '' }
   try { if (ANALYTICS.vercel) vaTrack(name, props) } catch { /* custom events need a paid Vercel plan; ignore */ }
   try { window.gtag?.('event', name, props) } catch { /* ignore */ }
   try { window.clarity?.('event', name) } catch { /* ignore */ }
@@ -17,6 +20,7 @@ function loadScript(src: string, onload?: () => void) {
 }
 
 export function initAnalytics() {
+  captureAttribution()
   if (!import.meta.env.PROD) return
   if (ANALYTICS.vercel) inject({ mode: 'production' })
 
@@ -24,6 +28,7 @@ export function initAnalytics() {
     window.dataLayer = window.dataLayer || []
     window.gtag = function () { (window.dataLayer as unknown[]).push(arguments) }
     window.gtag('js', new Date()); window.gtag('config', ANALYTICS.ga4, { anonymize_ip: true })
+    const a = attribution(); if (a.first_channel) window.gtag('set', 'user_properties', { first_channel: a.first_channel, first_source: a.first_source, first_campaign: a.first_campaign })
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4}`)
   }
   if (ANALYTICS.clarity) {

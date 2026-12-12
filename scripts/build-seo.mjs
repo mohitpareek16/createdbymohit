@@ -197,6 +197,14 @@ writeFileSync(join(DIST, 'index.html'), render(pages[0]))
   writeFileSync(join(DIST, '404.html'), html)
 }
 
+// Private tool page (link builder): a real file so a direct visit works, but noindex and not in the sitemap.
+{
+  let html = render({ ...pages[0], path: '/links', title: 'Link builder', description: 'Tagged links for outreach, social and ads.', html: '<h1>Link builder</h1>', ld: [] })
+  html = html.replace(/<meta name="robots"[^>]*>/g, '<meta name="robots" content="noindex, nofollow" />').replace(/<link rel="canonical"[^>]*>\s*/g, '')
+  mkdirSync(join(DIST, 'links'), { recursive: true })
+  writeFileSync(join(DIST, 'links', 'index.html'), html)
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
   .map(p => `  <url>\n    <loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${p.lastmod ?? today}</lastmod>\n    <changefreq>${p.changefreq ?? 'monthly'}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`)
   .join('\n')}\n</urlset>\n`
