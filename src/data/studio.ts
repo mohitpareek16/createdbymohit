@@ -13,7 +13,7 @@ export function whatsappLink(message = "Hi, I'd like to talk about a problem in 
 
 // Where contact and quote answers are saved as soon as someone continues (see docs/lead-sheet.md).
 // Paste the Google Apps Script web app address here. Empty means nothing is saved, forms still work.
-export const LEADS_ENDPOINT = ''
+export const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycby6UCZ_M3dqvaXfcRLTp6lNH7vP96z3jIbQtdlyznm83-JMM97s42ZmpNn4YLFF2-U/exec'
 
 // Analytics. Vercel Web Analytics: switch it on in the Vercel project (Analytics tab), then set vercel to true.
 // Google Analytics 4: paste the measurement id (G-XXXXXXX). Microsoft Clarity: paste the project id.
