@@ -20,3 +20,9 @@ function doPost(e) {
 }
 
 function reply() { return ContentService.createTextOutput('ok') }
+
+// Run this from the editor to test: pick testLead in the function list, press Run.
+// It saves one fake row and sends one email, exactly like a real form would.
+function testLead() {
+  doPost({ postData: { contents: JSON.stringify({ kind: 'test', name: 'Test lead (ignore)', contact: 'test@example.com', problem: 'Checking the connection', channel: 'outreach', source: 'test', medium: 'outreach', campaign: 'sheet-check', page: '/' }) } })
+}
