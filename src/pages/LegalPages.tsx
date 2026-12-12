@@ -55,7 +55,7 @@ export function PrivacyPage() {
       </ul>
 
       <h2>Cookies</h2>
-      <p>The site itself stores two small preferences on your device so it can remember them: your light or dark theme, and that you have already seen the opening screen. {ANALYTICS.ga4 || ANALYTICS.clarity ? 'Our analytics tools listed above may also set cookies.' : 'Our visit statistics do not use cookies.'} You can clear these in your browser at any time.</p>
+      <p>The site itself stores a few small items on your device so it can remember them: your light or dark theme, that you have already seen the opening screen, and where you first came from (for example a search engine or a link we shared), so we can tell which of our efforts bring visitors. {ANALYTICS.ga4 || ANALYTICS.clarity ? 'Our analytics tools listed above may also set cookies.' : 'Our visit statistics do not use cookies.'} You can clear these in your browser at any time.</p>
 
       <h2>How long we keep it</h2>
       <p>Enquiries are kept for as long as they are useful for the work or for following up, usually up to two years, then deleted. Client project records are kept for as long as the work and any legal or accounting need requires.</p>
