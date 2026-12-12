@@ -47,7 +47,7 @@ function SlotRequest() {
       f.get('company') ? `Company: ${f.get('company')}` : '',
       `What keeps going wrong: ${f.get('problem')}`,
     ].filter(Boolean).join('\n')
-    sendLead('call', { name: String(f.get('name') || ''), contact: String(f.get('email') || ''), business_name: String(f.get('company') || ''), problem: String(f.get('problem') || ''), note: `${fmt(days[day])}, ${time} IST`, website: String(f.get('website') || '') })
+    sendLead('call', { name: String(f.get('name') || ''), contact: String(f.get('email') || ''), business_name: String(f.get('company') || ''), problem: String(f.get('problem') || ''), note: `${fmt(days[day])}, ${time} IST`, hp: String(f.get('hp_check') || '') })
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
     setSent(true)
   }
@@ -75,7 +75,7 @@ function SlotRequest() {
         <label className="field"><span>Email</span><input type="email" name="email" required autoComplete="email" inputMode="email" /></label>
       </div>
       <label className="field"><span>Company (optional)</span><input type="text" name="company" autoComplete="organization" /></label>
-      <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hp" />
+      <input name="hp_check" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" aria-hidden className="hp" />
       <label className="field"><span>What keeps going wrong?</span>
         <textarea name="problem" required rows={3} placeholder="Orders get re-typed into three tools and follow-ups slip." />
       </label>
