@@ -106,7 +106,7 @@ export default function Nav() {
             <Link to="/about">About</Link>
             <Link to="/blog">All articles</Link>
             <Link to="/booking">Book a call</Link>
-            <p style={{ marginTop: 24 }}><a href="mailto:hello@createdbymohit.com" style={{ fontSize: 16, fontWeight: 400, border: 0 }}>hello@createdbymohit.com</a></p>
+            <p style={{ marginTop: 24 }}><a href="mailto:mohitpareekyo@gmail.com" style={{ fontSize: 16, fontWeight: 400, border: 0 }}>mohitpareekyo@gmail.com</a></p>
           </div>
         </nav>
       )}

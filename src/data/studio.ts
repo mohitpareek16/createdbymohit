@@ -1,4 +1,4 @@
-export const EMAIL = 'hello@createdbymohit.com'
+export const EMAIL = 'mohitpareekyo@gmail.com'
 export const WHATSAPP_NUMBER = '916350666858'
 // Paste the public link to your Cal.com (or Calendly) event, e.g. https://cal.com/your-name/30min
 // The booking section on the homepage and /booking then shows the live calendar.
