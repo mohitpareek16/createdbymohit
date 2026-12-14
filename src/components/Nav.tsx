@@ -83,6 +83,7 @@ export default function Nav() {
                 <a key={t.id} href={href(t.id)} data-id={t.id} className={active === t.id ? 'is-on' : ''}
                   onMouseEnter={e => movePill(e.currentTarget)} onFocus={e => movePill(e.currentTarget)}>{t.label}</a>
               ))}
+              <Link to="/real-estate" className={pathname === '/real-estate' ? 'is-on' : ''} aria-current={pathname === '/real-estate' ? 'page' : undefined}>Real estate</Link>
             </div>
           </nav>
           <div className="mj-right">

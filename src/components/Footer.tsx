@@ -45,7 +45,7 @@ export default function Footer() {
             <p style={{ color: 'var(--ink2)', marginTop: 14, maxWidth: '38ch' }}>A professional team of designers and builders, led by Mohit Pareek. We find what slows a business down and build the fix.</p>
           </div>
           <div>
-            <h3>Explore</h3>
+            <h3 role="heading" aria-level={2}>Explore</h3>
             <ul>
               <li><a href={to('fix')}>What we fix</a></li>
               <li><a href={to('work')}>Work</a></li>
@@ -58,7 +58,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3>Contact</h3>
+            <h3 role="heading" aria-level={2}>Contact</h3>
             <ul>
               <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp +91 63506 66858</a></li>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>

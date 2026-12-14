@@ -107,4 +107,23 @@ body { background: var(--bg); }
 .lb__saved li div { display: grid; gap: 4px; min-width: 0; }
 @media (max-width: 900px) { .lb__grid { grid-template-columns: 1fr; } .lb__saved li { flex-direction: column; align-items: stretch; } }
 .wa-float, .mcta__wa { background: #A5FF82 !important; color: #191F12 !important; box-shadow: 0 10px 30px -10px rgba(165,255,130,.55) !important; }
-.wa-float svg, .mcta__wa svg { color: #191F12; fill: currentColor; }
+
+.th__eye { display: none; }
+.mj-foot a { display: inline-block; padding-block: 11px; }
+.mj-foot li { line-height: 1.2; }
+.mj-foot { padding-bottom: 12px; }
+.icon-btn { min-width: 44px; min-height: 44px; }
+.skipbtn { padding-block: 13px; display: inline-block; }
+.pf li button { padding-block: 8px; }
+.ba button[aria-pressed="false"] { color: var(--ink2); }
+[data-theme="dark"] .ba button[aria-pressed="false"] { color: var(--ink); }
+
+/* critique pass */
+.ind__card--on { background: var(--card); border: 1px solid var(--line2); }
+.ind__card--on:hover { border-color: var(--ink); }
+.receipt__head, .receipt__head span, .calc__out .cap { letter-spacing: .08em; }
+.wa-float, .mcta__wa { box-shadow: 0 8px 20px -6px rgba(25,31,18,.45) !important; }
+.pf { background: transparent; border: 0; padding: 4px 0; }
+.th__way--new > span, .th__way--new .th__row i { color: color-mix(in srgb, var(--bg) 82%, transparent); }
+.ba button { color: var(--ink); }
+.ba button[aria-pressed="true"] { color: var(--bg); }
