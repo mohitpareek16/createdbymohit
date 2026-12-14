@@ -34,13 +34,13 @@ function Contact({ id }: { id?: string }) {
 }
 
 function Word({ w, p, a, b }: { w: string; p: MotionValue<number>; a: number; b: number }) {
-  const o = useTransform(p, [a, b], [0.14, 1])
+  const o = useTransform(p, [a, b], [reduced() ? 1 : 0.35, 1])
   return <motion.span style={{ opacity: o }}>{w} </motion.span>
 }
 
 function Statement({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.6'] })
   const words = text.split(' ')
   return (
     <p ref={ref} className="re-state" aria-label={text}>
@@ -126,8 +126,7 @@ function PhoneStory() {
       <div className="re-story__pin">
         <div className="cw re-story__grid">
           <div className="re-story__txt">
-            <p className="re-eyebrow">One enquiry, start to finish</p>
-            <h2 id="re-story-h" className="re-h2">Scroll to follow a lead.</h2>
+            <h2 id="re-story-h" className="re-h2">Follow one lead from enquiry to deal.</h2>
             <ol className="re-story__list">
               {STAGES.map((s, i) => (
                 <li key={s.t} className={i === st ? 'is-now' : i < st ? 'is-done' : ''}>
@@ -137,6 +136,7 @@ function PhoneStory() {
               ))}
             </ol>
           </div>
+          <a href="#re-gain-h" className="re-skip">Skip this story ↓</a>
           <motion.div className="re-phone" style={{ rotate: rot }} aria-label="Example of a lead handled by AI helpers">
             <div className="re-phone__notch" aria-hidden />
             <div className="re-phone__screen">
@@ -245,23 +245,21 @@ export default function RealEstate() {
           <ul className="re-chips" aria-label="Channels we connect">
             {['WhatsApp', 'Calls', 'Portals', 'Ads', 'Website', 'Email'].map(c => <li key={c}>{c}</li>)}
           </ul>
-          <p className="re-eyebrow">For real estate agents, brokers and agencies</p>
           <h1 id="re-h">Every enquiry answered. Every lead followed up.</h1>
           <p className="re-lead">Your agents spend their time meeting buyers and closing. We add AI to the way your company already works, from the first enquiry to after the deal.</p>
           <Contact />
           <p className="re-backed">Backed by <b>Kontent Media Private Limited</b> and <b>Founders of UAE</b> · India, UAE, USA and UK</p>
         </div>
-        <div className="re-dash" role="img" aria-label="Sample dashboards: leads inbox, deal pipeline and owner summary, shown with sample data">
+        <div className="re-dash" role="img" aria-label="Example dashboards with sample data: a leads inbox showing five new enquiries and their reply status, a deal pipeline with 12 new, 9 replied, 5 visit and 2 deal stages, and an owner summary with 24 leads, 6 visits, 2 deals and a 0:42 average reply time">
           <motion.div className="re-dash__a" style={{ y: y1 }}><DashLeads /></motion.div>
           <motion.div className="re-dash__b" style={{ y: y2 }}><DashPipeline /></motion.div>
           <motion.div className="re-dash__c" style={{ y: y3 }}><DashOwner /></motion.div>
         </div>
-        <p className="re-dash__cap">Your dashboards, as you will see them. Sample data.</p>
+        <p className="re-dash__cap">An example of what we build. Sample data.</p>
       </section>
 
       <section className="re-sec re-about" aria-label="About our approach">
         <div className="cw">
-          <p className="re-eyebrow">What we do</p>
           <Statement text="We add AI to the way your company already works. Your agents meet buyers and close deals. The helpers answer, remind, draft and report. People stay in charge of every price, contract and important message." />
         </div>
       </section>
@@ -271,7 +269,6 @@ export default function RealEstate() {
       <section className="re-sec" aria-labelledby="re-gain-h">
         <div className="cw">
           <Reveal>
-            <p className="re-eyebrow">What you gain</p>
             <h2 id="re-gain-h" className="re-h2">Agents on visits. Replies still on time.</h2>
           </Reveal>
           <Reveal className="re-cmp">
@@ -286,16 +283,15 @@ export default function RealEstate() {
       <section className="re-sec re-statsec" aria-label="Why speed matters">
         <div className="cw">
           <Reveal className="re-panel">
-            <p className="re-eyebrow">Why speed matters</p>
             <p className="re-panel__t">Leads contacted within five minutes were reached about four times as often as those first contacted after 30 minutes.</p>
             <p className="re-giant" aria-label="About 4x">4x</p>
-            <span className="re-tag re-tag--a">Within 5 minutes</span>
-            <span className="re-tag re-tag--b">After 30 minutes</span>
-            <span className="re-tag re-tag--c">10,000 US home enquiries</span>
-            <p className="re-panel__src">A 2026 analysis by Pinova on its own platform.</p>
+            <div className="re-cmpbar" aria-hidden>
+              <p><span>Contacted within 5 minutes</span><i style={{ width: '100%' }} /></p>
+              <p><span>Contacted after 30 minutes</span><i style={{ width: '25%' }} /></p>
+            </div>
+            <p className="re-panel__src">Share of leads reached, in a 2026 analysis of 10,000 US home enquiries by Pinova on its own platform.</p>
           </Reveal>
           <Reveal className="re-ex">
-            <p className="re-eyebrow">Try it with your own numbers</p>
             <div className="re-ex__row">
               <div><em>200</em><span>enquiries a month</span></div>
               <div><em>4</em><span>deals at 2 in 100</span></div>
@@ -309,7 +305,6 @@ export default function RealEstate() {
       <section className="re-sec" aria-labelledby="re-help-h">
         <div className="cw">
           <Reveal>
-            <p className="re-eyebrow">AI helpers for every step</p>
             <h2 id="re-help-h" className="re-h2">{total} helpers. You pick only the ones you need.</h2>
             <p className="re-sub">We can build others around the way you work.</p>
           </Reveal>
@@ -333,7 +328,6 @@ export default function RealEstate() {
       <section className="re-sec" aria-labelledby="re-mk-h">
         <div className="cw">
           <Reveal>
-            <p className="re-eyebrow">Set up for your market</p>
             <h2 id="re-mk-h" className="re-h2">Each country gets its own channels and safety rules.</h2>
             <p className="re-sub">Please confirm the legal points with your own adviser, as rules change and vary by area.</p>
           </Reveal>
@@ -345,7 +339,6 @@ export default function RealEstate() {
         <div className="cw re-proc">
           <div className="re-proc__head">
             <Reveal>
-              <p className="re-eyebrow">How we work with your company</p>
               <h2 id="re-pr-h" className="re-h2">We learn how you work first, then build in small steps.</h2>
               <p className="re-sub">Your team is never overwhelmed.</p>
             </Reveal>
@@ -357,7 +350,6 @@ export default function RealEstate() {
       <section className="re-sec" aria-labelledby="re-pk-h">
         <div className="cw">
           <Reveal>
-            <p className="re-eyebrow">Where to start</p>
             <h2 id="re-pk-h" className="re-h2">Three ways in.</h2>
           </Reveal>
           <Reveal className="re-packs">
@@ -376,7 +368,6 @@ export default function RealEstate() {
       <section className="re-sec" aria-labelledby="re-sp-h">
         <div className="cw re-two">
           <Reveal>
-            <p className="re-eyebrow">After launch</p>
             <h2 id="re-sp-h" className="re-h2">We stay with you after launch.</h2>
             <p className="re-sub">You get one named tech person who knows your setup, so you never have to explain it twice.</p>
             <p className="re-people"><b>People stay in charge.</b> AI prepares and reminds, while your team approves prices, contracts and important messages.</p>
@@ -398,7 +389,6 @@ export default function RealEstate() {
       <section className="re-final" aria-labelledby="re-end-h">
         <div className="cw">
           <Reveal className="re-final__panel">
-            <p className="re-eyebrow">Next step</p>
             <h2 id="re-end-h" className="re-h2 re-h2--c">Tell us how an enquiry moves through your company today.</h2>
             <p className="re-sub re-sub--c">We will show you the first three helpers worth building. Working in India, UAE, USA and UK.</p>
             <Contact id="contact" />
