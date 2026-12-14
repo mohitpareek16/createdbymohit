@@ -17,6 +17,7 @@ const PrivacyPage = lazy(() => import('./pages/LegalPages').then(m => ({ default
 const TermsPage = lazy(() => import('./pages/LegalPages').then(m => ({ default: m.TermsPage })))
 const RealEstate = lazy(() => import('./pages/RealEstate'))
 const LinkBuilder = lazy(() => import('./pages/LinkBuilder'))
+const Storyboard = lazy(() => import('./pages/Storyboard'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function AnimatedRoutes() {
@@ -41,6 +42,7 @@ function AnimatedRoutes() {
 
           <Route path="/real-estate" element={<PageWrapper><RealEstate /></PageWrapper>} />
           <Route path="/links" element={<PageWrapper><LinkBuilder /></PageWrapper>} />
+          <Route path="/storyboard" element={<PageWrapper><Storyboard /></PageWrapper>} />
           <Route path="/about" element={<PageWrapper><AboutPage /></PageWrapper>} />
           <Route path="/privacy" element={<PageWrapper><PrivacyPage /></PageWrapper>} />
           <Route path="/terms" element={<PageWrapper><TermsPage /></PageWrapper>} />

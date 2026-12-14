@@ -109,7 +109,7 @@ body { background: var(--bg); }
 .wa-float, .mcta__wa { background: #A5FF82 !important; color: #191F12 !important; box-shadow: 0 10px 30px -10px rgba(165,255,130,.55) !important; }
 
 .th__eye { display: none; }
-.mj-foot a { display: inline-block; padding-block: 11px; }
+.mj-foot a { display: inline-block; padding-block: 8px; }
 .mj-foot li { line-height: 1.2; }
 .mj-foot { padding-bottom: 12px; }
 .icon-btn { min-width: 44px; min-height: 44px; }
@@ -127,3 +127,31 @@ body { background: var(--bg); }
 .th__way--new > span, .th__way--new .th__row i { color: color-mix(in srgb, var(--bg) 82%, transparent); }
 .ba button { color: var(--ink); }
 .ba button[aria-pressed="true"] { color: var(--bg); }
+
+/* ══ Typography: Manrope ExtraBold headlines, Inter UI and body, Geist Mono numbers, IBM Plex Mono labels ══ */
+:root {
+  --font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-label: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+body, button, input, select, textarea { font-family: var(--font-body); }
+h1, h2, .h2, .th__h, .re-h2, .re-hero h1, .re-state, .re-final h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.035em; }
+h3, .re-grid h3, .re-flow h3, .re-card h3, .re-pack h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: -.015em; }
+.hero3 h1 { font-weight: 800; }
+.re-hero h1 { font-weight: 800; letter-spacing: -.035em; }
+.re-state { font-weight: 700; }
+/* numbers and timers */
+.calc__total, .proofs dt, .opener__pct, .db__kpi em, .re-giant, .re-ex__row em, .re-chat__stats em, .drum-count, .tabular, .receipt dd, .calc__row b { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.re-giant { font-weight: 600; }
+/* small labels */
+.cap, .step__n, .pf__cap, .re-k, .ribbon-n, .re-ui__top span, .re-flow li > span, .th__pts span, .db__top span, .st, .hs-num, .opener__no, .receipt__head span, .re-chat__tag { font-family: var(--font-label); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
+.hs-num { text-transform: none; }
+/* Forest leads, lime only for CTAs, active states and key numbers: the big lime closing panel becomes a Forest panel */
+.re .re-final__panel { background: radial-gradient(70% 90% at 80% 0%, rgba(165,255,130,.14), transparent 60%), #10150A; color: #F7F7F7; }
+.re .re-final__panel .re-h2 { color: #F7F7F7; }
+.re .re-final__panel .re-sub { color: rgba(247,247,247,.78); }
+.re .re-final .re-cbtn { background: rgba(247,247,247,.06); color: #F7F7F7; border-color: rgba(247,247,247,.22); }
+.re .re-final .re-cbtn small { color: rgba(247,247,247,.72); }
+.re .re-final .re-cbtn--main { background: #A5FF82; color: #191F12; border-color: #A5FF82; }
+.re .re-final .re-cbtn--main small { color: rgba(25,31,18,.75); }
