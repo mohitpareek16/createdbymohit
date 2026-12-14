@@ -70,5 +70,38 @@
    ],
    "top_queries": []
   }
+ },
+ {
+  "date": "2026-12-14",
+  "health": {
+   "sitemap_urls": 52,
+   "non_200": 0,
+   "core_failing": [],
+   "ttfb_s": 0.159449,
+   "bad_urls": []
+  },
+  "bing": {
+   "clicks_28d": 0,
+   "impressions_28d": 1,
+   "last_data_date": "2026-12-12",
+   "series": [
+    {
+     "date": "2026-12-10",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-11",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "date": "2026-12-12",
+     "clicks": 0,
+     "impressions": 0
+    }
+   ],
+   "top_queries": []
+  }
  }
 ]
