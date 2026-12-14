@@ -203,6 +203,8 @@ writeFileSync(join(DIST, 'index.html'), render(pages[0]))
   html = html.replace(/<meta name="robots"[^>]*>/g, '<meta name="robots" content="noindex, nofollow" />').replace(/<link rel="canonical"[^>]*>\s*/g, '')
   mkdirSync(join(DIST, 'links'), { recursive: true })
   writeFileSync(join(DIST, 'links', 'index.html'), html)
+  mkdirSync(join(DIST, 'storyboard'), { recursive: true })
+  writeFileSync(join(DIST, 'storyboard', 'index.html'), html.replace('/links', '/storyboard'))
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
