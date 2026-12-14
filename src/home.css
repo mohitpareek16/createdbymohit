@@ -117,7 +117,7 @@
 .cc__card.is-on .cc__info { opacity: 1; transform: none; pointer-events: auto; }
 .cc__info dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; }
 .cc__info dt { font-size: 13px; color: rgba(238,243,236,.72); } .cc__info dd { margin: 4px 0 0; font-size: 15px; color: #EEF3EC; }
-.cc__info a { justify-self: start; color: #4ADE80; font-weight: 600; }
+.cc__info a { justify-self: start; color: #A5FF82; font-weight: 600; }
 .cc__card--next { background: var(--acc); opacity: 1; }
 .cc__card--next .cc__name span { color: var(--acc-ink); }
 .cc__card--next .cc__info { background: none; color: var(--acc-ink); }

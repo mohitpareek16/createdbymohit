@@ -4,7 +4,7 @@
 //   node scripts/make-covers.mjs <slug>     draw one
 import { mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
 
-const G = '#4ADE80', G2 = '#1FA55A', W = '#F3F5F4', DIM = '#8E9894', BG = '#0A0C0B'
+const G = '#A5FF82', G2 = '#7EDB5C', W = '#F7F7F7', DIM = '#8E9894', BG = '#10150A'
 const FONT = "Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif"
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
@@ -50,7 +50,7 @@ ${circ(800, 580, 58, { fill: BG, stroke: 'rgba(255,255,255,.3)' })}${t(800, 598,
 
   'automate-follow-ups-without-annoying-customers': () => `${head('Follow up, then stop', 'Automated, never pushy')}
 ${line(160, 560, 1440, 560, { c: 'rgba(255,255,255,.22)', sw: 6 })}
-${[0, 1, 2, 3].map(i => `${card(150 + i * 340, 380, 250, 130, { r: 28, fill: i < 2 ? 'rgba(74,222,128,.18)' : 'rgba(255,255,255,.05)', stroke: i < 2 ? G : 'rgba(255,255,255,.2)', dash: i > 1 })}${t(275 + i * 340, 470, ['Hi', 'Day 1', 'Day 3', 'Close'][i], { size: 54, anchor: 'middle', fill: i < 2 ? W : DIM, ls: 0 })}${circ(275 + i * 340, 560, 16, { fill: i < 2 ? G : BG, stroke: i < 2 ? G : DIM })}`).join('')}
+${[0, 1, 2, 3].map(i => `${card(150 + i * 340, 380, 250, 130, { r: 28, fill: i < 2 ? 'rgba(165,255,130,.18)' : 'rgba(255,255,255,.05)', stroke: i < 2 ? G : 'rgba(255,255,255,.2)', dash: i > 1 })}${t(275 + i * 340, 470, ['Hi', 'Day 1', 'Day 3', 'Close'][i], { size: 54, anchor: 'middle', fill: i < 2 ? W : DIM, ls: 0 })}${circ(275 + i * 340, 560, 16, { fill: i < 2 ? G : BG, stroke: i < 2 ? G : DIM })}`).join('')}
 ${card(610, 640, 360, 130, { r: 28, fill: G, stroke: 'none' })}${t(790, 725, 'They reply', { size: 56, anchor: 'middle', fill: '#04140A', ls: 0 })}
 ${arrow(790, 640, 790, 585, { sw: 8 })}
 ${t(1155, 350, 'Never sent', { size: 44, anchor: 'middle', w: 700, fill: DIM, ls: 0 })}
@@ -58,7 +58,7 @@ ${t(100, 900, 'The moment they answer, the sequence ends.', { size: 50, w: 700, 
 
   'build-buy-or-change-the-process': () => `${head('Change. Buy. Build.', 'In that order')}
 ${circ(260, 560, 120, { fill: 'rgba(255,255,255,.07)', stroke: 'rgba(255,255,255,.3)' })}${t(260, 575, 'Problem', { size: 46, anchor: 'middle', ls: 0 })}
-${[0, 1, 2].map(i => `${arrow(385, 560, 640, 360 + i * 200, { sw: 6, c: i === 0 ? G : 'rgba(255,255,255,.3)' })}${card(660, 290 + i * 200, 780, 150, { r: 34, fill: i === 0 ? 'rgba(74,222,128,.18)' : 'rgba(255,255,255,.05)', stroke: i === 0 ? G : 'rgba(255,255,255,.2)' })}${t(720, 385 + i * 200, ['Change the process', 'Buy a tool', 'Build custom'][i], { size: 54, fill: i === 0 ? W : DIM })}${t(1400, 385 + i * 200, ['first', 'next', 'last'][i], { size: 44, anchor: 'end', w: 700, fill: i === 0 ? G : DIM, ls: 0 })}`).join('')}
+${[0, 1, 2].map(i => `${arrow(385, 560, 640, 360 + i * 200, { sw: 6, c: i === 0 ? G : 'rgba(255,255,255,.3)' })}${card(660, 290 + i * 200, 780, 150, { r: 34, fill: i === 0 ? 'rgba(165,255,130,.18)' : 'rgba(255,255,255,.05)', stroke: i === 0 ? G : 'rgba(255,255,255,.2)' })}${t(720, 385 + i * 200, ['Change the process', 'Buy a tool', 'Build custom'][i], { size: 54, fill: i === 0 ? W : DIM })}${t(1400, 385 + i * 200, ['first', 'next', 'last'][i], { size: 44, anchor: 'end', w: 700, fill: i === 0 ? G : DIM, ls: 0 })}`).join('')}
 ${t(100, 930, 'Cheapest and fastest option on top.', { size: 44, w: 600, fill: DIM, ls: 0 })}`,
 
   'design-systems-for-startups': () => `${head('One set of rules', 'Colour, type, spacing, parts')}
@@ -71,7 +71,7 @@ ${t(150, 800, 'Built once, reused everywhere.', { size: 44, w: 700, ls: 0 })}`,
 
   'giving-design-feedback': () => `${head('Specific beats vague', 'How to give feedback that helps')}
 ${bubble(100, 300, 640, 260, 'rgba(255,255,255,.05)', 'rgba(255,255,255,.2)')}${t(150, 410, '"Make it pop."', { size: 66, fill: DIM })}${t(150, 490, 'Nobody knows what to do', { size: 40, w: 600, fill: DIM, ls: 0 })}${cross(690, 330, 44)}
-${bubble(860, 400, 640, 400, 'rgba(74,222,128,.16)', G)}${t(910, 510, '"The button is', { size: 58 })}${t(910, 580, 'hard to find on a', { size: 58 })}${t(910, 650, 'phone. Move it up."', { size: 58 })}${t(910, 740, 'Clear, with a reason', { size: 40, w: 600, fill: G, ls: 0 })}${tick(1450, 430, 46)}`,
+${bubble(860, 400, 640, 400, 'rgba(165,255,130,.16)', G)}${t(910, 510, '"The button is', { size: 58 })}${t(910, 580, 'hard to find on a', { size: 58 })}${t(910, 650, 'phone. Move it up."', { size: 58 })}${t(910, 740, 'Clear, with a reason', { size: 40, w: 600, fill: G, ls: 0 })}${tick(1450, 430, 46)}`,
 
   'hidden-cost-of-repetitive-business-operations': () => `${head('The work nobody sees', 'Small jobs, repeated all week')}
 ${[0, 1, 2, 3, 4].map(i => `${card(120 + i * 38, 300 + i * 84, 560, 112, { r: 28, fill: `rgba(10,12,11,.92)`, stroke: `rgba(255,255,255,${.12 + i * .05})` })}${t(170 + i * 38, 372 + i * 84, i === 4 ? 'Re-type the order' : 'Again.', { size: 50, fill: i === 4 ? W : DIM, ls: 0 })}`).join('')}
@@ -96,7 +96,7 @@ ${card(910, 450, 170, 120, { r: 22 })}${t(995, 525, 'Idea', { size: 40, anchor: 
 ${t(910, 700, 'Make it visible,', { size: 54 })}${t(910, 765, 'then choose.', { size: 54 })}${t(910, 830, 'Everyone reacts to the same thing', { size: 34, w: 600, fill: DIM, ls: 0 })}`,
 
   'where-should-a-founder-start-with-ai-automation': () => `${head('Start boring', 'Your first AI project')}
-${[['A chatbot for everything', 0.4, false], ['Replace the whole team', 0.4, false], ['The most repetitive job', 1, true]].map(([s, o, on], i) => `${card(100, 300 + i * 190, 1000, 150, { r: 34, fill: on ? 'rgba(74,222,128,.2)' : 'rgba(255,255,255,.04)', stroke: on ? G : 'rgba(255,255,255,.18)', sw: on ? 5 : 3 })}${t(160, 395 + i * 190, s, { size: 60, fill: on ? W : DIM })}${on ? tick(1030, 375 + i * 190, 46) : cross(1030, 375 + i * 190, 40)}`).join('')}
+${[['A chatbot for everything', 0.4, false], ['Replace the whole team', 0.4, false], ['The most repetitive job', 1, true]].map(([s, o, on], i) => `${card(100, 300 + i * 190, 1000, 150, { r: 34, fill: on ? 'rgba(165,255,130,.2)' : 'rgba(255,255,255,.04)', stroke: on ? G : 'rgba(255,255,255,.18)', sw: on ? 5 : 3 })}${t(160, 395 + i * 190, s, { size: 60, fill: on ? W : DIM })}${on ? tick(1030, 375 + i * 190, 46) : cross(1030, 375 + i * 190, 40)}`).join('')}
 ${arrow(1330, 800, 1330, 560, { sw: 10 })}${t(1330, 880, 'Start here', { size: 64, anchor: 'middle', fill: G })}
 ${t(1330, 330, 'Later', { size: 50, anchor: 'middle', fill: DIM, w: 700, ls: 0 })}`,
 
@@ -118,7 +118,7 @@ ${arrow(1010, 790, 1010, 850, { sw: 7 })}${t(1090, 880, 'Enquiry', { size: 64, f
 
   'how-fast-should-a-real-estate-agent-reply': () => `${head('Reply first', 'The first minutes count')}
 ${line(160, 600, 1440, 600, { c: 'rgba(255,255,255,.22)', sw: 6 })}
-${[['1 min', 'Instant reply', 1], ['5 min', 'First question', 1], ['1 hour', 'Minimum', 0], ['Next day', 'Too late', 0]].map(([a, b, on], i) => `${card(150 + i * 340, 400, 250, 150, { r: 28, fill: on ? 'rgba(74,222,128,.18)' : 'rgba(255,255,255,.05)', stroke: on ? G : 'rgba(255,255,255,.2)' })}${t(275 + i * 340, 478, a, { size: 52, anchor: 'middle', fill: on ? W : DIM, ls: 0 })}${t(275 + i * 340, 525, b, { size: 30, anchor: 'middle', w: 600, fill: DIM, ls: 0 })}${circ(275 + i * 340, 600, 14, { fill: on ? G : BG, stroke: on ? G : DIM, sw: 4 })}`).join('')}
+${[['1 min', 'Instant reply', 1], ['5 min', 'First question', 1], ['1 hour', 'Minimum', 0], ['Next day', 'Too late', 0]].map(([a, b, on], i) => `${card(150 + i * 340, 400, 250, 150, { r: 28, fill: on ? 'rgba(165,255,130,.18)' : 'rgba(255,255,255,.05)', stroke: on ? G : 'rgba(255,255,255,.2)' })}${t(275 + i * 340, 478, a, { size: 52, anchor: 'middle', fill: on ? W : DIM, ls: 0 })}${t(275 + i * 340, 525, b, { size: 30, anchor: 'middle', w: 600, fill: DIM, ls: 0 })}${circ(275 + i * 340, 600, 14, { fill: on ? G : BG, stroke: on ? G : DIM, sw: 4 })}`).join('')}
 ${pill(150, 700, 780, 120, 'Reply, then ask one question', { size: 44 })}
 ${t(100, 910, 'Speed starts the conversation.', { size: 50, w: 700, fill: W, ls: 0 })}`,
 
