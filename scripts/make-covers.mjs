@@ -116,6 +116,12 @@ ${t(160, 840, 'What, for whom, how to reach us', { size: 32, w: 600, fill: DIM, 
 ${[['1', 'What you do', 410], ['2', 'Who it is for', 560], ['3', 'One easy way in', 710]].map(([n, l, y]) => `${tick(1010, +y, 40)}${t(1090, +y + 18, l, { size: 52, ls: 0 })}`).join('\n')}
 ${arrow(1010, 790, 1010, 850, { sw: 7 })}${t(1090, 880, 'Enquiry', { size: 64, fill: G })}`,
 
+  'how-fast-should-a-real-estate-agent-reply': () => `${head('Reply first', 'The first minutes count')}
+${line(160, 600, 1440, 600, { c: 'rgba(255,255,255,.22)', sw: 6 })}
+${[['1 min', 'Instant reply', 1], ['5 min', 'First question', 1], ['1 hour', 'Minimum', 0], ['Next day', 'Too late', 0]].map(([a, b, on], i) => `${card(150 + i * 340, 400, 250, 150, { r: 28, fill: on ? 'rgba(74,222,128,.18)' : 'rgba(255,255,255,.05)', stroke: on ? G : 'rgba(255,255,255,.2)' })}${t(275 + i * 340, 478, a, { size: 52, anchor: 'middle', fill: on ? W : DIM, ls: 0 })}${t(275 + i * 340, 525, b, { size: 30, anchor: 'middle', w: 600, fill: DIM, ls: 0 })}${circ(275 + i * 340, 600, 14, { fill: on ? G : BG, stroke: on ? G : DIM, sw: 4 })}`).join('')}
+${pill(150, 700, 780, 120, 'Reply, then ask one question', { size: 44 })}
+${t(100, 910, 'Speed starts the conversation.', { size: 50, w: 700, fill: W, ls: 0 })}`,
+
 }
 
 // small helpers used above
