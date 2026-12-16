@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 1,
+      "total": 4,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,9 +45,9 @@
       "length": 80,
       "query_params": []
     },
-    "html_bytes": 7381,
+    "html_bytes": 8039,
     "dom": {
-      "nodes": 72,
+      "nodes": 77,
       "max_depth": 8,
       "max_children": 28,
       "widest_element": "head"
@@ -57,7 +57,7 @@
       "og:title": "Where Should a Founder Start With AI Automation?",
       "og:description": "Not with a chatbot. With the most boring, repetitive job in your business.",
       "og:url": "https://createdbymohit.com/blog/where-should-a-founder-start-with-ai-automation",
-      "og:image": "https://createdbymohit.com/og/home.png",
+      "og:image": "https://createdbymohit.com/blog/where-should-a-founder-start-with-ai-automation/cover-og.png",
       "og:site_name": "CreatedByMohit",
       "og:locale": "en_IN"
     },

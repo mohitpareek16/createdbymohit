@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 0,
+      "total": 3,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,9 +45,9 @@
       "length": 60,
       "query_params": []
     },
-    "html_bytes": 6743,
+    "html_bytes": 7316,
     "dom": {
-      "nodes": 69,
+      "nodes": 74,
       "max_depth": 7,
       "max_children": 28,
       "widest_element": "head"
@@ -57,7 +57,7 @@
       "og:title": "Design Systems for Startups That Think They Don't Need One",
       "og:description": "You don't need a design system. Until you do. Then you needed it two years ago.",
       "og:url": "https://createdbymohit.com/blog/design-systems-for-startups",
-      "og:image": "https://createdbymohit.com/og/home.png",
+      "og:image": "https://createdbymohit.com/blog/design-systems-for-startups/cover-og.png",
       "og:site_name": "CreatedByMohit",
       "og:locale": "en_IN"
     },
