@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 11,
+      "total": 12,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,9 +45,9 @@
       "length": 32,
       "query_params": []
     },
-    "html_bytes": 7214,
+    "html_bytes": 7648,
     "dom": {
-      "nodes": 58,
+      "nodes": 60,
       "max_depth": 7,
       "max_children": 28,
       "widest_element": "head"

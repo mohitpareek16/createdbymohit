@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 2,
+      "total": 5,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,11 +45,11 @@
       "length": 64,
       "query_params": []
     },
-    "html_bytes": 9846,
+    "html_bytes": 10505,
     "dom": {
-      "nodes": 102,
+      "nodes": 107,
       "max_depth": 8,
-      "max_children": 34,
+      "max_children": 36,
       "widest_element": "article"
     },
     "open_graph": {
@@ -57,7 +57,7 @@
       "og:title": "Build, Buy or Change the Process? How to Decide",
       "og:description": "Before you hire anyone to build software, check whether a ready-made tool or a simpler process would fix the problem first.",
       "og:url": "https://createdbymohit.com/blog/build-buy-or-change-the-process",
-      "og:image": "https://createdbymohit.com/og/home.png",
+      "og:image": "https://createdbymohit.com/blog/build-buy-or-change-the-process/cover-og.png",
       "og:site_name": "CreatedByMohit",
       "og:locale": "en_IN"
     },

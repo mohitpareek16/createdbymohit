@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 1,
+      "total": 4,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,9 +45,9 @@
       "length": 74,
       "query_params": []
     },
-    "html_bytes": 6739,
+    "html_bytes": 7269,
     "dom": {
-      "nodes": 63,
+      "nodes": 68,
       "max_depth": 8,
       "max_children": 28,
       "widest_element": "head"
@@ -57,7 +57,7 @@
       "og:title": "Why Most Business Software Is Hard to Use",
       "og:description": "It was designed around the database, not around the person doing the work.",
       "og:url": "https://createdbymohit.com/blog/why-most-business-software-is-hard-to-use",
-      "og:image": "https://createdbymohit.com/og/home.png",
+      "og:image": "https://createdbymohit.com/blog/why-most-business-software-is-hard-to-use/cover-og.png",
       "og:site_name": "CreatedByMohit",
       "og:locale": "en_IN"
     },

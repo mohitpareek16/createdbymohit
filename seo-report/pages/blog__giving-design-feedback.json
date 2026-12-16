@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 0,
+      "total": 3,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,9 +45,9 @@
       "length": 55,
       "query_params": []
     },
-    "html_bytes": 6951,
+    "html_bytes": 7450,
     "dom": {
-      "nodes": 59,
+      "nodes": 64,
       "max_depth": 7,
       "max_children": 28,
       "widest_element": "head"
@@ -57,7 +57,7 @@
       "og:title": "How to Give Design Feedback That Actually Helps",
       "og:description": "Most feedback kills momentum. This is what good feedback looks like \u2014 and how to get it from clients.",
       "og:url": "https://createdbymohit.com/blog/giving-design-feedback",
-      "og:image": "https://createdbymohit.com/og/home.png",
+      "og:image": "https://createdbymohit.com/blog/giving-design-feedback/cover-og.png",
       "og:site_name": "CreatedByMohit",
       "og:locale": "en_IN"
     },

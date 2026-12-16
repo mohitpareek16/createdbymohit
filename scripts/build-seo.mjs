@@ -102,7 +102,7 @@ pages.push({
   html: '<h1>Privacy policy</h1><p>What we collect when you use this website, why, who handles it and how to ask us to delete it. Contact: ' + studio.EMAIL + '.</p>',
 })
 pages.push({
-  path: '/terms', title: 'Terms of use', description: 'The ground rules for using the CreatedByMohit website and how our project work is agreed.', image: '/og/home.png', priority: '0.3',
+  path: '/terms', title: 'Terms of use and how we agree project work', description: 'The ground rules for using the CreatedByMohit website and how our project work is agreed.', image: '/og/home.png', priority: '0.3',
   ld: [crumbs([['Home', '/'], ['Terms of use', '/terms']])],
   html: '<h1>Terms of use</h1><p>The ground rules for using this website, and how project work is agreed in writing before it starts.</p>',
 })
@@ -197,14 +197,12 @@ writeFileSync(join(DIST, 'index.html'), render(pages[0]))
   writeFileSync(join(DIST, '404.html'), html)
 }
 
-// Private tool page (link builder): a real file so a direct visit works, but noindex and not in the sitemap.
-{
-  let html = render({ ...pages[0], path: '/links', title: 'Link builder', description: 'Tagged links for outreach, social and ads.', html: '<h1>Link builder</h1>', ld: [] })
+// Private tool pages (link builder, storyboard): real files so a direct visit works, but noindex and not in the sitemap.
+for (const [path, title, description] of [['/links', 'Link builder for tagged links', 'Tagged links for outreach, social and ads.'], ['/storyboard', 'Storyboard scenes for outreach', 'Reusable scene components for outreach visuals.']]) {
+  let html = render({ ...pages[0], path, title, description, html: `<h1>${title}</h1>`, ld: [] })
   html = html.replace(/<meta name="robots"[^>]*>/g, '<meta name="robots" content="noindex, nofollow" />').replace(/<link rel="canonical"[^>]*>\s*/g, '')
-  mkdirSync(join(DIST, 'links'), { recursive: true })
-  writeFileSync(join(DIST, 'links', 'index.html'), html)
-  mkdirSync(join(DIST, 'storyboard'), { recursive: true })
-  writeFileSync(join(DIST, 'storyboard', 'index.html'), html.replace('/links', '/storyboard'))
+  mkdirSync(join(DIST, path.slice(1)), { recursive: true })
+  writeFileSync(join(DIST, path.slice(1), 'index.html'), html)
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages

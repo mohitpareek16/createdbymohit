@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 2,
+      "total": 5,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,9 +45,9 @@
       "length": 83,
       "query_params": []
     },
-    "html_bytes": 6597,
+    "html_bytes": 7260,
     "dom": {
-      "nodes": 61,
+      "nodes": 66,
       "max_depth": 7,
       "max_children": 28,
       "widest_element": "head"
@@ -57,7 +57,7 @@
       "og:title": "How to Replace Spreadsheets With Connected Systems",
       "og:description": "Spreadsheets are a brilliant first tool and a terrible operating system.",
       "og:url": "https://createdbymohit.com/blog/how-to-replace-spreadsheets-with-connected-systems",
-      "og:image": "https://createdbymohit.com/og/home.png",
+      "og:image": "https://createdbymohit.com/blog/how-to-replace-spreadsheets-with-connected-systems/cover-og.png",
       "og:site_name": "CreatedByMohit",
       "og:locale": "en_IN"
     },
