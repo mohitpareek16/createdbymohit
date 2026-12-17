@@ -335,7 +335,7 @@ export function Intake() {
                 <p className="chat__b">Thanks. How would you like to continue?</p>
                 <div className="ending">
                   {CALENDAR_URL
-                    ? <a className="btn btn--primary" href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">Pick a time</a>
+                    ? <a className="btn btn--primary" href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" onClick={() => sendLead('calendar', { note: 'Opened the booking calendar from the contact section' })}>Pick a time</a>
                     : <Link className="btn btn--primary" to="/booking">Pick a time</Link>}
                   <button type="button" className="btn" onClick={() => openWA(sent)}>Send on WhatsApp</button>
                   <a className="btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent('My problem')}&body=${encodeURIComponent(sent)}`}>Send by email</a>

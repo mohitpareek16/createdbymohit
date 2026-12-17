@@ -49,7 +49,11 @@ export function captureAttribution() {
 
 export function attribution(): Record<string, string> {
   const f = read(localStorage, FT), l = read(sessionStorage, LT) || f
-  if (!f || !l) return {}
+  if (!f || !l) {
+    // storage blocked (some in-app browsers): use what this page load shows
+    const c = classify()
+    return { channel: c.channel, source: c.source, medium: c.medium, campaign: c.campaign, content: c.content, click_id: c.click_id, landing: c.landing, first_channel: c.channel, first_source: c.source, first_medium: c.medium, first_campaign: c.campaign, first_landing: c.landing, first_seen: c.at }
+  }
   return {
     channel: l.channel, source: l.source, medium: l.medium, campaign: l.campaign, content: l.content, click_id: l.click_id, landing: l.landing,
     first_channel: f.channel, first_source: f.source, first_medium: f.medium, first_campaign: f.campaign, first_landing: f.landing, first_seen: f.at,

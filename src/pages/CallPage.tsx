@@ -122,7 +122,7 @@ export default function CallPage() {
             : CALENDAR_URL
               ? (
                 <div style={{ display: 'grid', gap: 'var(--space-lg)', alignContent: 'start' }}>
-                  <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn--primary" style={{ justifySelf: 'start' }}>Open the calendar and pick a time</a>
+                  <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn--primary" style={{ justifySelf: 'start' }} onClick={() => sendLead('calendar', { note: 'Opened the booking calendar from the booking page' })}>Open the calendar and pick a time</a>
                   <p className="muted">It opens our Google booking page: you choose a 30-minute slot and get a Google Meet link by email. Prefer WhatsApp? Request a slot below.</p>
                   <SlotRequest />
                 </div>
