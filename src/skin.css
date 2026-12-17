@@ -198,3 +198,12 @@ h3, .re-grid h3, .re-flow h3, .re-card h3, .re-pack h3 { font-family: var(--font
 .re .re-flow li { align-items: baseline; }
 .re .re-flow li.is-now { transform: none; }
 .re .re-flow li > span { padding-top: 0; }
+
+/* inner pages share the nav's left edge (the old container sat 4px in) */
+.container { max-width: 1240px; padding-inline: 40px; }
+@media (max-width: 1000px) { .container { padding-inline: 22px; } }
+/* two buttons side by side: same height, a clear gap */
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hero__actions .btn { min-height: 48px; }
+/* the floating "All articles" button no longer sits on top of the article title */
+@media (min-width: 900px) { .backbar + * { margin-top: 72px; } }

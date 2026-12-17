@@ -170,7 +170,7 @@ export default function CallPage() {
       <section className="proof page-hero" aria-labelledby="call-head">
         <div className="container page-hero__grid">
           <div>
-            <h1 id="call-head">{TITLE}</h1>
+            <h1 id="call-head">{TITLE.replace('30-minute', '30\u2011minute')}</h1>
             <p className="lead" style={{ marginTop: 'var(--space-lg)' }}>{DESC}</p>
           </div>
           <dl className="facts" style={{ marginTop: 0, alignSelf: 'end' }}>
