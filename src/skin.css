@@ -23,7 +23,7 @@ body { background: var(--bg); }
 
 /* no ambient green light, no frosted glass: solid rounded cards */
 .sec::before, main > section:nth-of-type(even)::before { display: none; }
-.layer, .calc__out, .step, .intake, .stem, .card, .qcard, .quote, .tm__c, .faqi, .ba-list, .proofs__c, .modal__box {
+.layer, .calc__out, .step, .intake, .stem, .card, .qcard, .tm__c, .faqi, .ba-list, .proofs__c, .modal__box {
   background: var(--card); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: var(--r-lg);
 }
 .sec[style*="background"] { background: var(--bg2) !important; }
@@ -109,7 +109,7 @@ body { background: var(--bg); }
 .wa-float, .mcta__wa { background: #A5FF82 !important; color: #191F12 !important; box-shadow: 0 10px 30px -10px rgba(165,255,130,.55) !important; }
 
 .th__eye { display: none; }
-.mj-foot a { display: inline-block; padding-block: 8px; }
+.mj-foot a:not(.btn) { display: inline-block; padding-block: 8px; }
 .mj-foot li { line-height: 1.2; }
 .mj-foot { padding-bottom: 12px; }
 .icon-btn { min-width: 44px; min-height: 44px; }
@@ -155,3 +155,46 @@ h3, .re-grid h3, .re-flow h3, .re-card h3, .re-pack h3 { font-family: var(--font
 .re .re-final .re-cbtn small { color: rgba(247,247,247,.72); }
 .re .re-final .re-cbtn--main { background: #A5FF82; color: #191F12; border-color: #A5FF82; }
 .re .re-final .re-cbtn--main small { color: rgba(25,31,18,.75); }
+
+/* ══ Alignment pass ══ */
+/* Every button and chip: text and icons centred both ways */
+.btn, .slot, .chip, .seg2 button, .re-tabs button, .re-pack__btn, .ba button, .calc__actions .btn, .mcta__main, .mcta__wa, .wa-float {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2;
+}
+.btn { min-height: 48px; padding-block: 12px; }
+.btn--quiet { min-height: 44px; }
+.mj-nav__cta { min-height: 44px; }
+/* Circles hold their content dead centre */
+.pf__n, .re-steps li span, .re-story__list span, .re-ui li i, .ba-mark, .re-flow li > span:first-child, .xv__play, .opener__no, .step__n { display: inline-grid; place-items: center; }
+.xv__play i { margin-left: 5px; }
+
+/* Hero process list: a connector line between circle centres, one segment per step */
+.pf__list::before, .pf__list::after { display: none; }
+.pf li { position: relative; }
+.pf li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: -8px; width: 2px; background: rgba(247,247,247,.22); z-index: 0; }
+.pf li.is-done:not(:last-child)::before { background: #F7F7F7; }
+.pf li button { position: relative; z-index: 1; }
+.pf__n { width: 32px; height: 32px; }
+@media (max-width: 999px) { .pf li:not(:last-child)::before { left: 13px; top: 34px; } .pf__n { width: 28px; height: 28px; } }
+
+/* Real estate: dots sit exactly on the line */
+.re-flow li::before { width: 12px; height: 12px; left: -39px; top: 31px; box-sizing: border-box; }
+.re-flow::before, .re-flow__bar { left: 0; width: 2px; }
+.re-story__list li { align-items: start; }
+.re-story__list span { margin-top: 0; }
+.re-story__list h3 { line-height: 36px; margin-top: 0; }
+.re-phone__bar i { flex: none; }
+
+.icon-btn { display: inline-grid; place-items: center; }
+.mj-burger { display: none; }
+@media (max-width: 1000px) { .mj-burger { display: inline-grid; } }
+/* the calculator receipt was pushed 100px down and clipped (a leftover sticky offset) */
+.calc__out, .calc__out.receipt { top: auto; position: relative; }
+@media (min-width: 1001px) { .calc__out.receipt { align-self: start; } }
+@media (max-width: 600px) { .mj-nav__cta { display: none !important; } }
+.mcta__main { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
+.ba-list { padding-inline: clamp(16px, 2.4vw, 32px); }
+.re .re-skip { position: static; display: inline-block; margin-top: 18px; padding: 12px 0; }
+.re .re-flow li { align-items: baseline; }
+.re .re-flow li.is-now { transform: none; }
+.re .re-flow li > span { padding-top: 0; }
