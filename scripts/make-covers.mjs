@@ -122,6 +122,11 @@ ${[['1 min', 'Instant reply', 1], ['5 min', 'First question', 1], ['1 hour', 'Mi
 ${pill(150, 700, 780, 120, 'Reply, then ask one question', { size: 44 })}
 ${t(100, 910, 'Speed starts the conversation.', { size: 50, w: 700, fill: W, ls: 0 })}`,
 
+  'do-you-need-a-crm-for-a-small-team': () => `${head('Do you need a CRM?', 'Start with the smallest fix')}
+${[['Shared list', 'One owner, one step', 1], ['Ready-made CRM', 'Common process', 0], ['Built around you', 'Unusual process', 0]].map(([a, b, on], i) => `${card(100 + i * 490, 330, 440, 330, { r: 30, fill: on ? 'rgba(165,255,130,.16)' : 'rgba(255,255,255,.05)', stroke: on ? G : 'rgba(255,255,255,.2)' })}${t(140 + i * 490, 450, a, { size: 40, fill: W, ls: 0 })}${t(140 + i * 490, 505, b, { size: 28, w: 600, fill: DIM, ls: 0 })}${tick(190 + i * 490, 600, 34, on ? G : '#3a4232')}`).join('')}
+${arrow(548, 495, 582, 495, { sw: 6 })}${arrow(1038, 495, 1072, 495, { sw: 6 })}
+${t(100, 900, 'Fix the process first. Then choose the tool.', { size: 50, w: 700, fill: W, ls: 0 })}`,
+
 }
 
 // small helpers used above

@@ -55,3 +55,12 @@ export function attribution(): Record<string, string> {
     first_channel: f.channel, first_source: f.source, first_medium: f.medium, first_campaign: f.campaign, first_landing: f.landing, first_seen: f.at,
   }
 }
+
+// One short line for the end of a WhatsApp or email message, so every enquiry says where it came from.
+export function sourceLine(): string {
+  const a = attribution()
+  if (!a.channel) return ''
+  const bits = [a.channel, a.source && a.source !== a.channel ? a.source : '', a.campaign].filter(Boolean)
+  const first = a.first_channel && (a.first_channel !== a.channel || a.first_source !== a.source) ? ` (first visit: ${a.first_channel}${a.first_source ? ' / ' + a.first_source : ''})` : ''
+  return `Came from: ${bits.join(' / ')}${first}`
+}

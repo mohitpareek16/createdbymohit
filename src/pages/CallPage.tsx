@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import { CALENDAR_URL, CALENDAR_EMBED, EMAIL, WHATSAPP_NUMBER } from '../data/studio'
 import { sendLead } from '../lib/leads'
+import { sourceLine } from '../lib/attribution'
 
 const TITLE = 'Book a 30-minute problem call'
 const DESC = 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.'
@@ -46,6 +47,7 @@ function SlotRequest() {
       `Email: ${f.get('email')}`,
       f.get('company') ? `Company: ${f.get('company')}` : '',
       `What keeps going wrong: ${f.get('problem')}`,
+      sourceLine(),
     ].filter(Boolean).join('\n')
     sendLead('call', { name: String(f.get('name') || ''), contact: String(f.get('email') || ''), business_name: String(f.get('company') || ''), problem: String(f.get('problem') || ''), note: `${fmt(days[day])}, ${time} IST`, hp: String(f.get('hp_check') || '') })
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
