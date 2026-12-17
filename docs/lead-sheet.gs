@@ -9,7 +9,7 @@ const COLUMNS = ['at', 'kind', 'name', 'contact', 'problem', 'business', 'busine
 function doPost(e) {
   let raw = ''
   try {
-    raw = e && e.postData ? e.postData.contents : ''
+    raw = e && e.parameter && e.parameter.payload ? e.parameter.payload : (e && e.postData ? e.postData.contents : '')
     const d = JSON.parse(raw)
     if (d.hp || d.website) return reply() // hidden field filled in: a bot
     const ss = SpreadsheetApp.getActiveSpreadsheet()
