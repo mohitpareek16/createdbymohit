@@ -1,10 +1,11 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import { CALENDAR_URL, CALENDAR_EMBED, EMAIL, WHATSAPP_NUMBER } from '../data/studio'
 import { sendLead } from '../lib/leads'
 import { sourceLine } from '../lib/attribution'
+import { backendReady, fetchSlots, bookCall, type SlotDay } from '../lib/booking'
 
 const TITLE = 'Book a 30-minute problem call'
 const DESC = 'Tell us what keeps going wrong. We’ll look at how the work moves today and suggest a next step.'
@@ -92,7 +93,76 @@ function SlotRequest() {
   )
 }
 
+function BackendBooking({ onFail }: { onFail: () => void }) {
+  const [days, setDays] = useState<SlotDay[] | null>(null)
+  const [day, setDay] = useState(0)
+  const [time, setTime] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const [done, setDone] = useState<{ when: string; meet: string } | null>(null)
+  const load = () => fetchSlots().then(d => { setDays(d); setDay(0); setTime('') }).catch(onFail)
+  useEffect(() => { load() }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!days || !time) { setErr('Please pick a time.'); return }
+    const f = new FormData(e.currentTarget)
+    setBusy(true); setErr('')
+    const r = await bookCall({ name: String(f.get('name') || ''), email: String(f.get('email') || ''), phone: String(f.get('phone') || ''), company: String(f.get('company') || ''), problem: String(f.get('problem') || ''), date: days[day].date, time, hp: String(f.get('hp_check') || '') })
+    setBusy(false)
+    if (r.ok) setDone({ when: r.when, meet: r.meet })
+    else { setErr(r.error); if (r.taken) load() }
+  }
+
+  if (done) {
+    return (
+      <div className="form" role="status">
+        <h3 style={{ margin: 0 }}>You are booked.</h3>
+        <p style={{ margin: 0 }}>{done.when}. A calendar invite and a confirmation email are on their way to you.</p>
+        {done.meet && <p style={{ margin: 0 }}><a className="link" href={done.meet} target="_blank" rel="noopener noreferrer">Open your video link</a></p>}
+        <p className="muted" style={{ margin: 0 }}>Need to change the time? Reply to the confirmation email.</p>
+      </div>
+    )
+  }
+  if (!days) return <p className="muted" role="status">Loading free times…</p>
+  if (!days.length) return <p className="muted">No free times in the next two weeks. Please message us on WhatsApp and we will find one.</p>
+  return (
+    <form className="form" onSubmit={submit}>
+      <fieldset className="slot-set">
+        <legend className="field-legend">Pick a day</legend>
+        <div className="slot-row">
+          {days.map((d, i) => <button key={d.date} type="button" className={`slot${i === day ? ' is-on' : ''}`} aria-pressed={i === day} onClick={() => { setDay(i); setTime('') }}>{d.label}</button>)}
+        </div>
+      </fieldset>
+      <fieldset className="slot-set">
+        <legend className="field-legend">Pick a time (India, UTC +5:30)</legend>
+        <div className="slot-row">
+          {days[day].slots.map(t => <button key={t} type="button" className={`slot${t === time ? ' is-on' : ''}`} aria-pressed={t === time} onClick={() => setTime(t)}>{t}</button>)}
+        </div>
+      </fieldset>
+      <div className="form__two">
+        <label className="field"><span>Name</span><input type="text" name="name" required autoComplete="name" /></label>
+        <label className="field"><span>Email</span><input type="email" name="email" required autoComplete="email" inputMode="email" /></label>
+      </div>
+      <div className="form__two">
+        <label className="field"><span>WhatsApp number (optional)</span><input type="tel" name="phone" autoComplete="tel" inputMode="tel" /></label>
+        <label className="field"><span>Company (optional)</span><input type="text" name="company" autoComplete="organization" /></label>
+      </div>
+      <input name="hp_check" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" aria-hidden className="hp" />
+      <label className="field"><span>What keeps going wrong?</span>
+        <textarea name="problem" required rows={3} placeholder="Orders get re-typed into three tools and follow-ups slip." />
+      </label>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-md)' }}>
+        <button type="submit" className="btn btn--primary" disabled={busy || !time}>{busy ? 'Booking…' : time ? `Book ${days[day].label}, ${time}` : 'Pick a time to book'}</button>
+        <a className="link" href={`mailto:${EMAIL}?subject=${encodeURIComponent('30-minute problem call')}`}>Or email instead</a>
+      </div>
+      <p className="form__status" role="status">{err || 'You get a calendar invite and a confirmation email straight away.'}</p>
+    </form>
+  )
+}
+
 export default function CallPage() {
+  const [backendOk, setBackendOk] = useState(backendReady)
   return (
     <main>
       <SEO title={`${TITLE} | CreatedByMohit`} description={DESC} canonical="/booking" image="https://createdbymohit.com/og/booking.png" />
@@ -117,7 +187,9 @@ export default function CallPage() {
             <h2 id="book-head">Choose a time</h2>
             <p className="lead" style={{ marginTop: 'var(--space-lg)' }}>Monday to Saturday. If none of these work, write the time that does in your message.</p>
           </div>
-          {CALENDAR_URL && CALENDAR_EMBED
+          {backendOk
+            ? <BackendBooking onFail={() => setBackendOk(false)} />
+            : CALENDAR_URL && CALENDAR_EMBED
             ? <iframe title="Book a 30-minute problem call" src={CALENDAR_URL} className="cal-embed" loading="lazy" />
             : CALENDAR_URL
               ? (
