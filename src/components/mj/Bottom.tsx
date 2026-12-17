@@ -5,6 +5,7 @@ import { workShot } from '../../data/shots'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { lenis } from '../../lib/lenis'
 import { sendLead } from '../../lib/leads'
+import { sourceLine } from '../../lib/attribution'
 import { FAQ, INCLUDES, PROBLEM_CHIPS, BUSINESS_CHIPS, BUDGET_CHIPS } from '../../data/home'
 import { EMAIL, CALENDAR_URL, CALENDAR_EMBED, whatsappLink } from '../../data/studio'
 import type { PickGroup } from '../../lib/pick'
@@ -107,7 +108,7 @@ function Modal({ summary, onClose }: { summary: string; onClose: () => void }) {
     if (!/^(91)?[6-9]\d{9}$/.test(phone)) { setErr('Enter a 10-digit Indian mobile number.'); return }
     setErr('')
     sendLead('quote', { name: String(f.get('name') || ''), contact: phone + (f.get('email') ? ' / ' + f.get('email') : ''), note: summary, hp: String(f.get('hp_check') || '') })
-    openWA([`Hi, I'd like to start a project.`, summary, `Name: ${f.get('name')}`, `Phone: ${phone}`, f.get('email') ? `Email: ${f.get('email')}` : ''].filter(Boolean).join('\n'))
+    openWA([`Hi, I'd like to start a project.`, summary, `Name: ${f.get('name')}`, `Phone: ${phone}`, f.get('email') ? `Email: ${f.get('email')}` : '', sourceLine()].filter(Boolean).join('\n'))
     setDone(true)
   }
   return (
@@ -299,7 +300,8 @@ export function Intake() {
       `Budget: ${budget || turns[2]?.a || 'Not sure yet'}`,
       `Name: ${f.get('name')}`,
       `Contact: ${f.get('contact')}`,
-    ].join('\n')
+      sourceLine(),
+    ].filter(Boolean).join('\n')
     setSent(text)
     sendLead('contact', { name: String(f.get('name') || ''), contact: String(f.get('contact') || ''), problem: problem || turns[0]?.a || '', business: business || turns[1]?.a || '', business_name: bizName, budget: budget || turns[2]?.a || '', note: detail, hp: String(f.get('hp_check') || '') })
     answer(`${f.get('name')}, ${f.get('contact')}`)
