@@ -135,8 +135,8 @@ function PhoneStory() {
                 </li>
               ))}
             </ol>
+            <a href="#re-gain-h" className="re-skip">Skip this story ↓</a>
           </div>
-          <a href="#re-gain-h" className="re-skip">Skip this story ↓</a>
           <motion.div className="re-phone" style={{ rotate: rot }} aria-label="Example of a lead handled by AI helpers">
             <div className="re-phone__notch" aria-hidden />
             <div className="re-phone__screen">

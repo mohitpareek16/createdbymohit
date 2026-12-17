@@ -16,7 +16,7 @@ function useTheme() {
   useEffect(() => {
     if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark')
     else document.documentElement.removeAttribute('data-theme')
-    try { localStorage.setItem('cbm-theme', theme) } catch { /* private mode */ }
+    try { localStorage.setItem('cbm-theme-v2', theme) } catch { /* private mode */ }
     window.dispatchEvent(new Event('cbm:theme'))
   }, [theme])
   return [theme, () => setTheme(t => (t === 'dark' ? 'light' : 'dark'))] as const
