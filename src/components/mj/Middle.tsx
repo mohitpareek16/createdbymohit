@@ -134,32 +134,18 @@ const STEPS = [
 ]
 
 export function Steps() {
-  const sec = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', `-${((STEPS.length - 1) / STEPS.length) * 100}%`])
-  const line = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
+  const four = [
+    { t: 'Tell us what keeps going wrong', d: 'A 30-minute call. No jargon.' },
+    { t: 'We find the real problems', d: 'We look past the symptom to the cause.' },
+    { t: 'You choose from 2 or 3 options', d: 'With the price, before anything is built.' },
+    { t: 'We build and deliver', d: 'Tested, handed over, and yours.' },
+  ]
   return (
-    <section ref={sec} className="hs-sec" id="how" aria-labelledby="how-h" style={{ ['--n' as string]: STEPS.length }}>
-      <div className="hs-sticky">
-        <div className="cw hs-head">
-          <h2 id="how-h" className="h2"><Scramble text="How it works. No surprises." /></h2>
-          <p className="sub">Seven steps from “something keeps going wrong” to “that’s fixed”. You see the price before anything is built.</p>
-        </div>
-        <motion.div className="hs-track" style={{ x }}>
-          {STEPS.map((s, i) => (
-            <article key={s.t} className={`hs-panel${s.acc ? ' hs-panel--acc' : ''}`}>
-              <span className="hs-num" aria-hidden>0{i + 1}</span>
-              <div className="hs-body">
-                <span className="step__n">Step {i + 1} of {STEPS.length}</span>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-              </div>
-              
-            </article>
-          ))}
-        </motion.div>
-        <div className="cw hs-foot"><div className="hs-bar"><motion.i style={{ width: line }} /></div><a href="#work" className="skipbtn">Skip to our work ↓</a></div>
-      </div>
+    <section className="cw strip4" id="how" aria-labelledby="how-h">
+      <h2 id="how-h" className="h2">How it works.</h2>
+      <ol className="strip4__list">
+        {four.map((s, i) => <li key={s.t}><span aria-hidden>0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
     </section>
   )
 }

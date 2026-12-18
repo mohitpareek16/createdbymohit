@@ -5,7 +5,7 @@ import { SITE, esc, loadTs, loadPosts, mdToHtml, mdToText, rfc822 } from './lib/
 const DIST = 'dist'
 const template = readFileSync(join(DIST, 'index.html'), 'utf8')
 const posts = loadPosts()
-const { WEBSITES } = await loadTs('src/data/websites.ts')
+const { WEBSITES, FEATURED } = await loadTs('src/data/websites.ts')
 const home = await loadTs('src/data/home.ts')
 const studio = await loadTs('src/data/studio.ts')
 
@@ -133,10 +133,15 @@ for (const p of posts) {
     html: `<article><h1>${esc(p.title)}</h1><p><em>${esc(p.description)}</em></p>${mdToHtml(p.body)}</article>`,
   })
 }
+pages.push({
+  path: '/work', title: 'Our work', description: 'Websites, tools and automations we have built for businesses. Each one started with a problem, not a template.', image: '/og/home.png', priority: '0.7',
+  ld: [crumbs([['Home', '/'], ['Work', '/work']])],
+  html: '<h1>Our work</h1><ul>' + FEATURED.map(sl => WEBSITES.find(w => w.slug === sl)).filter(Boolean).map(w => `<li><a href="${SITE}/work/site/${w.slug}">${esc(w.title)}</a>: ${esc(w.category)}</li>`).join('') + '</ul>',
+})
 for (const w of WEBSITES) {
   pages.push({
-    path: `/work/site/${w.slug}`, title: `${w.title}: ${w.category}`, description: `${w.description} ${w.what}`.slice(0, 300), image: '/og/home.png', priority: '0.5',
-    ld: [crumbs([['Home', '/'], ['Work', '/#work'], [w.title, `/work/site/${w.slug}`]])],
+    path: `/work/site/${w.slug}`, title: `${w.title}: ${w.category}`, description: `${w.description} ${w.what}`.slice(0, 300), image: '/og/home.png', priority: '0.5', noindex: !FEATURED.includes(w.slug),
+    ld: [crumbs([['Home', '/'], ['Work', '/work'], [w.title, `/work/site/${w.slug}`]])],
     html: `<h1>${esc(w.title)}</h1><p>${esc(w.description)}</p><p>${esc(w.what)}</p><p><a href="${esc(w.url)}">Visit ${esc(w.domain)}</a></p>`,
   })
 }
@@ -190,7 +195,9 @@ for (const pg of pages) {
   if (pg.path === '/') continue
   const dir = join(DIST, pg.path)
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
-  writeFileSync(join(dir, 'index.html'), render(pg))
+  let out = render(pg)
+  if (pg.noindex) out = out.replace(/<meta name="robots"[^>]*>/g, '<meta name="robots" content="noindex, follow" />')
+  writeFileSync(join(dir, 'index.html'), out)
 }
 writeFileSync(join(DIST, 'index.html'), render(pages[0]))
 
@@ -211,6 +218,7 @@ for (const [path, title, description] of [['/links', 'Link builder for tagged li
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+  .filter(p => !p.noindex)
   .map(p => `  <url>\n    <loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${p.lastmod ?? today}</lastmod>\n    <changefreq>${p.changefreq ?? 'monthly'}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`)
   .join('\n')}\n</urlset>\n`
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap)
@@ -235,7 +243,7 @@ const llms = `# ${BRAND}
 ${posts.map(p => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).join('\n')}
 
 ## Work
-${WEBSITES.map(w => `- [${w.title}](${SITE}/work/site/${w.slug}): ${w.category}, ${w.industry}`).join('\n')}
+${WEBSITES.filter(w => FEATURED.includes(w.slug)).map(w => `- [${w.title}](${SITE}/work/site/${w.slug}): ${w.category}, ${w.industry}`).join('\n')}
 
 ## Contact
 - Email: ${studio.EMAIL}

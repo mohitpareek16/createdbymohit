@@ -29,16 +29,6 @@ export default function Footer() {
     <footer className="mj-foot">
       <div className="orbs" aria-hidden><i className="orb orb--ring" /><i className="orb orb--ball" /></div>
       <div className="cw">
-        <div className="mj-foot__cta">
-          <div>
-            <h2 className="talk" aria-label="Let’s talk."><span aria-hidden>{'Let’s talk.'.split('').map((c, i) => <span key={i} className="talk__c">{c === ' ' ? '\u00a0' : c}</span>)}</span></h2>
-            <p className="talk__sub">Got a problem? Let’s fix it.</p>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <a href={to('contact')} className="btn btn--primary">Tell us your problem</a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn">Ask on WhatsApp</a>
-          </div>
-        </div>
         <div className="mj-foot__cols">
           <div>
             <Logo />

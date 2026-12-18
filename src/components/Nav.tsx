@@ -4,8 +4,6 @@ import { Link, useLocation } from 'react-router-dom'
 const TABS = [
   { label: 'Our view', id: 'view' },
   { label: 'Industries', id: 'industries' },
-  { label: 'How it works', id: 'how' },
-  { label: 'Work', id: 'work' },
   { label: 'Pricing', id: 'pricing' },
   { label: 'Insights', id: 'insights' },
   { label: 'FAQ', id: 'faq' },

@@ -121,6 +121,42 @@ const SYSTEMS = [
 const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work']
 const NOT = ['Anyone looking for a magic trick. You still do the work.', 'Anyone who will not use a website, content or outreach']
 const INCLUDED = ['The 3-System Client Acquisition Blueprint', 'The AI Master Playbook for Claude, ChatGPT and Gemini', 'Private WhatsApp channel with updates before launch day', 'Full access when it unlocks on 25 December', 'Lifetime access, no monthly fees']
+const GIFTS = [
+  { k: 'Playbook', t: 'The AI Master Playbook', d: 'One structured document. Upload it to Claude, ChatGPT or Gemini, tell it where you are stuck, and it gives the next step for your niche, using the same method as the course.' },
+  { k: 'Channel', t: 'Private WhatsApp channel', d: 'Join before launch day. You get updates as the course is finished and a reminder before the pre-launch price ends. It is a broadcast channel, so you read it and nobody can message you there.' },
+  { k: 'Early price', t: 'The pre-launch price', d: 'Joining now costs less than launch day. The price rises on 25 December and the countdown on this page is real.' },
+  { k: 'Access', t: 'Lifetime access, no monthly fees', d: 'Pay once. Full access unlocks on 25 December 2026 and stays yours, with no subscription.' },
+  ...COURSE.bonuses.map(b => ({ k: 'Bonus', ...b })),
+]
+
+function useInView<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') { setOn(true); return }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: 0.15 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return [ref, on] as const
+}
+
+function Gifts() {
+  const [ref, on] = useInView<HTMLUListElement>()
+  return (
+    <ul ref={ref} className={`ln-gifts${on ? ' is-in' : ''}`}>
+      {GIFTS.map((g, i) => (
+        <li key={g.t} style={{ ['--i' as string]: i }}>
+          <small>{g.k}</small>
+          <h3>{g.t}</h3>
+          <p>{g.d}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 const STEPS = [
   ['Share your details', 'Name, email and WhatsApp number, so we can reach you.'],
   ['Pay on the secure checkout', 'You go straight to checkout. UPI works.'],
@@ -273,6 +309,14 @@ export default function Learn() {
             <h2 id="ln-me-h" className="ln-h2">Hi, I am Mohit.</h2>
             <p>I run CreatedByMohit, where we build websites, tools and automations for businesses. These three systems are behind the 3 inquiries in one day and the ₹6 lakh deal. This course is how I do it, step by step.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="ln-sec" aria-labelledby="ln-gift-h">
+        <div className="cw">
+          <h2 id="ln-gift-h" className="ln-h2">Everything that comes with it</h2>
+          <p className="ln-lead">Besides the three systems, this is what you also get when you join.</p>
+          <Gifts />
         </div>
       </section>
 

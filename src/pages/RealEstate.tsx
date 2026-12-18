@@ -5,7 +5,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import { EMAIL, whatsappLink } from '../data/studio'
-import { RE_COMPARE, RE_STEPS, RE_MARKETS, RE_PROCESS, RE_PACKS, RE_SUPPORT, RE_CHECKS } from '../data/realestate'
+import { RE_COMPARE, RE_STEPS, RE_MARKETS, RE_PROCESS, RE_PACKS, RE_CHECKS } from '../data/realestate'
 import '../realestate.css'
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -258,12 +258,6 @@ export default function RealEstate() {
         <p className="re-dash__cap">An example of what we build. Sample data.</p>
       </section>
 
-      <section className="re-sec re-about" aria-label="About our approach">
-        <div className="cw">
-          <Statement text="We add AI to the way your company already works. Your agents meet buyers and close deals. The helpers answer, remind, draft and report. People stay in charge of every price, contract and important message." />
-        </div>
-      </section>
-
       <PhoneStory />
 
       <section className="re-sec" aria-labelledby="re-gain-h">
@@ -379,9 +373,6 @@ export default function RealEstate() {
                 {['WhatsApp connected', 'Portal leads syncing', 'Website chat live', 'CRM connected'].map(x => <li key={x}><i aria-hidden /><div><b>{x}</b><span>Checked by us</span></div></li>)}
               </ul>
             </div>
-            <ul className="re-sup">
-              {RE_SUPPORT.map(x => <li key={x}>{x}</li>)}
-            </ul>
           </Reveal>
         </div>
       </section>

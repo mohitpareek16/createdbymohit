@@ -1,13 +1,13 @@
-import { getAllWebsites } from '../../data/websites'
+import { FEATURED, getAllWebsites } from '../../data/websites'
 
-// One quiet line of every brand we've built for. Pauses on hover; static and wrapped for reduced motion.
+// One quiet static line of featured brands.
 export default function Brands() {
-  const names = getAllWebsites().map(s => s.title)
-  const loop = [...names, ...names]
+  const all = getAllWebsites()
+  const names = FEATURED.map(slug => all.find(s => s.slug === slug)?.title).filter(Boolean).slice(0, 8) as string[]
   return (
-    <section className="brands" id="clients" aria-label="50+ projects we have built">
-      <ul className="brands__track">
-        {loop.map((n, i) => <li key={`${n}-${i}`} aria-hidden={i >= names.length ? true : undefined}>{n}</li>)}
+    <section className="brands" id="clients" aria-label="Some of the brands we have built for">
+      <ul className="brands__track brands__track--static">
+        {names.map(n => <li key={n}>{n}</li>)}
       </ul>
     </section>
   )

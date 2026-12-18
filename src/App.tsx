@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage'
 const BlogList = lazy(() => import('./pages/BlogList'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 const WebsiteCase = lazy(() => import('./pages/WebsiteCase'))
+const WorkIndex = lazy(() => import('./pages/WorkIndex'))
 const CallPage = lazy(() => import('./pages/CallPage'))
 const ChecklistPage = lazy(() => import('./pages/ChecklistPage'))
 const CaseCustomAdmin = lazy(() => import('./pages/CaseCustomAdmin'))
@@ -33,8 +34,9 @@ function AnimatedRoutes() {
           <Route path="/booking" element={<PageWrapper><CallPage /></PageWrapper>} />
           <Route path="/checklist" element={<PageWrapper><ChecklistPage /></PageWrapper>} />
           <Route path="/case-study" element={<PageWrapper><CaseCustomAdmin /></PageWrapper>} />
+          <Route path="/work" element={<PageWrapper><WorkIndex /></PageWrapper>} />
           <Route path="/work/site/:slug" element={<PageWrapper><WebsiteCase /></PageWrapper>} />
-          <Route path="/work/:slug" element={<Navigate to="/#work" replace />} />
+          <Route path="/work/:slug" element={<Navigate to="/work" replace />} />
 
 
 

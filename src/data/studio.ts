@@ -47,5 +47,6 @@ export const COURSE = {
   seatsTotal: 100,
   videoSrc: '/learn/blueprint.mp4',      // the explainer video (in /public/learn). Empty hides it.
   poster: '/learn/thumbnail.webp',
+  bonuses: [] as { t: string; d: string }[],  // Extra gifts you really give. Each shows as one more card. Empty adds none.
   proofImages: [] as { src: string; alt: string }[], // Real screenshots in /public/learn/. Empty hides the strip.
 }
