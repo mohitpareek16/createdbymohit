@@ -183,6 +183,7 @@ function sendWhatsApp(toDigits, templateName, params) {
 //   WEBHOOK_KEY   a long random word. Put it in the webhook address: ...exec?source=tagmango&key=THAT_WORD
 //   CHECKOUT_URL  your TagMango checkout link (used in the follow-up)
 //   CHANNEL_URL   your WhatsApp Channel invite link (sent to buyers only)
+//   FOLLOW_UP_EMAIL  set to off if TagMango's own drop-off reminder email is on (so nobody gets two emails)
 //   WA_TOKEN, WA_PHONE_ID  optional, for automatic WhatsApp (templates: course_welcome, course_followup)
 const PAID_SHEET = 'Paid Buyers'
 const COURSE_NAME = 'The 3-System Client Acquisition Blueprint'
@@ -266,7 +267,7 @@ function followUpAbandoned() {
     sh.getRange(i + 1, col('follow_up') + 1).setValue(bought ? 'paid' : 'sent ' + new Date().toISOString())
     if (bought) continue
     try {
-      if (email) MailApp.sendEmail({ to: email, name: 'CreatedByMohit', replyTo: NOTIFY_EMAIL, subject: 'Did the payment go through?',
+      if (email && prop('FOLLOW_UP_EMAIL') !== 'off') MailApp.sendEmail({ to: email, name: 'CreatedByMohit', replyTo: NOTIFY_EMAIL, subject: 'Did the payment go through?',
         body: 'Hi ' + (name || 'there') + ',\n\nI saw you were checking out ' + COURSE_NAME + '. Did the payment glitch, or do you have a question before you lock in your seat?\n\n' +
           (checkout ? 'Your checkout link: ' + checkout + '\n\n' : '') + 'Just reply to this email and I will help.\n\nMohit' })
     } catch (err) { logError('follow-up email: ' + err, email) }
