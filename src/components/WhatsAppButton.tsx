@@ -1,6 +1,9 @@
+import { useLocation } from 'react-router-dom'
 import { whatsappLink } from '../data/studio'
 
 export default function WhatsAppButton() {
+  const { pathname } = useLocation()
+  if (pathname === '/learn') return null // the course page is a one-action ad page
   return (
     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="wa-float">
       <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
