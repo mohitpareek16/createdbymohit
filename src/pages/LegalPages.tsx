@@ -50,12 +50,13 @@ export function PrivacyPage() {
         <li><b>WhatsApp (Meta)</b> and your email provider, when you choose to message us.</li>
         <li><b>Google</b>, for our booking calendar{LEADS_ENDPOINT ? ' and for a private spreadsheet where we save contact answers' : ''}.</li>
         {ANALYTICS.ga4 && <li><b>Google Analytics</b>, which uses cookies to measure visits. IP addresses are shortened before they are stored.</li>}
+        {ANALYTICS.metaPixel && <li><b>Meta Pixel</b>, which tells Meta (Facebook and Instagram) that you visited our course page, so we can measure and show our ads.</li>}
         {ANALYTICS.clarity && <li><b>Microsoft Clarity</b>, which records how pages are used (clicks and scrolling, with text input hidden) to help us find confusing parts.</li>}
         <li><b>Bing Webmaster Tools</b>, which tells us how the site appears in Bing search. It does not receive visitor data from you.</li>
       </ul>
 
       <h2>Cookies</h2>
-      <p>The site itself stores a few small items on your device so it can remember them: your light or dark theme, that you have already seen the opening screen, and where you first came from (for example a search engine or a link we shared), so we can tell which of our efforts bring visitors. {ANALYTICS.ga4 || ANALYTICS.clarity ? 'Our analytics tools listed above may also set cookies.' : 'Our visit statistics do not use cookies.'} You can clear these in your browser at any time.</p>
+      <p>The site itself stores a few small items on your device so it can remember them: your light or dark theme, that you have already seen the opening screen, and where you first came from (for example a search engine or a link we shared), so we can tell which of our efforts bring visitors. {ANALYTICS.ga4 || ANALYTICS.clarity || ANALYTICS.metaPixel ? 'Our analytics tools listed above may also set cookies.' : 'Our visit statistics do not use cookies.'} You can clear these in your browser at any time.</p>
 
       <h2>How long we keep it</h2>
       <p>Enquiries are kept for as long as they are useful for the work or for following up, usually up to two years, then deleted. Client project records are kept for as long as the work and any legal or accounting need requires.</p>

@@ -2,7 +2,12 @@ import { inject, track as vaTrack } from '@vercel/analytics'
 import { ANALYTICS, CALENDAR_URL } from '../data/studio'
 import { captureAttribution, attribution } from './attribution'
 
-declare global { interface Window { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void } }
+declare global { interface Window { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void } }
+
+// Meta Pixel events (ViewContent, Lead, InitiateCheckout). Does nothing until ANALYTICS.metaPixel is set.
+export function pixel(event: string, data: Record<string, string | number> = {}) {
+  try { window.fbq?.('track', event, data) } catch { /* ignore */ }
+}
 
 // One call for every tracked action. Goes to whichever tools are switched on; does nothing otherwise.
 export function track(name: string, props: Record<string, string | number> = {}) {
@@ -30,6 +35,17 @@ export function initAnalytics() {
     window.gtag('js', new Date()); window.gtag('config', ANALYTICS.ga4, { anonymize_ip: true })
     const a = attribution(); if (a.first_channel) window.gtag('set', 'user_properties', { first_channel: a.first_channel, first_source: a.first_source, first_campaign: a.first_campaign })
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4}`)
+  }
+  if (ANALYTICS.metaPixel) {
+    if (!window.fbq) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const f: any = function (...a: unknown[]) { if (f.callMethod) f.callMethod(...a); else f.queue.push(a) }
+      f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []
+      window.fbq = f
+      loadScript('https://connect.facebook.net/en_US/fbevents.js')
+    }
+    window.fbq?.('init', ANALYTICS.metaPixel)
+    window.fbq?.('track', 'PageView')
   }
   if (ANALYTICS.clarity) {
     loadScript(`https://www.clarity.ms/tag/${ANALYTICS.clarity}`)

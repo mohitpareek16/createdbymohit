@@ -9,7 +9,7 @@
  */
 const SHEET_NAME = 'Leads'
 const NOTIFY_EMAIL = 'mohitpareekyo@gmail.com'
-const COLUMNS = ['at', 'kind', 'name', 'contact', 'problem', 'business', 'business_name', 'budget', 'note', 'page', 'channel', 'source', 'medium', 'campaign', 'content', 'click_id', 'landing', 'first_channel', 'first_source', 'first_medium', 'first_campaign', 'first_landing', 'first_seen', 'phone', 'slot', 'meet']
+const COLUMNS = ['at', 'kind', 'name', 'contact', 'problem', 'business', 'business_name', 'budget', 'note', 'page', 'channel', 'source', 'medium', 'campaign', 'content', 'click_id', 'landing', 'first_channel', 'first_source', 'first_medium', 'first_campaign', 'first_landing', 'first_seen', 'phone', 'slot', 'meet', 'follow_up']
 
 // Booking rules. Change these to match your week.
 const TZ = 'Asia/Kolkata'
@@ -39,6 +39,7 @@ function doGet(e) {
 // Plain lead rows (contact form, quote, calculator, calendar opens).
 function doPost(e) {
   let raw = ''
+  if (e && e.parameter && e.parameter.source === 'tagmango') return handlePaid(e)
   try {
     raw = e && e.parameter && e.parameter.payload ? e.parameter.payload : (e && e.postData ? e.postData.contents : '')
     const d = JSON.parse(raw)
@@ -174,6 +175,114 @@ function sendWhatsApp(toDigits, templateName, params) {
     payload: JSON.stringify({ messaging_product: 'whatsapp', to: toDigits, type: 'template', template: { name: templateName, language: { code: 'en' }, components: [{ type: 'body', parameters: params.map(t => ({ type: 'text', text: String(t) })) }] } })
   })
   if (res.getResponseCode() >= 300) logError('whatsapp ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 300), toDigits)
+}
+
+
+/* ---------- course: payments and follow-ups ---------- */
+// Script properties used here (Project Settings > Script properties):
+//   WEBHOOK_KEY   a long random word. Put it in the webhook address: ...exec?source=tagmango&key=THAT_WORD
+//   CHECKOUT_URL  your TagMango checkout link (used in the follow-up)
+//   CHANNEL_URL   your WhatsApp Channel invite link (sent to buyers only)
+//   WA_TOKEN, WA_PHONE_ID  optional, for automatic WhatsApp (templates: course_welcome, course_followup)
+const PAID_SHEET = 'Paid Buyers'
+const COURSE_NAME = 'The 3-System Client Acquisition Blueprint'
+const FOLLOW_UP_AFTER_MIN = 20     // wait this long after someone clicks Reserve before following up
+const FOLLOW_UP_WINDOW_HOURS = 24  // and stop after this long
+
+function prop(k) { return PropertiesService.getScriptProperties().getProperty(k) || '' }
+function last10(v) { return String(v || '').replace(/\D/g, '').slice(-10) }
+
+// Finds the first value whose key matches, anywhere inside the webhook JSON.
+function dig(o, re, depth) {
+  depth = depth || 0
+  if (!o || typeof o !== 'object' || depth > 6) return ''
+  for (const k in o) {
+    const v = o[k]
+    if (re.test(k) && (typeof v === 'string' || typeof v === 'number') && String(v).trim()) return String(v).trim()
+  }
+  for (const k in o) { const r = dig(o[k], re, depth + 1); if (r) return r }
+  return ''
+}
+
+// TagMango (or any tool) calls this when someone pays: .../exec?source=tagmango&key=WEBHOOK_KEY
+function handlePaid(e) {
+  let raw = ''
+  try {
+    const key = prop('WEBHOOK_KEY')
+    if (!key || e.parameter.key !== key) { logError('paid webhook: wrong or missing key', ''); return reply() }
+    raw = e.postData ? e.postData.contents : JSON.stringify(e.parameter)
+    let body = {}
+    try { body = JSON.parse(raw) } catch (x) { body = e.parameter || {} }
+    const email = dig(body, /e-?mail/i).toLowerCase()
+    const phone = dig(body, /phone|mobile|whatsapp|contact/i)
+    const name = dig(body, /^(full_?)?name$|first_?name|customer_?name|buyer_?name/i) || dig(body, /name/i)
+    const amount = dig(body, /amount|price|total/i)
+    const status = dig(body, /status|event|type/i)
+    const ss = SpreadsheetApp.getActiveSpreadsheet()
+    const sh = ss.getSheetByName(PAID_SHEET) || ss.insertSheet(PAID_SHEET)
+    if (sh.getLastRow() === 0) sh.appendRow(['at', 'name', 'email', 'phone', 'amount', 'status', 'raw'])
+    sh.appendRow([new Date().toISOString(), name, email, phone, amount, status, raw.slice(0, 1500)])
+    welcomeBuyer(name, email, phone)
+  } catch (err) { logError('paid webhook: ' + err, raw) }
+  return reply()
+}
+
+function welcomeBuyer(name, email, phone) {
+  const channel = prop('CHANNEL_URL')
+  if (email) {
+    try {
+      MailApp.sendEmail({
+        to: email, name: 'CreatedByMohit', replyTo: NOTIFY_EMAIL,
+        subject: 'You are in: ' + COURSE_NAME,
+        body: 'Hi ' + (name || 'there') + ',\n\nYour seat for ' + COURSE_NAME + ' is confirmed. Thank you!\n\n' +
+          (channel ? 'Join the private WhatsApp channel for updates and the launch: ' + channel + '\n\n' : '') +
+          'The course goes live on 25 December 2026. You will get access the moment it does.\n\nQuestions? Just reply to this email.\n\nMohit'
+      })
+    } catch (err) { logError('welcome email: ' + err, email) }
+  }
+  try { if (phone && channel) sendWhatsApp(String(phone).replace(/\D/g, ''), 'course_welcome', [name || 'there', channel]) } catch (err) { logError('welcome whatsapp: ' + err, '') }
+  try { MailApp.sendEmail(NOTIFY_EMAIL, 'New course buyer: ' + (name || email || phone), 'Name: ' + name + '\nEmail: ' + email + '\nPhone: ' + phone) } catch (err) { /* ignore */ }
+}
+
+// Runs every 15 minutes (see installFollowUpTrigger). Follows up people who clicked Reserve and did not pay.
+function followUpAbandoned() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet()
+  const sh = ss.getSheetByName(SHEET_NAME)
+  if (!sh || sh.getLastRow() < 2) return
+  const head = sh.getRange(1, 1, 1, COLUMNS.length).getValues()[0]
+  const col = n => head.indexOf(n)
+  const rows = sh.getDataRange().getValues()
+  const paid = ss.getSheetByName(PAID_SHEET)
+  const paidEmails = {}, paidPhones = {}
+  if (paid && paid.getLastRow() > 1) paid.getDataRange().getValues().slice(1).forEach(r => { if (r[2]) paidEmails[String(r[2]).toLowerCase()] = 1; if (r[3]) paidPhones[last10(r[3])] = 1 })
+  const now = Date.now(), checkout = prop('CHECKOUT_URL')
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i]
+    if (r[col('kind')] !== 'course' || r[col('follow_up')]) continue
+    const ageMin = (now - new Date(r[col('at')]).getTime()) / 60000
+    if (!(ageMin >= FOLLOW_UP_AFTER_MIN && ageMin <= FOLLOW_UP_WINDOW_HOURS * 60)) continue
+    const email = String(r[col('contact')] || '').toLowerCase(), phone = r[col('phone')], name = r[col('name')]
+    const bought = paidEmails[email] || (phone && paidPhones[last10(phone)])
+    sh.getRange(i + 1, col('follow_up') + 1).setValue(bought ? 'paid' : 'sent ' + new Date().toISOString())
+    if (bought) continue
+    try {
+      if (email) MailApp.sendEmail({ to: email, name: 'CreatedByMohit', replyTo: NOTIFY_EMAIL, subject: 'Did the payment go through?',
+        body: 'Hi ' + (name || 'there') + ',\n\nI saw you were checking out ' + COURSE_NAME + '. Did the payment glitch, or do you have a question before you lock in your seat?\n\n' +
+          (checkout ? 'Your checkout link: ' + checkout + '\n\n' : '') + 'Just reply to this email and I will help.\n\nMohit' })
+    } catch (err) { logError('follow-up email: ' + err, email) }
+    try { if (phone && checkout) sendWhatsApp(String(phone).replace(/\D/g, ''), 'course_followup', [name || 'there', checkout]) } catch (err) { logError('follow-up whatsapp: ' + err, '') }
+  }
+}
+
+// Run this once from the editor to start the 15-minute follow-up check.
+function installFollowUpTrigger() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'followUpAbandoned').forEach(t => ScriptApp.deleteTrigger(t))
+  ScriptApp.newTrigger('followUpAbandoned').timeBased().everyMinutes(15).create()
+}
+
+// Test from the editor: pretends TagMango reported a payment (set WEBHOOK_KEY first).
+function testPaid() {
+  handlePaid({ parameter: { source: 'tagmango', key: prop('WEBHOOK_KEY') }, postData: { contents: JSON.stringify({ event: 'order.paid', data: { customer: { name: 'Test Buyer', email: 'test@example.com', phone: '+919876543210' }, amount: 299 } }) } })
 }
 
 /* ---------- helpers ---------- */
