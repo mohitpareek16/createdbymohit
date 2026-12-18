@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
-import Explainer from '../components/Explainer'
-import { COURSE, whatsappLink } from '../data/studio'
+import { COURSE } from '../data/studio'
 import { sendLead } from '../lib/leads'
 import { track, pixel } from '../lib/analytics'
 import '../learn.css'
@@ -71,8 +70,7 @@ function ReserveModal({ where, price, onClose }: { where: string; price: number;
         {phase === 'noLink' && (
           <div className="ln-m-done" role="status">
             <h2 id="ln-m-h">You are on the list.</h2>
-            <p>We will WhatsApp you the checkout link in a few minutes.</p>
-            <a className="ln-btn ln-btn--lime" href={whatsappLink(`Hi, I reserved a seat for ${COURSE.name}. Please send the checkout link.`)} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+            <p>We will email you the checkout link in a few minutes.</p>
           </div>
         )}
       </div>
@@ -116,23 +114,48 @@ function ReminderSheet({ price, onClose }: { price: number; onClose: () => void 
 }
 
 const SYSTEMS = [
-  { t: 'Inbound', d: 'Set up your website and profile so the right people find you and ask for a call.' },
-  { t: 'SEO and AEO content', d: 'Write articles that rank on Google and get quoted by AI assistants.' },
-  { t: 'Structured outreach', d: 'Reach the right people directly, with a clear routine you can repeat.' },
+  { t: 'Website', k: 'Inbound', d: 'Set up your website and profile so the right people find you and ask for a call.', icon: <svg viewBox="0 0 48 48" aria-hidden><rect x="5" y="9" width="38" height="30" rx="6" /><path d="M5 18h38M12 13.5h.01M17 13.5h.01" /></svg> },
+  { t: 'Content', k: 'SEO and AEO', d: 'Write articles that rank on Google and get quoted by AI assistants.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M6 38 18 26l8 8 16-18" /><path d="M32 16h10v10" /></svg> },
+  { t: 'Outreach', k: 'Structured', d: 'Reach the right people directly, with a clear routine you can repeat.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M42 6 6 20l13 6 5 14 6-12z" /><path d="m19 26 23-20" /></svg> },
 ]
+const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work']
+const NOT = ['Anyone looking for a magic trick. You still do the work.', 'Anyone who will not use a website, content or outreach']
+const INCLUDED = ['The 3-System Client Acquisition Blueprint', 'The AI Master Playbook for Claude, ChatGPT and Gemini', 'Private WhatsApp channel with updates before launch day', 'Full access when it unlocks on 25 December', 'Lifetime access, no monthly fees']
 const STEPS = [
   ['Share your details', 'Name, email and WhatsApp number, so we can reach you.'],
   ['Pay on the secure checkout', 'You go straight to checkout. UPI works.'],
   ['Get your payment email and WhatsApp invite', 'You get the confirmation by email and the invite on WhatsApp.'],
-  ['Course drops on ' + COURSE.launchDate, 'You get access the moment it goes live.'],
+  ['Course unlocks on ' + COURSE.launchDate, 'You get access the moment it goes live.'],
 ]
 const FAQ = [
-  ['When does the course start?', `It drops on ${COURSE.launchDate}. Pre-launch seats get access when it goes live.`],
+  ['When does the course start?', `It unlocks on ${COURSE.launchDate}. Pre-launch seats get access when it goes live.`],
   ['Why is it ' + inr(COURSE.prelaunchPrice) + ' now and ' + inr(COURSE.launchPrice) + ' later?', `Pre-launch seats are priced for early supporters. After ${COURSE.launchDate.replace(' 2026', '')} the price is ${inr(COURSE.launchPrice)}.`],
   ['Which AI tools does the playbook work with?', 'Claude, ChatGPT and Gemini. You upload one document and tell the AI where you are stuck.'],
   ['How do I pay?', 'After you share your details you go straight to a secure checkout page. UPI works.'],
-  ['I have another question.', 'Message us on WhatsApp and we will answer.'],
+  ['Will I get the same results as you?', 'I cannot promise that. The 3 inquiries in a day and the ₹6 lakh deal are my own results. Your results depend on your work, your market and how consistently you use the systems.'],
 ]
+
+function CourseVideo() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+  const marks = useRef<Record<number, boolean>>({})
+  const play = () => { setStarted(true); track('course_video_play'); ref.current?.play().catch(() => { /* needs a tap */ }) }
+  const onTime = () => {
+    const v = ref.current; if (!v || !v.duration) return
+    const pct = (v.currentTime / v.duration) * 100
+    for (const m of [25, 50, 75, 95]) if (pct >= m && !marks.current[m]) { marks.current[m] = true; track('course_video_' + m) }
+  }
+  return (
+    <div className="ln-vid">
+      <video ref={ref} src={COURSE.videoSrc} poster={COURSE.poster} controls={started} playsInline preload="none" onTimeUpdate={onTime} onPlay={() => setStarted(true)} aria-label="Watch the 40-second breakdown" />
+      {!started && (
+        <button type="button" className="ln-vid__play" onClick={play} aria-label="Play the 40-second breakdown">
+          <span aria-hidden><i /></span><b>Watch the 40-second breakdown</b>
+        </button>
+      )}
+    </div>
+  )
+}
 
 export default function Learn() {
   const cd = useCountdown()
@@ -172,10 +195,14 @@ export default function Learn() {
   }, [])
 
   const reserve = (where: string) => { track('reserve_open', { where }); setSheet(false); setModal(where) }
+  const Cta = ({ where, label }: { where: string; label?: string }) => (
+    <button type="button" className="ln-btn ln-btn--lime ln-btn--lg" onClick={() => reserve(where)}>{label ?? `Reserve your seat for ${inr(price)}`}</button>
+  )
 
   return (
     <main className="ln">
-      <SEO title="The 3-System Client Acquisition Blueprint | CreatedByMohit" description={`How I booked 3 qualified client inquiries in a single day and closed a ₹6 lakh deal. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Drops ${COURSE.launchDate}.`} canonical="/learn" />
+      <SEO title="Get Consistent Client Inquiries: The 3-System Blueprint | CreatedByMohit" description={`How I booked 3 qualified client inquiries in a single day and closed a ₹6 lakh deal. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Unlocks ${COURSE.launchDate}.`} canonical="/learn" image="https://createdbymohit.com/learn/og.jpg" />
+
       <div className="ln-bar" role="region" aria-label="Pre-launch offer">
         <span className="ln-brand">createdby<b>mohit</b></span>
         {cd.open ? (
@@ -189,46 +216,79 @@ export default function Learn() {
 
       <section className="ln-hero" aria-labelledby="ln-h">
         <div className="cw ln-hero__in">
-          {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> pre-launch seats left</p>}
-          <h1 id="ln-h">The 3-System Client Acquisition Blueprint</h1>
-          <p className="ln-lead">How I booked <b>3 qualified client inquiries in a single day</b> and closed <b>one deal worth ₹6 lakh</b>. Get the exact step-by-step systems, plus an AI playbook that works with Claude, ChatGPT and Gemini.</p>
-          <div className="ln-cta">
-            <button type="button" className="ln-btn ln-btn--lime ln-btn--lg" onClick={() => reserve('hero')}>Reserve your seat for {inr(price)}</button>
-            {cd.open && <p className="ln-save">Save {inr(COURSE.launchPrice - COURSE.prelaunchPrice)} before 25 December</p>}
+          <div className="ln-hero__copy">
+            <p className="ln-aud">For freelancers, agencies and creators</p>
+            <h1 id="ln-h">Get consistent client inquiries <span>with 3 proven systems</span></h1>
+            <p className="ln-lead">How I booked <b>3 qualified client inquiries in a single day</b> and closed <b>one deal worth ₹6 lakh</b>. Step-by-step systems, plus an AI playbook for Claude, ChatGPT and Gemini.</p>
+            {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> pre-launch seats left</p>}
+            <div className="ln-price"><s>{inr(COURSE.launchPrice)}</s><b>{inr(COURSE.prelaunchPrice)}</b><span>pre-launch price</span></div>
+            <div className="ln-cta">
+              <Cta where="hero" />
+              <p className="ln-mini">Private WhatsApp channel <i aria-hidden>·</i> No monthly fees <i aria-hidden>·</i> Lifetime access</p>
+            </div>
           </div>
-          <p className="ln-mini">Instant WhatsApp invite <i aria-hidden>·</i> No monthly fees <i aria-hidden>·</i> Lifetime access</p>
-          {COURSE.videoUrl && <div className="ln-video"><Explainer title="Watch the 90-second breakdown" sub="How inbound, SEO and AEO content, and structured outreach work together." /></div>}
+          {COURSE.videoSrc && <div className="ln-hero__media"><CourseVideo /><p className="ln-note"><b>3 inquiries in 1 day</b> <i aria-hidden>→</i> <em>₹6 lakh deal</em></p></div>}
         </div>
       </section>
 
-      <section className="ln-sec" aria-label="Results">
+      <section className="ln-sec" aria-labelledby="ln-sys-h">
         <div className="cw">
-          <ul className="ln-stats">
-            <li><b>3</b><span>qualified inquiries booked in a single day</span></li>
-            <li><b>₹6 lakh</b><span>one deal closed</span></li>
-            <li><b>3</b><span>repeatable systems, AI-assisted</span></li>
-          </ul>
-          <p className="ln-fine">These are results from my own business. Yours will depend on your work and your market.</p>
-          {COURSE.proofImages.length > 0 && <div className="ln-proof">{COURSE.proofImages.map(p => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />)}</div>}
-        </div>
-      </section>
-
-      <section className="ln-sec ln-sec--alt" aria-labelledby="ln-sys-h">
-        <div className="cw">
-          <h2 id="ln-sys-h" className="ln-h2">Three systems. One playbook.</h2>
+          <h2 id="ln-sys-h" className="ln-h2">Three systems that bring clients to you</h2>
           <ul className="ln-cards">
-            {SYSTEMS.map((s, i) => <li key={s.t}><span aria-hidden>{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+            {SYSTEMS.map(s => <li key={s.t}><i className="ln-ico">{s.icon}</i><h3>{s.t}</h3><small>{s.k}</small><p>{s.d}</p></li>)}
           </ul>
           <div className="ln-play">
             <div>
-              <h3>The plug-and-play AI Master Playbook</h3>
-              <p>Upload one structured Master System Document to Claude, ChatGPT or Gemini, tell it where you are stuck, and get the exact next step for your niche.</p>
+              <h3>Plus: the AI Master Playbook</h3>
+              <p>One structured document you upload to Claude, ChatGPT or Gemini. Tell it where you are stuck and get the exact next step for your niche.</p>
             </div>
             <ul>
-              <li><b>Forgot a step?</b> Ask your AI using the document and it maps out your next move.</li>
-              <li><b>Works with any of them.</b> Tested prompts for inbound websites, SEO and AEO articles, and structured outreach.</li>
-              <li><b>Included with every seat.</b></li>
+              <li><b>Forgot a step?</b> Ask your AI using the document.</li>
+              <li><b>Works with any of them.</b> Tested prompts for inbound websites, SEO and AEO articles, and outreach.</li>
             </ul>
+          </div>
+          <p className="ln-fine">These are results from my own business. Yours will depend on your work and your market.</p>
+          {COURSE.proofImages.length > 0 && <div className="ln-proof">{COURSE.proofImages.map(p => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />)}</div>}
+          <div className="ln-center"><Cta where="systems" /></div>
+        </div>
+      </section>
+
+      <section className="ln-sec ln-sec--alt" aria-labelledby="ln-for-h">
+        <div className="cw ln-two">
+          <div>
+            <h2 id="ln-for-h" className="ln-h2">Who this is for</h2>
+            <ul className="ln-list ln-list--yes">{FOR.map(x => <li key={x}>{x}</li>)}</ul>
+          </div>
+          <div>
+            <h3 className="ln-h3">Who it is not for</h3>
+            <ul className="ln-list ln-list--no">{NOT.map(x => <li key={x}>{x}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="ln-sec" aria-labelledby="ln-me-h">
+        <div className="cw ln-me">
+          <img src="/team/mohit.webp" alt="Mohit Pareek" width={560} height={560} loading="lazy" />
+          <div>
+            <h2 id="ln-me-h" className="ln-h2">Hi, I am Mohit.</h2>
+            <p>I run CreatedByMohit, where we build websites, tools and automations for businesses. These three systems are behind the 3 inquiries in one day and the ₹6 lakh deal. This course is how I do it, step by step.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ln-sec ln-sec--alt" aria-labelledby="ln-offer-h">
+        <div className="cw">
+          <div className="ln-offer-box">
+            <div>
+              <h2 id="ln-offer-h" className="ln-h2">What you get for {inr(price)}</h2>
+              <ul className="ln-list ln-list--yes">{INCLUDED.map(x => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div className="ln-offer-box__buy">
+              <p className="ln-was">{cd.open ? <>Price after pre-launch: <s>{inr(COURSE.launchPrice)}</s></> : 'Launch price'}</p>
+              <p className="ln-now">{inr(price)}</p>
+              <Cta where="offer" label="Reserve your seat" />
+              <p className="ln-fine">Secure checkout. UPI works.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -255,8 +315,7 @@ export default function Learn() {
         <div className="cw">
           <h2 id="ln-end-h">Your seat for {inr(price)}.</h2>
           <p>{cd.open ? `The price becomes ${inr(COURSE.launchPrice)} after 25 December.` : 'Join the launch batch.'}</p>
-          <button type="button" className="ln-btn ln-btn--lime ln-btn--lg" onClick={() => reserve('final')}>Reserve your seat</button>
-          <a className="ln-link" href={whatsappLink('Hi, I have a question about the 3-System Client Acquisition Blueprint.')} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { where: 'learn' })}>Or ask a question on WhatsApp</a>
+          <Cta where="final" label="Reserve your seat" />
         </div>
       </section>
 
@@ -267,7 +326,7 @@ export default function Learn() {
       <footer className="ln-foot">
         <div className="cw">
           <p>© 2026 CreatedByMohit</p>
-          <p><Link to="/privacy">Privacy</Link> <Link to="/terms">Terms</Link> <a href={whatsappLink('Hi, I have a question about the course.')} target="_blank" rel="noopener noreferrer">Questions? WhatsApp us</a></p>
+          <p><Link to="/privacy">Privacy</Link> <Link to="/terms">Terms</Link></p>
         </div>
       </footer>
     </main>

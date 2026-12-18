@@ -38,13 +38,14 @@ export const explainerId = (EXPLAINER_VIDEO.match(/(?:youtu\.be\/|v=|embed\/|sho
 // The course landing page at /learn. Fill in checkoutUrl (your TagMango link) and metaPixel to switch them on.
 export const COURSE = {
   name: 'The 3-System Client Acquisition Blueprint',
-  checkoutUrl: '',                       // TagMango checkout link. Empty: the page promises to send the link on WhatsApp.
+  checkoutUrl: 'https://tagmango.com/web/checkout/6b25679e1c3ac3cd3158e02f', // TagMango checkout. Empty: the page promises to send the link on WhatsApp.
   prelaunchPrice: 299,
   launchPrice: 1999,
   prelaunchEnds: '2026-12-25T23:59:00+05:30',
   launchDate: '25 December 2026',
   seatsLeft: null as number | null,      // Only set a real number. null hides the seat counter.
   seatsTotal: 100,
-  videoUrl: '',                          // YouTube link for the 90-second breakdown. Empty hides the video.
+  videoSrc: '/learn/blueprint.mp4',      // the explainer video (in /public/learn). Empty hides it.
+  poster: '/learn/thumbnail.webp',
   proofImages: [] as { src: string; alt: string }[], // Real screenshots in /public/learn/. Empty hides the strip.
 }
