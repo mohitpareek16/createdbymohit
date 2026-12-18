@@ -1,10 +1,9 @@
 /* /learn: course landing page. Forest and Cloud with Lime for the single main action. */
 .ln { background: var(--bg); color: var(--ink); padding-bottom: 76px; }
 .ln .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.ln-top { background: var(--bg); } .ln-top__in { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
 .ln-btn--dark { background: var(--ink); color: var(--bg); } .ln-btn--sm { min-height: 44px; padding: 8px 20px; font-size: 15px; }
 .ln-foot { padding: 28px 0 8px; color: var(--mut); font-size: 14px; } .ln-foot .cw { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; } .ln-foot p { margin: 0; } .ln-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-right: 14px; padding: 10px 0; display: inline-block; }
-.ln-bar { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; padding: 10px 16px; background: #10150A; color: #F7F7F7; font-size: 14px; text-align: center; }
+.ln-bar { position: sticky; top: 0; z-index: 60; margin-top: 0; min-height: 56px; justify-content: space-between; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; padding: 10px 16px; background: #10150A; color: #F7F7F7; font-size: 14px; text-align: center; }
 .ln-bar p { margin: 0; }
 .ln-bar b { color: #A5FF82; }
 .ln-count { font-family: var(--font-num); font-weight: 600; padding: 4px 14px; border-radius: 99px; background: rgba(247,247,247,.1); font-variant-numeric: tabular-nums; }
@@ -90,3 +89,10 @@
   .ln-sheet { left: 16px; right: 16px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .ln-sheet { animation: none; } .ln-btn:hover { transform: none; } }
+
+/* ads-style: one clear job, no menu, no way to wander off */
+.ln-brand { font: 800 17px var(--font-display); letter-spacing: -.02em; color: #F7F7F7; } .ln-brand b { color: #A5FF82; }
+.ln-offer { flex: 1; text-align: center; }
+.ln-bar__cta { flex: none; }
+.ln-hero { padding-top: clamp(36px, 6vw, 80px); }
+@media (max-width: 900px) { .ln-brand, .ln-bar__cta { display: none; } .ln-bar { justify-content: center; } .ln-offer { flex: none; } }

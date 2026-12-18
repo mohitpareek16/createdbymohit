@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Logo } from '../components/Nav'
 import SEO from '../components/SEO'
 import Explainer from '../components/Explainer'
 import { COURSE, whatsappLink } from '../data/studio'
@@ -177,20 +176,15 @@ export default function Learn() {
   return (
     <main className="ln">
       <SEO title="The 3-System Client Acquisition Blueprint | CreatedByMohit" description={`How I booked 3 qualified client inquiries in a single day and closed a ₹6 lakh deal. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Drops ${COURSE.launchDate}.`} canonical="/learn" />
-      <header className="ln-top">
-        <div className="cw ln-top__in">
-          <Link to="/" aria-label="CreatedByMohit, home"><Logo /></Link>
-          <button type="button" className="ln-btn ln-btn--dark ln-btn--sm" onClick={() => reserve('header')}>Reserve seat</button>
-        </div>
-      </header>
-
       <div className="ln-bar" role="region" aria-label="Pre-launch offer">
+        <span className="ln-brand">createdby<b>mohit</b></span>
         {cd.open ? (
           <>
-            <p><b>Pre-launch closes 25 Dec.</b> Price rises from {inr(COURSE.prelaunchPrice)} to {inr(COURSE.launchPrice)} at launch.</p>
+            <p className="ln-offer"><b>Pre-launch closes 25 Dec.</b> {inr(COURSE.prelaunchPrice)} now, {inr(COURSE.launchPrice)} at launch.</p>
             <p className="ln-count" aria-label="Time left">{two(cd.d)}<small>d</small> {two(cd.h)}<small>h</small> {two(cd.m)}<small>m</small> {two(cd.s)}<small>s</small></p>
           </>
-        ) : <p><b>Pre-launch is over.</b> Launch price: {inr(COURSE.launchPrice)}.</p>}
+        ) : <p className="ln-offer"><b>Pre-launch is over.</b> Launch price: {inr(COURSE.launchPrice)}.</p>}
+        <button type="button" className="ln-btn ln-btn--lime ln-btn--sm ln-bar__cta" onClick={() => reserve('top')}>Reserve seat</button>
       </div>
 
       <section className="ln-hero" aria-labelledby="ln-h">
