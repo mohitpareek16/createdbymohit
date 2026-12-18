@@ -92,6 +92,11 @@ pages.push({
   html: '<h1>Every enquiry answered. Every lead followed up.</h1><p>For real estate agents, brokers and agencies. We add AI to the way your company already works, from the first enquiry to after the deal: instant replies, steady follow-up, visit booking, listings, paperwork and a daily summary for the owner. 32 helpers, and you pick only the ones you need. Set up for India, Dubai, the USA and the UK. Backed by Kontent Media Private Limited and Founders of UAE.</p><p>Contact us on WhatsApp, by email, or book a free 30-minute call.</p>',
 })
 pages.push({
+  path: '/learn', title: 'The 3-System Client Acquisition Blueprint', description: 'How I booked 3 qualified client inquiries in a single day and closed a ₹6 lakh deal. Pre-launch access for ₹299, dropping 25 December 2026.', image: '/og/home.png', priority: '0.8',
+  ld: [crumbs([['Home', '/'], ['Learn', '/learn']])],
+  html: '<h1>The 3-System Client Acquisition Blueprint</h1><p>How I booked 3 qualified client inquiries in a single day and closed one deal worth ₹6 lakh. Three systems (inbound, SEO and AEO content, structured outreach) plus an AI Master Playbook that works with Claude, ChatGPT and Gemini. Pre-launch price ₹299 until 25 December 2026, then ₹1,999.</p>',
+})
+pages.push({
   path: '/about', title: 'About CreatedByMohit', description: 'We solve business problems that nobody has rethought in 10 to 15 years. Meet the team and see how we work.', image: '/og/home.png', priority: '0.7',
   ld: [crumbs([['Home', '/'], ['About', '/about']])],
   html: '<h1>We solve business problems nobody has rethought in 10 to 15 years.</h1><p>Led by Mohit Pareek. We sit with you, see how the work really moves, and bring it up to date with today’s tools: websites, internal tools and automations built to production level.</p>',

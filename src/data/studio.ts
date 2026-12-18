@@ -17,7 +17,7 @@ export const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycby6UCZ_M3
 
 // Analytics. Vercel Web Analytics: switch it on in the Vercel project (Analytics tab), then set vercel to true.
 // Google Analytics 4: paste the measurement id (G-XXXXXXX). Microsoft Clarity: paste the project id.
-export const ANALYTICS = { vercel: true, ga4: 'G-JNSD5GHQBY', clarity: 'zrrnu2opjx' }
+export const ANALYTICS = { vercel: true, ga4: 'G-JNSD5GHQBY', clarity: 'zrrnu2opjx', metaPixel: '' }
 
 export const SOCIALS = [
   { label: 'Instagram', handle: '@createdbymohit', href: 'https://www.instagram.com/createdbymohit/' },
@@ -34,3 +34,17 @@ export const ARTICLE_CATEGORIES = ['AI & Automation', 'Design & Digital Products
 // Empty means no video section is shown.
 export const EXPLAINER_VIDEO = 'https://youtu.be/okDHRyBv-fs'
 export const explainerId = (EXPLAINER_VIDEO.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [, /^[\w-]{11}$/.test(EXPLAINER_VIDEO) ? EXPLAINER_VIDEO : ''])[1] || ''
+
+// The course landing page at /learn. Fill in checkoutUrl (your TagMango link) and metaPixel to switch them on.
+export const COURSE = {
+  name: 'The 3-System Client Acquisition Blueprint',
+  checkoutUrl: '',                       // TagMango checkout link. Empty: the page promises to send the link on WhatsApp.
+  prelaunchPrice: 299,
+  launchPrice: 1999,
+  prelaunchEnds: '2026-12-25T23:59:00+05:30',
+  launchDate: '25 December 2026',
+  seatsLeft: null as number | null,      // Only set a real number. null hides the seat counter.
+  seatsTotal: 100,
+  videoUrl: '',                          // YouTube link for the 90-second breakdown. Empty hides the video.
+  proofImages: [] as { src: string; alt: string }[], // Real screenshots in /public/learn/. Empty hides the strip.
+}
