@@ -28,9 +28,6 @@ export function Thesis() {
           </div>
         </div>
         <Explainer title="Watch: why products should fit the system" sub="A short explainer of how we think about it." />
-        <ul className="th__pts">
-          {POINTS.map((p, i) => <li key={p.t}><span aria-hidden>0{i + 1}</span><h3>{p.t}</h3><p>{p.d}</p></li>)}
-        </ul>
       </div>
     </section>
   )

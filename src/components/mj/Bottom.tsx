@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { Link } from 'react-router-dom'
 import { getAllWebsites, FEATURED, isLive } from '../../data/websites'
 import { workShot } from '../../data/shots'
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { lenis } from '../../lib/lenis'
 import { sendLead } from '../../lib/leads'
 import { sourceLine } from '../../lib/attribution'
@@ -12,77 +11,25 @@ import type { PickGroup } from '../../lib/pick'
 
 const openWA = (text: string) => window.open(whatsappLink(text), '_blank', 'noopener')
 
-/* Work: every project on a 3D drum that turns as you scroll */
+/* Work: a short static grid of featured projects, with a link to the full list */
 export function Work() {
   const list = getAllWebsites()
-  const n = list.length
-  const nFeat = FEATURED.filter(slug => list.some(p => p.slug === slug)).length
-  const sec = useRef<HTMLElement>(null)
-  const [on, setOn] = useState(0)
-  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
-  const rot = useTransform(scrollYProgress, v => -v * 360 * (n - 1) / n)
-  useMotionValueEvent(scrollYProgress, 'change', v => setOn(Math.min(n - 1, Math.max(0, Math.round(v * (n - 1))))))
-  const go = (i: number) => {
-    const el = sec.current; if (!el) return
-    const top = el.getBoundingClientRect().top + scrollY
-    lenis.scrollTo(top + (i / (n - 1)) * (el.offsetHeight - innerHeight) + 2, { duration: 1.2 })
-  }
-  const skip = () => { const nx = document.getElementById('pricing'); if (nx) lenis.scrollTo(nx, { offset: -72, duration: 1.2 }) }
-  const p = list[on]
-  const R = Math.round((n * 470) / (2 * Math.PI))
-  const status = isLive(p) ? 'Completed · Live' : 'Completed'
+  const feat = FEATURED.map(slug => list.find(p => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 6)
   return (
-    <section ref={sec} className="drum-sec" id="work" aria-labelledby="work-h" style={{ ['--n' as string]: n }}>
-      <div className="drum-sticky">
-        <div className="drum" aria-hidden data-cursor="Scroll">
-          <motion.div className="drum__ring" style={{ rotateY: rot, ['--R' as string]: `${R}px` }}>
-            {list.map((s, i) => (
-              <div key={s.slug} className={`drum__card${i === on ? ' is-on' : ''}`} style={{ transform: `rotateY(${(i * 360) / n}deg) translateZ(${R}px)` }}>
-                {workShot(s.slug) ? <img src={workShot(s.slug)} alt="" loading="lazy" decoding="async" /> : <span className="ribbon__ph" style={{ background: s.gradient }}><b>{s.title}</b></span>}
-              </div>
-            ))}
-          </motion.div>
-        </div>
-        <div className="cw drum-ui">
-          <div className="drum-left">
-            <h2 id="work-h" className="h2">Real work, delivered.</h2>
-            <p className="drum-count">{String(on + 1).padStart(2, '0')} / {n} <span>of 50+ projects</span></p>
-            <div className="drum-now" key={p.slug}>
-              <h3>{p.title}</h3>
-              <p className="drum-meta">{p.category} · {status}</p>
-              <p className="drum-desc">{p.description}</p>
-              <div className="drum-btns">
-                {isLive(p)
-                  ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn--primary">Visit the site</a>
-                  : <Link to={`/work/site/${p.slug}`} className="btn btn--primary">About this project</Link>}
-                {isLive(p) && <Link to={`/work/site/${p.slug}`} className="btn">Details</Link>}
-              </div>
-            </div>
-            <button type="button" className="skipbtn" onClick={skip}>Skip to pricing <span aria-hidden>↓</span></button>
-          </div>
-          <nav className="drum-index" aria-label="All projects">
-            <p className="drum-index__h">Featured</p>
-            <ul>
-              {list.slice(0, nFeat).map((s, i) => <li key={s.slug}><button type="button" className={i === on ? 'is-on' : ''} aria-current={i === on} onClick={() => go(i)}>{s.title}</button></li>)}
-            </ul>
-            <p className="drum-index__h">More projects</p>
-            <ul>
-              {list.slice(nFeat).map((s, k) => { const i = nFeat + k; return <li key={s.slug}><button type="button" className={i === on ? 'is-on' : ''} aria-current={i === on} onClick={() => go(i)}>{s.title}</button></li> })}
-            </ul>
-          </nav>
-        </div>
-      </div>
-      <ul className="drum-mobile" aria-label="Projects">
-        {list.map(s => (
+    <section className="cw wkx" id="work" aria-labelledby="work-h">
+      <h2 id="work-h" className="h2">Work we have shipped.</h2>
+      <p className="sub">A few recent projects. Every one started with a problem, not a template.</p>
+      <ul className="wkx__grid">
+        {feat.map(s => (
           <li key={s.slug}>
-            <Link to={`/work/site/${s.slug}`}>
-              {workShot(s.slug) ? <img src={workShot(s.slug)} alt="" loading="lazy" decoding="async" /> : <span className="ribbon__ph" style={{ background: s.gradient }}><b>{s.title}</b></span>}
-              <b>{s.title}</b><span>{s.category} · {isLive(s) ? 'Completed · Live' : 'Completed'}</span>
+            <Link to={`/work/site/${s.slug}`} className="wkx__card">
+              {workShot(s.slug) ? <img src={workShot(s.slug)} alt="" loading="lazy" decoding="async" /> : <span className="ribbon__ph" style={{ background: s.gradient }} aria-hidden />}
+              <b>{s.title}</b><span>{s.category}{isLive(s) ? ' · Live' : ''}</span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="cw drum-mobile-more">Plus 50+ projects in total. <Link to="/booking">Ask us about one like yours.</Link></p>
+      <p className="wkx__more"><Link to="/work" className="btn">See all projects</Link></p>
     </section>
   )
 }
@@ -146,6 +93,7 @@ const BANDS = [
   { max: 25, label: 'A multi-part project', buys: 'Several connected pieces built in stages, so each one is live before the next starts.', time: 'Set in your proposal' },
 ]
 const FASTER: Record<string, string> = { Standard: 'Normal pace', Faster: 'Prioritised: we start sooner', Urgent: 'Rush: we confirm what is possible on the call' }
+
 
 export function Pricing() {
   const [tab, setTab] = useState<'custom' | 'unsure'>('custom')

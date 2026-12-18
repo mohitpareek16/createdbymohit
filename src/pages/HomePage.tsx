@@ -59,7 +59,6 @@ export default function HomePage() {
       <Impact />
       <Testimonials />
       <Industries />
-      <LazySection delay={1700} id="fix" load={() => import('../components/mj/Middle').then(m => ({ default: m.Bento }))} minHeight={720} />
       <LazySection delay={1920} id="calculator" load={() => import('../components/mj/Calculator')} minHeight={640} />
       <LazySection delay={2360} id="how" load={() => import('../components/mj/Middle').then(m => ({ default: m.Steps }))} minHeight={720} />
       <LazySection delay={2580} id="work" load={() => import('../components/mj/Bottom').then(m => ({ default: m.Work }))} minHeight={800} />

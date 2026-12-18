@@ -4,7 +4,6 @@
     { "source": "/call", "destination": "/booking", "permanent": true },
     { "source": "/book", "destination": "/booking", "permanent": true },
     { "source": "/case-studies/custom-admin", "destination": "/case-study", "permanent": true },
-    { "source": "/work", "destination": "/#work", "permanent": true },
     { "source": "/services", "destination": "/#services", "permanent": true },
     { "source": "/contact", "destination": "/#contact", "permanent": true },
     { "source": "/starting-core", "destination": "/about", "permanent": true },

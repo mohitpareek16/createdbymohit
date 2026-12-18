@@ -3,7 +3,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import NotFound from './NotFound'
-import { getWebsite, getAllWebsites, isLive } from '../data/websites'
+import { getWebsite, getAllWebsites, isLive, FEATURED } from '../data/websites'
 import { workShot } from '../data/shots'
 
 function BackArrow() {
@@ -26,11 +26,11 @@ export default function WebsiteCase() {
 
   return (
     <main>
-      <SEO title={`${site.title}: ${site.category} | CreatedByMohit`} description={site.description} canonical={`/work/site/${site.slug}`} />
+      <SEO title={`${site.title}: ${site.category} | CreatedByMohit`} description={site.description} canonical={`/work/site/${site.slug}`} noindex={!FEATURED.includes(site.slug)} />
       <Nav />
       <section className="wp">
         <div className="cw">
-          <Link to="/#work" className="backbtn"><BackArrow />All work</Link>
+          <Link to="/work" className="backbtn"><BackArrow />All work</Link>
           <h1>{site.title}</h1>
           <p className="wp__chips">
             <span>{site.category}</span><span>{site.industry}</span>
@@ -69,7 +69,7 @@ export default function WebsiteCase() {
           </div>
 
           <div className="wp__next">
-            <Link to="/#work" className="backbtn"><BackArrow />All work</Link>
+            <Link to="/work" className="backbtn"><BackArrow />All work</Link>
             <Link to={`/work/site/${next.slug}`} className="wp__nextlink">Next project <b>{next.title}</b> <span aria-hidden>→</span></Link>
           </div>
         </div>
