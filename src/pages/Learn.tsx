@@ -177,7 +177,7 @@ const FAQ = [
   ['Why is it ' + inr(COURSE.prelaunchPrice) + ' now and ' + inr(COURSE.launchPrice) + ' later?', `Pre-launch seats are priced for early supporters. After ${COURSE.launchDate.replace(' 2026', '')} the price is ${inr(COURSE.launchPrice)}.`],
   ['Which AI tools does the playbook work with?', 'Claude, ChatGPT and Gemini. You upload one document and tell the AI where you are stuck.'],
   ['How do I pay?', 'After you share your details you go straight to a secure checkout page. UPI works.'],
-  ['Will I get the same results as you?', 'I cannot promise that. The 3 inquiries in a day and the ₹6 lakh deal are my own results. Your results depend on your work, your market and how consistently you use the systems.'],
+  ['Will I get the same results as you?', 'I cannot promise that. The inbound leads worth ₹4 lakh and more, and the ₹16 lakh I closed from them, are my own results. Your results depend on your work, your market and how consistently you use the systems.'],
 ]
 
 function CourseVideo() {
@@ -255,7 +255,7 @@ export default function Learn() {
 
   return (
     <main className="ln">
-      <SEO title="Get Consistent Client Inquiries: The 3-System Blueprint | CreatedByMohit" description={`How I booked 3 qualified client inquiries in a single day and closed a ₹6 lakh deal. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Unlocks ${COURSE.launchDate}.`} canonical="/learn" image="https://createdbymohit.com/learn/og.jpg" />
+      <SEO title="Get Consistent Client Inquiries: The 3-System Blueprint | CreatedByMohit" description={`How I got high-quality inbound leads worth ₹4 lakh and more and closed ₹16 lakh from them deal. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Unlocks ${COURSE.launchDate}.`} canonical="/learn" image="https://createdbymohit.com/learn/og.jpg" />
 
       <div className="ln-bar" role="region" aria-label="Pre-launch offer">
         <span className="ln-brand">createdby<b>mohit</b></span>
@@ -271,7 +271,7 @@ export default function Learn() {
         <div className="cw ln-hero__in">
           <div className="ln-hero__copy">
             <p className="ln-aud">For freelancers, agencies and creators</p>
-            <h1 id="ln-h">3 client inquiries in one day. <span>Then a ₹6 lakh deal.</span></h1>
+            <h1 id="ln-h">Inbound leads worth ₹4 lakh+. <span>₹16 lakh closed.</span></h1>
             <p className="ln-lead">Three funnels. Zero chasing. I am opening the doors to the system behind it, plus <b>6 free bonuses</b>. Taught to <b>500+ students</b>.</p>
             {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> pre-launch seats left</p>}
             <div className="ln-price"><s>{inr(COURSE.launchPrice)}</s><b>{inr(COURSE.prelaunchPrice)}</b><span>pre-launch price</span></div>
@@ -280,7 +280,7 @@ export default function Learn() {
               <p className="ln-mini">Private WhatsApp channel <i aria-hidden>·</i> No monthly fees <i aria-hidden>·</i> Lifetime access</p>
             </div>
           </div>
-          {COURSE.videoSrc && <div className="ln-hero__media"><CourseVideo /><p className="ln-note"><b>3 inquiries in 1 day</b> <i aria-hidden>→</i> <em>₹6 lakh deal</em></p></div>}
+          {COURSE.videoSrc && <div className="ln-hero__media"><CourseVideo /><p className="ln-note"><b>₹4 lakh+ inbound leads</b> <i aria-hidden>→</i> <em>₹16 lakh closed</em></p></div>}
         </div>
       </section>
 
@@ -322,7 +322,7 @@ export default function Learn() {
           <div className="ln-vs">
             <div className="ln-vs__a"><span aria-hidden>🍔</span><b>{inr(COURSE.prelaunchPrice)}</b><p>Gone in ten minutes.</p></div>
             <i aria-hidden>or</i>
-            <div className="ln-vs__b"><span aria-hidden>🔓</span><b>{inr(COURSE.prelaunchPrice)}</b><p>The three funnels behind my 3 inquiries in one day and a ₹6 lakh deal.</p></div>
+            <div className="ln-vs__b"><span aria-hidden>🔓</span><b>{inr(COURSE.prelaunchPrice)}</b><p>The three funnels behind my inbound leads worth ₹4 lakh and more, and ₹16 lakh closed.</p></div>
           </div>
           <div className="ln-center"><Cta where="vs" /></div>
         </div>
@@ -346,7 +346,7 @@ export default function Learn() {
           <img src="/team/mohit.webp" alt="Mohit Pareek" width={560} height={560} loading="lazy" />
           <div>
             <h2 id="ln-me-h" className="ln-h2">Hi, I am Mohit.</h2>
-            <p>I run CreatedByMohit, where we build websites, tools and automations for businesses. These three systems are behind the 3 inquiries in one day and the ₹6 lakh deal. This course is how I do it, step by step.</p>
+            <p>I run CreatedByMohit, where we build websites, tools and automations for businesses. These three systems are behind the inbound leads worth ₹4 lakh and more, and the ₹16 lakh I closed from them. This course is how I do it, step by step.</p>
           </div>
         </div>
       </section>

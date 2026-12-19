@@ -92,9 +92,9 @@ pages.push({
   html: '<h1>Every enquiry answered. Every lead followed up.</h1><p>For real estate agents, brokers and agencies. We add AI to the way your company already works, from the first enquiry to after the deal: instant replies, steady follow-up, visit booking, listings, paperwork and a daily summary for the owner. 32 helpers, and you pick only the ones you need. Set up for India, Dubai, the USA and the UK. Backed by Kontent Media Private Limited and Founders of UAE.</p><p>Contact us on WhatsApp, by email, or book a free 30-minute call.</p>',
 })
 pages.push({
-  path: '/learn', title: 'Get Consistent Client Inquiries: The 3-System Blueprint', description: 'How I booked 3 qualified client inquiries in a single day and closed a ₹6 lakh deal. Pre-launch access for ₹299, unlocking 25 December 2026.', image: '/learn/og.jpg', priority: '0.8',
+  path: '/learn', title: 'Get Consistent Client Inquiries: The 3-System Blueprint', description: 'How I got high-quality inbound leads worth ₹4 lakh and more and closed ₹16 lakh from them. Pre-launch access for ₹299, unlocking 25 December 2026.', image: '/learn/og.jpg', priority: '0.8',
   ld: [crumbs([['Home', '/'], ['Learn', '/learn']])],
-  html: '<h1>The 3-System Client Acquisition Blueprint</h1><p>How I booked 3 qualified client inquiries in a single day and closed one deal worth ₹6 lakh. Three systems (inbound, SEO and AEO content, structured outreach) plus an AI Master Playbook that works with Claude, ChatGPT and Gemini. Pre-launch price ₹299 until 25 December 2026, then ₹1,999.</p>',
+  html: '<h1>The 3-System Client Acquisition Blueprint</h1><p>How I got high-quality inbound leads worth ₹4 lakh and more and closed ₹16 lakh from them. Three systems (inbound, SEO and AEO content, structured outreach) plus an AI Master Playbook that works with Claude, ChatGPT and Gemini. Pre-launch price ₹299 until 25 December 2026, then ₹1,999.</p>',
 })
 pages.push({
   path: '/about', title: 'About CreatedByMohit', description: 'We solve business problems that nobody has rethought in 10 to 15 years. Meet the team and see how we work.', image: '/og/home.png', priority: '0.7',
