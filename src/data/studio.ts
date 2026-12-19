@@ -45,8 +45,8 @@ export const COURSE = {
   launchDate: '25 December 2026',
   seatsLeft: null as number | null,      // Only set a real number. null hides the seat counter.
   seatsTotal: 100,
-  videoSrc: '/learn/blueprint.mp4',      // the explainer video (in /public/learn). Empty hides it.
-  poster: '/learn/thumbnail.webp',
+  videoSrc: '/learn/blueprint-v2.mp4',      // the explainer video (in /public/learn). Empty hides it.
+  poster: '/learn/thumbnail-v2.webp',
   community: '50,000+',                   // your own followers across Instagram, LinkedIn and YouTube. Empty hides it.
   rating: null as number | null,          // Only set a rating you can show (real reviews). null hides it.
   christmasGift: true,                    // Early-bird gift for joining before the pre-launch deadline. false hides it.
