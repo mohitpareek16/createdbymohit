@@ -120,11 +120,12 @@ const SYSTEMS = [
   { t: 'The Content Funnel', k: 'Funnel 02', d: 'Your name shows up where buyers search.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M6 38 18 26l8 8 16-18" /><path d="M32 16h10v10" /></svg> },
   { t: 'The Outreach Funnel', k: 'Funnel 03', d: 'Fill your calendar on your own schedule.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M42 6 6 20l13 6 5 14 6-12z" /><path d="m19 26 23-20" /></svg> },
 ]
-const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work']
+const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work', 'Business owners and founders who want a marketing funnel that runs without them', 'Consultants, coaches and service providers who need steady inbound enquiries', 'Marketers who want to build an outreach funnel that gets replies', 'Anyone building a content funnel to be found on Google and in AI answers', 'Sales and growth people who want a repeatable way to fill the pipeline']
 const NOT = ['Anyone looking for a magic trick. You still do the work.', 'Anyone who will not use a website, content or outreach']
 const INCLUDED = ['The Inbound, Content and Outreach Funnels', 'All free bonuses below, including the AI Master Playbook', 'Private WhatsApp channel', 'Full access when it unlocks on 25 December', 'Lifetime access, no monthly fees']
-const CRED = [{ v: '4+', l: 'cohorts and webinars taught' }, { v: '500+', l: 'students trained' }, { v: '4', l: 'countries of clients: USA, Australia, Dubai, UK' }]
+const CRED = [{ v: '500+', l: 'students taught' }, { v: '50+', l: 'clients served' }, { v: '4 yrs', l: 'of experience' }, { v: '4+', l: 'cohorts and webinars' }]
 const CLIENTS = FEATURED.map(sl => getAllWebsites().find(w => w.slug === sl)?.title).filter(Boolean) as string[]
+const CLIENTS_ALL = getAllWebsites().map(w => w.title)
 const PROOF = TESTIMONIALS.filter(t => t.approved)
 const GIFTS = [
   { k: 'Bonus 01', t: 'Inbound Funnel Swipe File', d: 'Ready-to-copy pages and profile layouts for the Inbound Funnel.', tag: 'PDF' },
@@ -177,7 +178,7 @@ const FAQ = [
   ['Why is it ' + inr(COURSE.prelaunchPrice) + ' now and ' + inr(COURSE.launchPrice) + ' later?', `Pre-launch seats are priced for early supporters. After ${COURSE.launchDate.replace(' 2026', '')} the price is ${inr(COURSE.launchPrice)}.`],
   ['Which AI tools does the playbook work with?', 'Claude, ChatGPT and Gemini. You upload one document and tell the AI where you are stuck.'],
   ['How do I pay?', 'After you share your details you go straight to a secure checkout page. UPI works.'],
-  ['Will I get the same results as you?', 'I cannot promise that. The inbound leads worth ₹4 lakh and more, and the ₹16 lakh I closed from them, are my own results. Your results depend on your work, your market and how consistently you use the systems.'],
+  ['Will I get the same results as you?', 'I cannot promise that. The 34 leads in a single day and the ₹16 lakh I closed are my own results. Your results depend on your work, your market and how consistently you use the systems.'],
 ]
 
 function CourseVideo() {
@@ -255,7 +256,7 @@ export default function Learn() {
 
   return (
     <main className="ln">
-      <SEO title="Get Consistent Client Inquiries: The 3-System Blueprint | CreatedByMohit" description={`How I got high-quality inbound leads worth ₹4 lakh and more and closed ₹16 lakh from them deal. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Unlocks ${COURSE.launchDate}.`} canonical="/learn" image="https://createdbymohit.com/learn/og.jpg" />
+      <SEO title="Get Consistent Client Inquiries: The 3-System Blueprint | CreatedByMohit" description={`How I got 34 leads in a single day and closed ₹16 lakh. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Unlocks ${COURSE.launchDate}.`} canonical="/learn" image="https://createdbymohit.com/learn/og.jpg" />
 
       <div className="ln-bar" role="region" aria-label="Pre-launch offer">
         <span className="ln-brand">createdby<b>mohit</b></span>
@@ -271,8 +272,8 @@ export default function Learn() {
         <div className="cw ln-hero__in">
           <div className="ln-hero__copy">
             <p className="ln-aud">For freelancers, agencies and creators</p>
-            <h1 id="ln-h">Inbound leads worth ₹4 lakh+. <span>₹16 lakh closed.</span></h1>
-            <p className="ln-lead">Three funnels. Zero chasing. I am opening the doors to the system behind it, plus <b>6 free bonuses</b>. Taught to <b>500+ students</b>.</p>
+            <h1 id="ln-h">34 leads in a single day. <span>₹16 lakh closed.</span></h1>
+            <p className="ln-lead">The system behind 34 leads in a single day and ₹16 lakh closed. Three funnels, plus <b>6 free bonuses</b>. Taught to <b>500+ students</b>.</p>
             {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> pre-launch seats left</p>}
             <div className="ln-price"><s>{inr(COURSE.launchPrice)}</s><b>{inr(COURSE.prelaunchPrice)}</b><span>pre-launch price</span></div>
             <div className="ln-cta" ref={heroCta}>
@@ -280,7 +281,7 @@ export default function Learn() {
               <p className="ln-mini">Private WhatsApp channel <i aria-hidden>·</i> No monthly fees <i aria-hidden>·</i> Lifetime access</p>
             </div>
           </div>
-          {COURSE.videoSrc && <div className="ln-hero__media"><CourseVideo /><p className="ln-note"><b>₹4 lakh+ inbound leads</b> <i aria-hidden>→</i> <em>₹16 lakh closed</em></p></div>}
+          {COURSE.videoSrc && <div className="ln-hero__media"><CourseVideo /><p className="ln-note"><b>34 leads in 1 day</b> <i aria-hidden>→</i> <em>₹16 lakh closed</em></p></div>}
         </div>
       </section>
 
@@ -291,9 +292,10 @@ export default function Learn() {
           </ul>
           {(COURSE.community || COURSE.rating) && <p className="ln-community">{COURSE.community && <><b>{COURSE.community}</b> people follow my work across Instagram, LinkedIn and YouTube.</>} {COURSE.rating && <><b>{COURSE.rating.toFixed(1)} ★</b> average rating.</>}</p>}
           <p>I have worked with India’s biggest content agency and Asia’s top PR agency, and with clients in the USA, Australia, Dubai and the UK.</p>
-          <ul className="ln-logos" aria-label="Brands we have built for">{CLIENTS.map(n => <li key={n}>{n}</li>)}</ul>
         </div>
       </section>
+
+      <div className="ln-marq" aria-label="Brands we have built for"><ul>{[...CLIENTS_ALL, ...CLIENTS_ALL].map((n, i) => <li key={n + i} aria-hidden={i >= CLIENTS_ALL.length ? true : undefined}>{n}</li>)}</ul></div>
 
       {PROOF.length > 0 && (
         <section className="ln-sec" aria-labelledby="ln-tm-h">
@@ -304,9 +306,10 @@ export default function Learn() {
         </section>
       )}
 
-      <section className="ln-sec" aria-labelledby="ln-sys-h">
+      <section className="ln-sec ln-sec--dark ln-fun" aria-labelledby="ln-sys-h">
         <div className="cw">
-          <h2 id="ln-sys-h" className="ln-h2">Three funnels. One predictable stream of clients.</h2>
+          <p className="ln-eyebrow">The system</p>
+          <h2 id="ln-sys-h" className="ln-h2">Three funnels. One steady stream of clients.</h2>
           <ul className="ln-cards">
             {SYSTEMS.map(s => <li key={s.t}><i className="ln-ico">{s.icon}</i><h3>{s.t}</h3><small>{s.k}</small><p>{s.d}</p><p className="ln-lock" aria-label="Unlocks after you join"><span aria-hidden>🔒</span> <i>The full method, step by step, unlocks when you join</i></p></li>)}
           </ul>
@@ -316,13 +319,13 @@ export default function Learn() {
         </div>
       </section>
 
-      <section className="ln-sec ln-sec--alt" aria-labelledby="ln-vs-h">
+      <section className="ln-sec ln-sec--dark ln-vsec" aria-labelledby="ln-vs-h">
         <div className="cw">
           <h2 id="ln-vs-h" className="ln-h2">{inr(COURSE.prelaunchPrice)} is about one burger meal.</h2>
           <div className="ln-vs">
-            <div className="ln-vs__a"><span aria-hidden>🍔</span><b>{inr(COURSE.prelaunchPrice)}</b><p>Gone in ten minutes.</p></div>
+            <div className="ln-vs__a"><em>Spend it on</em><span aria-hidden>🍔</span><b>{inr(COURSE.prelaunchPrice)}</b><p>One burger meal. Gone in ten minutes.</p></div>
             <i aria-hidden>or</i>
-            <div className="ln-vs__b"><span aria-hidden>🔓</span><b>{inr(COURSE.prelaunchPrice)}</b><p>The three funnels behind my inbound leads worth ₹4 lakh and more, and ₹16 lakh closed.</p></div>
+            <div className="ln-vs__b"><em>Or unlock</em><span aria-hidden>🔓</span><b>{inr(COURSE.prelaunchPrice)}</b><p>The three funnels behind 34 leads in a single day and ₹16 lakh closed.</p></div>
           </div>
           <div className="ln-center"><Cta where="vs" /></div>
         </div>
@@ -346,7 +349,7 @@ export default function Learn() {
           <img src="/team/mohit.webp" alt="Mohit Pareek" width={560} height={560} loading="lazy" />
           <div>
             <h2 id="ln-me-h" className="ln-h2">Hi, I am Mohit.</h2>
-            <p>I run CreatedByMohit, where we build websites, tools and automations for businesses. These three systems are behind the inbound leads worth ₹4 lakh and more, and the ₹16 lakh I closed from them. This course is how I do it, step by step.</p>
+            <p>I made <b>₹16 lakh</b> from leads that came through the system I built, including 34 leads in a single day. I have taught 500+ students, worked with 50+ clients across India, the USA, Australia, Dubai and the UK, and with India’s biggest content agency and Asia’s top PR agency. This course is that system, step by step.</p>
           </div>
         </div>
       </section>
