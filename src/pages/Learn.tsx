@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { COURSE } from '../data/studio'
+import { FEATURED, getAllWebsites } from '../data/websites'
 import { TESTIMONIALS } from '../data/testimonials'
 import { sendLead } from '../lib/leads'
 import { track, pixel } from '../lib/analytics'
@@ -115,21 +116,25 @@ function ReminderSheet({ price, onClose }: { price: number; onClose: () => void 
 }
 
 const SYSTEMS = [
-  { t: 'Website', k: 'Inbound', d: 'Set up your website and profile so the right people find you and ask for a call.', icon: <svg viewBox="0 0 48 48" aria-hidden><rect x="5" y="9" width="38" height="30" rx="6" /><path d="M5 18h38M12 13.5h.01M17 13.5h.01" /></svg> },
-  { t: 'Content', k: 'SEO and AEO', d: 'Write articles that rank on Google and get quoted by AI assistants.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M6 38 18 26l8 8 16-18" /><path d="M32 16h10v10" /></svg> },
-  { t: 'Outreach', k: 'Structured', d: 'Reach the right people directly, with a clear routine you can repeat.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M42 6 6 20l13 6 5 14 6-12z" /><path d="m19 26 23-20" /></svg> },
+  { t: 'The Inbound Funnel', k: 'Funnel 01', d: 'Clients find you and ask for the call.', icon: <svg viewBox="0 0 48 48" aria-hidden><rect x="5" y="9" width="38" height="30" rx="6" /><path d="M5 18h38M12 13.5h.01M17 13.5h.01" /></svg> },
+  { t: 'The Content Funnel', k: 'Funnel 02', d: 'Your name shows up where buyers search.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M6 38 18 26l8 8 16-18" /><path d="M32 16h10v10" /></svg> },
+  { t: 'The Outreach Funnel', k: 'Funnel 03', d: 'Fill your calendar on your own schedule.', icon: <svg viewBox="0 0 48 48" aria-hidden><path d="M42 6 6 20l13 6 5 14 6-12z" /><path d="m19 26 23-20" /></svg> },
 ]
 const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work']
 const NOT = ['Anyone looking for a magic trick. You still do the work.', 'Anyone who will not use a website, content or outreach']
-const INCLUDED = ['The 3-System Client Acquisition Blueprint', 'The AI Master Playbook for Claude, ChatGPT and Gemini', 'Private WhatsApp channel with updates before launch day', 'Full access when it unlocks on 25 December', 'Lifetime access, no monthly fees']
+const INCLUDED = ['The Inbound, Content and Outreach Funnels', 'All free bonuses below, including the AI Master Playbook', 'Private WhatsApp channel', 'Full access when it unlocks on 25 December', 'Lifetime access, no monthly fees']
 const CRED = [{ v: '4+', l: 'cohorts and webinars taught' }, { v: '500+', l: 'students trained' }, { v: '4', l: 'countries of clients: USA, Australia, Dubai, UK' }]
+const CLIENTS = FEATURED.map(sl => getAllWebsites().find(w => w.slug === sl)?.title).filter(Boolean) as string[]
 const PROOF = TESTIMONIALS.filter(t => t.approved)
 const GIFTS = [
-  { k: 'Playbook', t: 'The AI Master Playbook', d: 'One structured document. Upload it to Claude, ChatGPT or Gemini, tell it where you are stuck, and it gives the next step for your niche, using the same method as the course.' },
-  { k: 'Channel', t: 'Private WhatsApp channel', d: 'Join before launch day. You get updates as the course is finished and a reminder before the pre-launch price ends. It is a broadcast channel, so you read it and nobody can message you there.' },
-  { k: 'Early price', t: 'The pre-launch price', d: 'Joining now costs less than launch day. The price rises on 25 December and the countdown on this page is real.' },
-  { k: 'Access', t: 'Lifetime access, no monthly fees', d: 'Pay once. Full access unlocks on 25 December 2026 and stays yours, with no subscription.' },
-  ...COURSE.bonuses.map(b => ({ k: 'Bonus', ...b })),
+  { k: 'Bonus 01', t: 'Inbound Funnel Swipe File', d: 'Ready-to-copy pages and profile layouts for the Inbound Funnel.', tag: 'PDF' },
+  { k: 'Bonus 02', t: 'Content Funnel Article Pack', d: 'Outlines and templates for articles that win search and AI answers.', tag: 'PDF' },
+  { k: 'Bonus 03', t: 'Outreach Script Vault', d: 'Opening lines and follow-ups for the Outreach Funnel.', tag: 'PDF' },
+  { k: 'Bonus 04', t: 'The AI Master Playbook', d: 'Upload it to Claude, ChatGPT or Gemini and ask it for your next step.', tag: 'AI file' },
+  { k: 'Bonus 05', t: '7-Day Launch Checklist', d: 'One page. Do these in order and your first funnel is live.', tag: 'PDF' },
+  { k: 'Bonus 06', t: 'Private WhatsApp channel', d: 'Updates before launch day and reminders. Broadcast only.', tag: 'Channel' },
+  ...(COURSE.christmasGift ? [{ k: 'Christmas gift', t: 'Mystery gift: 2 extra digital products', d: 'Only for people who join before 25 December. Revealed after you join.', tag: 'Locked', locked: true }] : []),
+  ...COURSE.bonuses.map((b, i) => ({ k: `Bonus ${String(7 + i).padStart(2, '0')}`, t: b.t, d: b.d, tag: 'Extra' })),
 ]
 
 function useInView<T extends HTMLElement>() {
@@ -150,10 +155,11 @@ function Gifts() {
   return (
     <ul ref={ref} className={`ln-gifts${on ? ' is-in' : ''}`}>
       {GIFTS.map((g, i) => (
-        <li key={g.t} style={{ ['--i' as string]: i }}>
-          <small>{g.k}</small>
+        <li key={g.t} className={'locked' in g && g.locked ? 'is-locked' : ''} style={{ ['--i' as string]: i }}>
+          <small>{g.k}<em>{g.tag}</em></small>
           <h3>{g.t}</h3>
           <p>{g.d}</p>
+          <span className="ln-free">Free with your seat</span>
         </li>
       ))}
     </ul>
@@ -266,7 +272,7 @@ export default function Learn() {
           <div className="ln-hero__copy">
             <p className="ln-aud">For freelancers, agencies and creators</p>
             <h1 id="ln-h">3 client inquiries in one day. <span>Then a ₹6 lakh deal.</span></h1>
-            <p className="ln-lead">This is the exact way I get clients to come to me, without chasing. <b>3 proven systems</b>, step by step, plus an AI playbook for Claude, ChatGPT and Gemini. Taught to <b>500+ students</b>.</p>
+            <p className="ln-lead">Three funnels. Zero chasing. I am opening the doors to the system behind it, plus <b>6 free bonuses</b>. Taught to <b>500+ students</b>.</p>
             {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> pre-launch seats left</p>}
             <div className="ln-price"><s>{inr(COURSE.launchPrice)}</s><b>{inr(COURSE.prelaunchPrice)}</b><span>pre-launch price</span></div>
             <div className="ln-cta" ref={heroCta}>
@@ -283,7 +289,9 @@ export default function Learn() {
           <ul>
             {CRED.map(c => <li key={c.l}><b>{c.v}</b><span>{c.l}</span></li>)}
           </ul>
+          {(COURSE.community || COURSE.rating) && <p className="ln-community">{COURSE.community && <><b>{COURSE.community}</b> people follow my work across Instagram, LinkedIn and YouTube.</>} {COURSE.rating && <><b>{COURSE.rating.toFixed(1)} ★</b> average rating.</>}</p>}
           <p>I have worked with India’s biggest content agency and Asia’s top PR agency, and with clients in the USA, Australia, Dubai and the UK.</p>
+          <ul className="ln-logos" aria-label="Brands we have built for">{CLIENTS.map(n => <li key={n}>{n}</li>)}</ul>
         </div>
       </section>
 
@@ -298,27 +306,29 @@ export default function Learn() {
 
       <section className="ln-sec" aria-labelledby="ln-sys-h">
         <div className="cw">
-          <h2 id="ln-sys-h" className="ln-h2">Three systems that bring clients to you</h2>
+          <h2 id="ln-sys-h" className="ln-h2">Three funnels. One predictable stream of clients.</h2>
           <ul className="ln-cards">
-            {SYSTEMS.map(s => <li key={s.t}><i className="ln-ico">{s.icon}</i><h3>{s.t}</h3><small>{s.k}</small><p>{s.d}</p></li>)}
+            {SYSTEMS.map(s => <li key={s.t}><i className="ln-ico">{s.icon}</i><h3>{s.t}</h3><small>{s.k}</small><p>{s.d}</p><p className="ln-lock" aria-label="Unlocks after you join"><span aria-hidden>🔒</span> <i>The full method, step by step, unlocks when you join</i></p></li>)}
           </ul>
-          <div className="ln-play">
-            <div>
-              <h3>Plus: the AI Master Playbook</h3>
-              <p>One structured document you upload to Claude, ChatGPT or Gemini. Tell it where you are stuck and get the exact next step for your niche.</p>
-            </div>
-            <ul>
-              <li><b>Forgot a step?</b> Ask your AI using the document.</li>
-              <li><b>Works with any of them.</b> Tested prompts for inbound websites, SEO and AEO articles, and outreach.</li>
-            </ul>
-          </div>
           <p className="ln-fine">These are results from my own business. Yours will depend on your work and your market.</p>
           {COURSE.proofImages.length > 0 && <div className="ln-proof">{COURSE.proofImages.map(p => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />)}</div>}
           <div className="ln-center"><Cta where="systems" /></div>
         </div>
       </section>
 
-      <section className="ln-sec ln-sec--alt" aria-labelledby="ln-for-h">
+      <section className="ln-sec ln-sec--alt" aria-labelledby="ln-vs-h">
+        <div className="cw">
+          <h2 id="ln-vs-h" className="ln-h2">{inr(COURSE.prelaunchPrice)} is about one burger meal.</h2>
+          <div className="ln-vs">
+            <div className="ln-vs__a"><span aria-hidden>🍔</span><b>{inr(COURSE.prelaunchPrice)}</b><p>Gone in ten minutes.</p></div>
+            <i aria-hidden>or</i>
+            <div className="ln-vs__b"><span aria-hidden>🔓</span><b>{inr(COURSE.prelaunchPrice)}</b><p>The three funnels behind my 3 inquiries in one day and a ₹6 lakh deal.</p></div>
+          </div>
+          <div className="ln-center"><Cta where="vs" /></div>
+        </div>
+      </section>
+
+      <section className="ln-sec" aria-labelledby="ln-for-h">
         <div className="cw ln-two">
           <div>
             <h2 id="ln-for-h" className="ln-h2">Who this is for</h2>
