@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { COURSE } from '../data/studio'
+import { TESTIMONIALS } from '../data/testimonials'
 import { sendLead } from '../lib/leads'
 import { track, pixel } from '../lib/analytics'
 import '../learn.css'
@@ -121,6 +122,8 @@ const SYSTEMS = [
 const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work']
 const NOT = ['Anyone looking for a magic trick. You still do the work.', 'Anyone who will not use a website, content or outreach']
 const INCLUDED = ['The 3-System Client Acquisition Blueprint', 'The AI Master Playbook for Claude, ChatGPT and Gemini', 'Private WhatsApp channel with updates before launch day', 'Full access when it unlocks on 25 December', 'Lifetime access, no monthly fees']
+const CRED = [{ v: '4+', l: 'cohorts and webinars taught' }, { v: '500+', l: 'students trained' }, { v: '4', l: 'countries of clients: USA, Australia, Dubai, UK' }]
+const PROOF = TESTIMONIALS.filter(t => t.approved)
 const GIFTS = [
   { k: 'Playbook', t: 'The AI Master Playbook', d: 'One structured document. Upload it to Claude, ChatGPT or Gemini, tell it where you are stuck, and it gives the next step for your niche, using the same method as the course.' },
   { k: 'Channel', t: 'Private WhatsApp channel', d: 'Join before launch day. You get updates as the course is finished and a reminder before the pre-launch price ends. It is a broadcast channel, so you read it and nobody can message you there.' },
@@ -200,6 +203,15 @@ export default function Learn() {
   const [sheet, setSheet] = useState(false)
   const engaged = useRef(false)
   engaged.current = Boolean(modal)
+  const [stick, setStick] = useState(false)
+  const heroCta = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = heroCta.current
+    if (!el || typeof IntersectionObserver === 'undefined') { setStick(true); return }
+    const io = new IntersectionObserver(([e]) => setStick(!e.isIntersecting && e.boundingClientRect.top < 0))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     pixel('ViewContent', { content_name: COURSE.name, value: price, currency: 'INR' })
@@ -232,7 +244,7 @@ export default function Learn() {
 
   const reserve = (where: string) => { track('reserve_open', { where }); setSheet(false); setModal(where) }
   const Cta = ({ where, label }: { where: string; label?: string }) => (
-    <button type="button" className="ln-btn ln-btn--lime ln-btn--lg" onClick={() => reserve(where)}>{label ?? `Reserve your seat for ${inr(price)}`}</button>
+    <button type="button" className="ln-btn ln-btn--lime ln-btn--lg ln-btn--sway" onClick={() => reserve(where)}>{label ?? `Reserve your seat for ${inr(price)}`}</button>
   )
 
   return (
@@ -247,18 +259,17 @@ export default function Learn() {
             <p className="ln-count" aria-label="Time left">{two(cd.d)}<small>d</small> {two(cd.h)}<small>h</small> {two(cd.m)}<small>m</small> {two(cd.s)}<small>s</small></p>
           </>
         ) : <p className="ln-offer"><b>Pre-launch is over.</b> Launch price: {inr(COURSE.launchPrice)}.</p>}
-        <button type="button" className="ln-btn ln-btn--lime ln-btn--sm ln-bar__cta" onClick={() => reserve('top')}>Reserve seat</button>
       </div>
 
       <section className="ln-hero" aria-labelledby="ln-h">
         <div className="cw ln-hero__in">
           <div className="ln-hero__copy">
             <p className="ln-aud">For freelancers, agencies and creators</p>
-            <h1 id="ln-h">Get consistent client inquiries <span>with 3 proven systems</span></h1>
-            <p className="ln-lead">How I booked <b>3 qualified client inquiries in a single day</b> and closed <b>one deal worth ₹6 lakh</b>. Step-by-step systems, plus an AI playbook for Claude, ChatGPT and Gemini.</p>
+            <h1 id="ln-h">3 client inquiries in one day. <span>Then a ₹6 lakh deal.</span></h1>
+            <p className="ln-lead">This is the exact way I get clients to come to me, without chasing. <b>3 proven systems</b>, step by step, plus an AI playbook for Claude, ChatGPT and Gemini. Taught to <b>500+ students</b>.</p>
             {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> pre-launch seats left</p>}
             <div className="ln-price"><s>{inr(COURSE.launchPrice)}</s><b>{inr(COURSE.prelaunchPrice)}</b><span>pre-launch price</span></div>
-            <div className="ln-cta">
+            <div className="ln-cta" ref={heroCta}>
               <Cta where="hero" />
               <p className="ln-mini">Private WhatsApp channel <i aria-hidden>·</i> No monthly fees <i aria-hidden>·</i> Lifetime access</p>
             </div>
@@ -266,6 +277,24 @@ export default function Learn() {
           {COURSE.videoSrc && <div className="ln-hero__media"><CourseVideo /><p className="ln-note"><b>3 inquiries in 1 day</b> <i aria-hidden>→</i> <em>₹6 lakh deal</em></p></div>}
         </div>
       </section>
+
+      <section className="ln-cred" aria-label="Background">
+        <div className="cw">
+          <ul>
+            {CRED.map(c => <li key={c.l}><b>{c.v}</b><span>{c.l}</span></li>)}
+          </ul>
+          <p>I have worked with India’s biggest content agency and Asia’s top PR agency, and with clients in the USA, Australia, Dubai and the UK.</p>
+        </div>
+      </section>
+
+      {PROOF.length > 0 && (
+        <section className="ln-sec" aria-labelledby="ln-tm-h">
+          <div className="cw">
+            <h2 id="ln-tm-h" className="ln-h2">What students and clients say</h2>
+            <ul className="ln-gifts is-in">{PROOF.map(t => <li key={t.id}><p>“{t.quote}”</p><small>{t.name}{t.role ? `, ${t.role}` : ''}{t.company ? `, ${t.company}` : ''}</small></li>)}</ul>
+          </div>
+        </section>
+      )}
 
       <section className="ln-sec" aria-labelledby="ln-sys-h">
         <div className="cw">
@@ -363,7 +392,7 @@ export default function Learn() {
         </div>
       </section>
 
-      <div className="ln-sticky"><div><b>{inr(price)}</b><small>{cd.open ? 'pre-launch price' : 'launch price'}</small></div><button type="button" className="ln-btn ln-btn--lime" onClick={() => reserve('sticky')}>Reserve seat</button></div>
+      <div className={`ln-sticky${stick ? ' is-on' : ''}`}><div><b>{inr(price)}</b><small>{cd.open ? 'pre-launch price' : 'launch price'}</small></div><button type="button" className="ln-btn ln-btn--lime" onClick={() => reserve('sticky')}>Reserve seat</button></div>
 
       {modal && <ReserveModal where={modal} price={price} onClose={() => setModal(null)} />}
       {sheet && !modal && <ReminderSheet price={COURSE.prelaunchPrice} onClose={() => setSheet(false)} />}

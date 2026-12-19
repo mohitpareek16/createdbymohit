@@ -81,7 +81,7 @@
 .ln-final h2 { font-size: clamp(30px, 5vw, 60px); letter-spacing: -.035em; font-weight: 800; margin: 0; color: #F7F7F7; }
 .ln-final p { margin: 0; color: rgba(247,247,247,.78); }
 .ln-link { color: #F7F7F7; text-decoration: underline; text-underline-offset: 4px; padding: 10px; }
-.ln-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: #10150A; border-top: 1px solid rgba(247,247,247,.14); color: #F7F7F7; }
+.ln-sticky { transform: translateY(110%); transition: transform .35s ease; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: #10150A; border-top: 1px solid rgba(247,247,247,.14); color: #F7F7F7; }
 .ln-sticky b { font-family: var(--font-num); font-size: 22px; display: block; line-height: 1.1; }
 .ln-sticky small { color: rgba(247,247,247,.65); font-size: 12px; }
 .ln-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; }
@@ -104,6 +104,7 @@
 @media (max-width: 900px) {
   .ln-stats, .ln-cards, .ln-steps, .ln-play { grid-template-columns: 1fr; }
   .ln-sticky { display: flex; }
+  .ln-sticky.is-on { transform: none; }
   .ln-sheet { left: 16px; right: 16px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .ln-sheet { animation: none; } .ln-btn:hover { transform: none; } }
@@ -163,3 +164,16 @@
   .ln-gifts li { opacity: 1; transform: none; transition: none; }
   .ln-cards li, .ln-play, .ln-offer-box, .ln-now { animation: none; }
 }
+
+/* One CTA that sways left and right with a light sweep, so the eye keeps returning to it */
+.ln-btn--sway { position: relative; overflow: hidden; animation: ln-sway 2.4s ease-in-out infinite; }
+.ln-btn--sway::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); animation: ln-sweep 3.2s ease-in-out infinite; }
+@keyframes ln-sway { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+@keyframes ln-sweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.ln-cred { padding-block: 40px; background: var(--bg2); }
+.ln-cred ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; }
+.ln-cred b { display: block; font-family: var(--font-num); font-size: clamp(32px, 6vw, 48px); line-height: 1.1; }
+.ln-cred span { opacity: .75; font-size: 14px; }
+.ln-cred p { margin: 24px auto 0; max-width: 60ch; text-align: center; opacity: .85; }
+@media (max-width: 560px) { .ln-cred ul { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ln-btn--sway, .ln-btn--sway::after { animation: none; } }
