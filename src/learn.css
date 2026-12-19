@@ -224,3 +224,9 @@
 @media (max-width: 700px) { .ln-cred ul { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .ln-marq ul { animation: none; flex-wrap: wrap; width: auto; justify-content: center; padding-inline: 16px; } .ln-sticky .ln-btn, .ln-vsec .ln-vs__b span { animation: none; } }
 .ln-fun .ln-cards h3, .ln-vsec .ln-vs__a b, .ln-vsec .ln-vs__a p { color: #F7F7F7; } .ln-vsec .ln-vs__b * { color: #191F12; } .ln-vsec .ln-vs > i { color: #F7F7F7; }
+/* New thumbnail has its own text: keep the play button off the face and the price pill */
+.ln-vid__play { background: none; display: block; }
+.ln-vid__play span { position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; animation: ln-pulse 2.2s ease-in-out infinite; }
+.ln-vid__play i { border-width: 10px 0 10px 17px; }
+.ln-vid__play b { display: none; }
+@media (prefers-reduced-motion: reduce) { .ln-vid__play span { animation: none; } }
