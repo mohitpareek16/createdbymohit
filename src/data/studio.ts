@@ -47,6 +47,9 @@ export const COURSE = {
   seatsTotal: 100,
   videoSrc: '/learn/blueprint.mp4',      // the explainer video (in /public/learn). Empty hides it.
   poster: '/learn/thumbnail.webp',
+  community: '50,000+',                   // your own followers across Instagram, LinkedIn and YouTube. Empty hides it.
+  rating: null as number | null,          // Only set a rating you can show (real reviews). null hides it.
+  christmasGift: true,                    // Early-bird gift for joining before the pre-launch deadline. false hides it.
   bonuses: [] as { t: string; d: string }[],  // Extra gifts you really give. Each shows as one more card. Empty adds none.
   proofImages: [] as { src: string; alt: string }[], // Real screenshots in /public/learn/. Empty hides the strip.
 }
