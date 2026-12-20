@@ -68,7 +68,11 @@ export function initAnalytics() {
 }
 
 /** Call on every page change: records the page in the trail and sends it as an event. */
+let firstPage = true
 export function trackPage(path: string) {
   const n = addStep(path)
+  // the Pixel's own PageView covers the first load; later in-site page changes need one sent by hand
+  if (!firstPage) pixel('PageView')
+  firstPage = false
   track('journey_page', { page_path: path, step: n })
 }
