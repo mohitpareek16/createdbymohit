@@ -40,17 +40,7 @@ export function initAnalytics() {
     const a = attribution(); if (a.first_channel) window.gtag('set', 'user_properties', { first_channel: a.first_channel, first_source: a.first_source, first_campaign: a.first_campaign })
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4}`)
   }
-  if (ANALYTICS.metaPixel) {
-    if (!window.fbq) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const f: any = function (...a: unknown[]) { if (f.callMethod) f.callMethod(...a); else f.queue.push(a) }
-      f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []
-      window.fbq = f
-      loadScript('https://connect.facebook.net/en_US/fbevents.js')
-    }
-    window.fbq?.('init', ANALYTICS.metaPixel)
-    window.fbq?.('track', 'PageView')
-  }
+  // The Meta Pixel base code lives in index.html (head of every page), so it already ran init and the first PageView.
   if (ANALYTICS.clarity) {
     loadScript(`https://www.clarity.ms/tag/${ANALYTICS.clarity}`)
   }
