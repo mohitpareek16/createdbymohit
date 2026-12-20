@@ -4,8 +4,22 @@ import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 
 const SITE = 'https://createdbymohit.com'
-const PAGES = [['Real estate page', '/real-estate'], ['Homepage', '/'], ['Book a call', '/booking'], ['Blog', '/blog'], ['About', '/about']]
+const PAGES = [['Course page', '/learn'], ['Real estate page', '/real-estate'], ['Homepage', '/'], ['Book a call', '/booking'], ['Blog', '/blog'], ['About', '/about']]
+// Ready-made course links: one per place you are pushing it. Copy and paste.
+const COURSE_LINKS: { n: string; s: string; m: string; c: string }[] = [
+  { n: 'YouTube video description', s: 'youtube', m: 'social', c: 'video-description' },
+  { n: 'YouTube pinned comment', s: 'youtube', m: 'social', c: 'pinned-comment' },
+  { n: 'Instagram reel (bio or comment link)', s: 'instagram', m: 'social', c: 'reel' },
+  { n: 'Instagram story link sticker', s: 'instagram', m: 'social', c: 'story' },
+  { n: 'Instagram bio link', s: 'instagram', m: 'social', c: 'bio' },
+  { n: 'Facebook video or post', s: 'facebook', m: 'social', c: 'video' },
+  { n: 'Meta ad (Facebook and Instagram)', s: 'facebook', m: 'paid_social', c: 'ad-1' },
+]
 const WHERE: { n: string; s: string; m: string }[] = [
+  { n: 'YouTube video', s: 'youtube', m: 'social' },
+  { n: 'Instagram reel', s: 'instagram', m: 'social' },
+  { n: 'Instagram story', s: 'instagram', m: 'social' },
+  { n: 'Facebook video', s: 'facebook', m: 'social' },
   { n: 'WhatsApp outreach', s: 'whatsapp', m: 'outreach' },
   { n: 'Email outreach', s: 'email', m: 'outreach' },
   { n: 'LinkedIn message', s: 'linkedin', m: 'outreach' },
@@ -22,14 +36,15 @@ const clean = (v: string) => v.toLowerCase().trim().replace(/[^a-z0-9_ -]/g, '')
 const KEY = 'cbm-links'
 
 export default function LinkBuilder() {
-  const [page, setPage] = useState('/real-estate')
+  const [page, setPage] = useState('/learn')
   const [custom, setCustom] = useState('')
   const [w, setW] = useState(0)
-  const [campaign, setCampaign] = useState('real-estate-outreach')
+  const [campaign, setCampaign] = useState('course-launch')
   const [content, setContent] = useState('')
   const [copied, setCopied] = useState('')
   const [saved, setSaved] = useState<{ label: string; url: string }[]>([])
   useEffect(() => { try { setSaved(JSON.parse(localStorage.getItem(KEY) || '[]')) } catch { /* ignore */ } }, [])
+  const courseUrl = (c: { s: string; m: string; c: string }) => `${SITE}/learn?${new URLSearchParams({ utm_source: c.s, utm_medium: c.m, utm_campaign: 'course-launch', utm_content: c.c }).toString()}`
   const path = custom.trim() ? '/' + custom.trim().replace(/^\/+/, '') : page
   const url = useMemo(() => {
     const q = new URLSearchParams({ utm_source: WHERE[w].s, utm_medium: WHERE[w].m, utm_campaign: clean(campaign) || 'untitled' })
@@ -84,6 +99,15 @@ export default function LinkBuilder() {
             </div>
             <p className="lb__note">Source <b>{WHERE[w].s}</b>, medium <b>{WHERE[w].m}</b>. Outreach shows as the channel “outreach”, tagged social posts as “social”, ads as “paid”. Search visitors need no tag.</p>
           </div>
+        </div>
+        <div className="cw lb__saved">
+          <h2>Course links, ready to paste</h2>
+          <ul>
+            {COURSE_LINKS.map(c => { const u = courseUrl(c); return (
+              <li key={c.n}><div><b>{c.n}</b><code>{u}</code></div><button type="button" className="btn" onClick={() => copy(u, '')}>{copied === u ? 'Copied' : 'Copy'}</button></li>
+            ) })}
+          </ul>
+          <p className="lb__note">For several Meta ads, change <code>ad-1</code> to <code>ad-2</code>, <code>ad-3</code> and so on, so you can see which creative sells. For ads, paste only the part after <code>?</code> into the ad’s URL parameters field if Meta asks for it.</p>
         </div>
         {saved.length > 0 && (
           <div className="cw lb__saved">
