@@ -17,7 +17,7 @@ export const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycby6UCZ_M3
 
 // Analytics. Vercel Web Analytics: switch it on in the Vercel project (Analytics tab), then set vercel to true.
 // Google Analytics 4: paste the measurement id (G-XXXXXXX). Microsoft Clarity: paste the project id.
-export const ANALYTICS = { vercel: true, ga4: 'G-JNSD5GHQBY', clarity: 'zrrnu2opjx', metaPixel: '' }
+export const ANALYTICS = { vercel: true, ga4: 'G-JNSD5GHQBY', clarity: 'zrrnu2opjx', metaPixel: '3645069272430599' }
 
 export const SOCIALS = [
   { label: 'Instagram', handle: '@createdbymohit', href: 'https://www.instagram.com/createdbymohit/' },
