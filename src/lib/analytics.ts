@@ -1,6 +1,7 @@
 import { inject, track as vaTrack } from '@vercel/analytics'
 import { ANALYTICS, CALENDAR_URL } from '../data/studio'
 import { captureAttribution, attribution } from './attribution'
+import { addStep, journey, visitorId } from './journey'
 
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void } }
 
@@ -12,7 +13,10 @@ export function pixel(event: string, data: Record<string, string | number> = {})
 // One call for every tracked action. Goes to whichever tools are switched on; does nothing otherwise.
 export function track(name: string, props: Record<string, string | number> = {}) {
   const a = attribution()
-  props = { ...props, channel: a.channel || 'direct', source: a.source || 'direct', campaign: a.campaign || '' }
+  // every action joins the visitor's trail; GA4 gets the last steps as one line (100 characters is its limit)
+  const where = props.where || props.placement
+  const n = name === 'journey_page' ? 0 : addStep(`${name}${where ? ':' + where : ''}`)
+  props = { ...props, visitor: visitorId(), step: n, trail: journey(6).slice(-100), channel: a.channel || 'direct', source: a.source || 'direct', campaign: a.campaign || '' }
   try { if (ANALYTICS.vercel) vaTrack(name, props) } catch { /* custom events need a paid Vercel plan; ignore */ }
   try { window.gtag?.('event', name, props) } catch { /* ignore */ }
   try { window.clarity?.('event', name) } catch { /* ignore */ }
@@ -61,4 +65,10 @@ export function initAnalytics() {
     else if (href.startsWith('mailto:')) track('email_click', { where })
     else if (href === '/booking' || (CALENDAR_URL && href === CALENDAR_URL)) track('book_call_click', { where })
   }, { capture: true })
+}
+
+/** Call on every page change: records the page in the trail and sends it as an event. */
+export function trackPage(path: string) {
+  const n = addStep(path)
+  track('journey_page', { page_path: path, step: n })
 }

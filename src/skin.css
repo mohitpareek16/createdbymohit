@@ -226,3 +226,20 @@ h3, .re-grid h3, .re-flow h3, .re-card h3, .re-pack h3 { font-family: var(--font
 .brands__track--static { animation: none !important; flex-wrap: wrap; justify-content: center; gap: 12px 32px; transform: none !important; width: auto; }
 @media (max-width: 900px) { .strip4__list { grid-template-columns: 1fr 1fr; } .wkx__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .strip4__list, .wkx__grid { grid-template-columns: 1fr; } }
+
+/* Homepage course band and nav link */
+.cband { background: #10150A; color: #F7F7F7; padding-block: 72px; position: relative; overflow: hidden; }
+.cband::before { content: ''; position: absolute; width: 560px; height: 560px; left: -200px; top: -240px; background: radial-gradient(closest-side, rgba(165,255,130,.2), transparent); pointer-events: none; }
+.cband__in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; position: relative; }
+.cband__tag { margin: 0 0 12px; font-family: var(--font-label, monospace); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #A5FF82; }
+.cband h2 { margin: 0 0 14px; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; color: #F7F7F7; }
+.cband h2 span { color: #A5FF82; }
+.cband p { color: rgba(247,247,247,.78); }
+.cband__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+.cband .cband__cta { background: #A5FF82; color: #191F12; min-height: 56px; padding: 14px 30px; font-weight: 700; animation: cband-shake 2.4s ease-in-out infinite; }
+.cband__was { font-size: 14px; opacity: .7; }
+.cband__img img { width: 100%; height: auto; border-radius: 20px; display: block; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
+@keyframes cband-shake { 0%, 52%, 100% { transform: none; } 56%, 64% { transform: translateX(-8px); } 60%, 68% { transform: translateX(8px); } 72% { transform: translateX(-5px); } 76% { transform: translateX(5px); } 82% { transform: none; } }
+.mj-tabs .mj-course i { font-style: normal; font-size: 10px; font-weight: 700; margin-left: 6px; padding: 2px 6px; border-radius: 99px; background: #A5FF82; color: #191F12; vertical-align: 2px; }
+@media (max-width: 800px) { .cband__in { grid-template-columns: 1fr; gap: 28px; } }
+@media (prefers-reduced-motion: reduce) { .cband .cband__cta { animation: none; } }
