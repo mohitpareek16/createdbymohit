@@ -1,4 +1,6 @@
 import { lazy, Suspense } from 'react'
+import { useEffect } from 'react'
+import { trackPage } from './lib/analytics'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import ScrollToTop from './components/ScrollToTop'
@@ -24,6 +26,7 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 function AnimatedRoutes() {
   const location = useLocation()
+  useEffect(() => { trackPage(location.pathname) }, [location.pathname])
   return (
     <AnimatePresence mode="wait" initial={false}>
       <Suspense fallback={<div style={{ minHeight: '100vh' }} />} key={location.pathname}>

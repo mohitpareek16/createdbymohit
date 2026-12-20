@@ -1,3 +1,4 @@
+import { track } from '../lib/analytics'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
@@ -81,6 +82,7 @@ export default function Nav() {
                 <a key={t.id} href={href(t.id)} data-id={t.id} className={active === t.id ? 'is-on' : ''}
                   onMouseEnter={e => movePill(e.currentTarget)} onFocus={e => movePill(e.currentTarget)}>{t.label}</a>
               ))}
+              <Link to="/learn" className="mj-course" onClick={() => track('home_course_click', { placement: 'nav' })}>Course <i>New</i></Link>
               <Link to="/real-estate" className={pathname === '/real-estate' ? 'is-on' : ''} aria-current={pathname === '/real-estate' ? 'page' : undefined}>Real estate</Link>
             </div>
           </nav>
@@ -101,6 +103,7 @@ export default function Nav() {
         <nav id="mj-sheet" className="mj-sheet" aria-label="Menu">
           <div className="cw">
             {TABS.map(t => <a key={t.id} href={href(t.id)} onClick={() => setOpen(false)}>{t.label}</a>)}
+            <Link to="/learn" onClick={() => { track('home_course_click', { placement: 'menu' }); setOpen(false) }}>Course: 34 leads in a day</Link>
             <Link to="/real-estate">Real estate</Link>
             <Link to="/about">About</Link>
             <Link to="/blog">All articles</Link>

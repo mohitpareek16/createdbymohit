@@ -5,6 +5,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import MobileCTA from '../components/MobileCTA'
 import { Hero, Impact } from '../components/mj/Top'
+import CourseBand from '../components/mj/CourseBand'
 import Brands from '../components/fx/Brands'
 import Intro from '../components/fx/Intro'
 import Cursor from '../components/fx/Cursor'
@@ -55,6 +56,7 @@ export default function HomePage() {
       <Nav />
       <Hero />
       <Brands />
+      <CourseBand />
       <Thesis />
       <Impact />
       <Testimonials />
