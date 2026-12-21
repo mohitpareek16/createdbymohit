@@ -1,6 +1,7 @@
 import { inject, track as vaTrack } from '@vercel/analytics'
 import { ANALYTICS, CALENDAR_URL } from '../data/studio'
 import { captureAttribution, attribution } from './attribution'
+import { logEvent, isKeyClick, logVisitOnce } from './events'
 import { addStep, journey, visitorId } from './journey'
 
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void } }
@@ -20,6 +21,7 @@ export function track(name: string, props: Record<string, string | number> = {})
   try { if (ANALYTICS.vercel) vaTrack(name, props) } catch { /* custom events need a paid Vercel plan; ignore */ }
   try { window.gtag?.('event', name, props) } catch { /* ignore */ }
   try { window.clarity?.('event', name) } catch { /* ignore */ }
+  if (isKeyClick(name)) logEvent('cta', `${name}:${props.where || props.placement || ''}`)
 }
 
 function loadScript(src: string, onload?: () => void) {
@@ -31,6 +33,7 @@ function loadScript(src: string, onload?: () => void) {
 export function initAnalytics() {
   captureAttribution()
   if (!import.meta.env.PROD) return
+  logVisitOnce()
   if (ANALYTICS.vercel) inject({ mode: 'production' })
 
   if (ANALYTICS.ga4) {
