@@ -44,6 +44,7 @@ function doPost(e) {
     raw = e && e.parameter && e.parameter.payload ? e.parameter.payload : (e && e.postData ? e.postData.contents : '')
     const d = JSON.parse(raw)
     if (d.hp || d.website) return reply()
+    if (d.kind === 'visit' || d.kind === 'cta') { saveEvent(d); return reply() }
     saveRow(d)
     try {
       MailApp.sendEmail(NOTIFY_EMAIL, 'New website lead: ' + (d.name || d.kind || 'someone'), COLUMNS.map(c => c + ': ' + (d[c] || '')).join('\n'))
@@ -300,6 +301,16 @@ function saveRow(d) {
   sh.appendRow(COLUMNS.map(c => String(d[c] || '').slice(0, 2000)))
 }
 
+// Visits and key clicks go to their own "Events" tab, for the UTM report. No email for these.
+const EVENT_COLUMNS = ['at', 'kind', 'label', 'visitor', 'channel', 'source', 'medium', 'campaign', 'content', 'click_id', 'landing', 'page', 'referrer', 'first_channel', 'first_source', 'first_campaign', 'journey']
+function saveEvent(d) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet()
+  const sh = ss.getSheetByName('Events') || ss.insertSheet('Events')
+  if (sh.getLastRow() === 0) sh.appendRow(EVENT_COLUMNS)
+  d.at = d.at || new Date().toISOString()
+  sh.appendRow(EVENT_COLUMNS.map(c => String(d[c] || '').slice(0, 1000)))
+}
+
 function istDate(dateStr, timeStr) { return new Date(dateStr + 'T' + timeStr + ':00' + OFFSET) }
 function pad(n) { return (n < 10 ? '0' : '') + n }
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON) }
@@ -324,4 +335,26 @@ function testLead() {
 function testSlots() {
   const days = availableDays()
   console.log(days.length + ' days with free slots. First: ' + JSON.stringify(days[0]))
+}
+
+/* ---------- UTM report ---------- */
+// Run once (Run > buildUtmReport). Creates a "UTM Report" tab that updates by itself from the Events and Leads tabs.
+function buildUtmReport() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet()
+  const sh = ss.getSheetByName('UTM Report') || ss.insertSheet('UTM Report', 0)
+  sh.clear()
+  const L = "'" + SHEET_NAME + "'"
+  const blocks = [
+    ['A', 'Visits by channel', "=QUERY(Events!A:Q,\"select E, count(D) where B='visit' and E is not null group by E order by count(D) desc label E 'Channel', count(D) 'Visits'\",1)"],
+    ['D', 'Visits by source, campaign and content', "=QUERY(Events!A:Q,\"select F, H, I, count(D) where B='visit' and F is not null group by F, H, I order by count(D) desc label F 'Source', H 'Campaign', I 'Content', count(D) 'Visits'\",1)"],
+    ['I', 'Key clicks (reserve, course, calls, WhatsApp)', "=QUERY(Events!A:Q,\"select F, H, I, C, count(D) where B='cta' and F is not null group by F, H, I, C order by count(D) desc label F 'Source', H 'Campaign', I 'Content', C 'Click', count(D) 'Clicks'\",1)"],
+    ['O', 'Leads by source and campaign', "=QUERY(" + L + "!A:AF,\"select L, N, B, count(A) where B is not null and B <> 'kind' group by L, N, B order by count(A) desc label L 'Source', N 'Campaign', B 'Type', count(A) 'Leads'\",1)"],
+    ['T', 'Landing pages of visits', "=QUERY(Events!A:Q,\"select K, count(D) where B='visit' and K is not null group by K order by count(D) desc label K 'Landing page', count(D) 'Visits'\",1)"],
+  ]
+  blocks.forEach(b => {
+    sh.getRange(b[0] + '1').setValue(b[1]).setFontWeight('bold').setFontSize(12)
+    sh.getRange(b[0] + '3').setFormula(b[2])
+  })
+  sh.setFrozenRows(1)
+  sh.autoResizeColumns(1, 24)
 }

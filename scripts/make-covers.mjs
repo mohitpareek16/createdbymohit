@@ -127,6 +127,11 @@ ${[['Shared list', 'One owner, one step', 1], ['Ready-made CRM', 'Common process
 ${arrow(548, 495, 582, 495, { sw: 6 })}${arrow(1038, 495, 1072, 495, { sw: 6 })}
 ${t(100, 900, 'Fix the process first. Then choose the tool.', { size: 50, w: 700, fill: W, ls: 0 })}`,
 
+  'follow-up-schedule-for-property-leads': () => `${head('Five touches', 'Stay useful, then stop')}
+${line(190, 600, 1410, 600, { c: 'rgba(255,255,255,.22)', sw: 6 })}
+${[['Minutes', 'Reply', 1], ['Same day', 'Floor plan', 1], ['Next day', 'Two times', 1], ['Day 4', 'Something new', 0], ['Day 12', 'Last note', 0]].map(([a, b, on], i) => `${circ(190 + i * 305, 600, 26, { fill: on ? G : DIM })}${t(190 + i * 305, 520, a, { size: 44, anchor: 'middle', w: 700, ls: 0 })}${t(190 + i * 305, 700, b, { size: 38, anchor: 'middle', w: 600, fill: DIM, ls: 0 })}`).join('\n')}
+${pill(150, 790, 760, 110, 'Useful every time', { size: 44 })}`,
+
 }
 
 // small helpers used above

@@ -25,3 +25,14 @@ How it works: the page asks `?action=slots` for your real free times, and `?acti
 
 ### WhatsApp later
 Add the script properties `WA_TOKEN` (permanent token) and `WA_PHONE_ID` (WhatsApp Business phone number id), and optionally `WA_OWNER` (your number with country code, digits only). Create two approved message templates in Meta Business Manager named `booking_confirmed` (variables: name, time) and `new_booking_alert` (variables: name, time, company). Nothing else needs changing.
+
+
+## UTM report (visits, clicks and leads per link)
+
+The website now records each new visit and each key click (reserve button, course links, call and WhatsApp clicks) in a new **Events** tab, with the UTM source, medium, campaign and content of the link the person came from.
+
+1. Paste the newest `lead-sheet.gs` into your Google Script and **Deploy > Manage deployments > edit > New version**.
+2. In the script editor choose `buildUtmReport` and press Run (allow access if asked).
+3. Open the **UTM Report** tab. It fills from the Events and Leads tabs and updates itself. It shows visits by channel, by source/campaign/content, key clicks, leads per campaign and landing pages.
+
+Read it by campaign and content (for example `course-launch` and `reel`, `story`, `ad-1`): visits tell you who came, clicks tell you who wanted in, leads tell you who gave details.
