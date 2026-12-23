@@ -28,9 +28,9 @@
     "header_charset": null,
     "has_viewport": true,
     "images": {
-      "total": 0,
+      "total": 1,
       "missing_alt": 0,
-      "empty_alt": 0,
+      "empty_alt": 1,
       "missing_dimensions": 0,
       "first_image_lazy": false
     },
@@ -45,11 +45,11 @@
       "length": 37,
       "query_params": []
     },
-    "html_bytes": 2671,
+    "html_bytes": 3716,
     "dom": {
-      "nodes": 36,
+      "nodes": 45,
       "max_depth": 5,
-      "max_children": 28,
+      "max_children": 35,
       "widest_element": "head"
     },
     "open_graph": {

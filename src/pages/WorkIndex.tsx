@@ -9,7 +9,7 @@ export default function WorkIndex() {
   const list = getAllWebsites()
   return (
     <main>
-      <SEO title="Our work | CreatedByMohit" description="Websites, tools and automations we have built for businesses. Each one started with a problem, not a template." canonical="/work" />
+      <SEO title="Our work: websites, tools and automations" description="Websites, tools and automations we have built for businesses. Each one started with a problem, not a template." canonical="/work" />
       <Nav />
       <section className="cw wkx wkx--page">
         <h1 className="h2">Our work</h1>

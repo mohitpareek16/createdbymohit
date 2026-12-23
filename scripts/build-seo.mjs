@@ -134,7 +134,7 @@ for (const p of posts) {
   })
 }
 pages.push({
-  path: '/work', title: 'Our work', description: 'Websites, tools and automations we have built for businesses. Each one started with a problem, not a template.', image: '/og/home.png', priority: '0.7',
+  path: '/work', title: 'Our work: websites, tools and automations', description: 'Websites, tools and automations we have built for businesses. Each one started with a problem, not a template.', image: '/og/home.png', priority: '0.7',
   ld: [crumbs([['Home', '/'], ['Work', '/work']])],
   html: '<h1>Our work</h1><ul>' + FEATURED.map(sl => WEBSITES.find(w => w.slug === sl)).filter(Boolean).map(w => `<li><a href="${SITE}/work/site/${w.slug}">${esc(w.title)}</a>: ${esc(w.category)}</li>`).join('') + '</ul>',
 })
