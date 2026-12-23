@@ -28,9 +28,9 @@
     "header_charset": null,
     "has_viewport": true,
     "images": {
-      "total": 10,
+      "total": 11,
       "missing_alt": 0,
-      "empty_alt": 0,
+      "empty_alt": 1,
       "missing_dimensions": 0,
       "first_image_lazy": false
     },
@@ -45,9 +45,9 @@
       "length": 74,
       "query_params": []
     },
-    "html_bytes": 15041,
+    "html_bytes": 16086,
     "dom": {
-      "nodes": 198,
+      "nodes": 207,
       "max_depth": 8,
       "max_children": 65,
       "widest_element": "article"

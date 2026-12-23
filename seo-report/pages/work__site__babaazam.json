@@ -18,7 +18,7 @@
     "canonical": "https://createdbymohit.com/work/site/babaazam",
     "canonical_status": "self",
     "canonical_note": "differs from the page URL only by a trailing slash, treated as self-referencing",
-    "meta_robots": "robots: index, follow, max-image-preview:large, max-snippet:-1",
+    "meta_robots": "robots: noindex, follow",
     "x_robots_tag": null,
     "x_robots_other_agents": [],
     "hreflang_count": 0,
@@ -28,9 +28,9 @@
     "header_charset": null,
     "has_viewport": true,
     "images": {
-      "total": 0,
+      "total": 1,
       "missing_alt": 0,
-      "empty_alt": 0,
+      "empty_alt": 1,
       "missing_dimensions": 0,
       "first_image_lazy": false
     },
@@ -45,11 +45,11 @@
       "length": 46,
       "query_params": []
     },
-    "html_bytes": 3176,
+    "html_bytes": 4181,
     "dom": {
-      "nodes": 39,
+      "nodes": 48,
       "max_depth": 6,
-      "max_children": 28,
+      "max_children": 35,
       "widest_element": "head"
     },
     "open_graph": {
@@ -69,6 +69,12 @@
     "description_relevance": 0.0
   },
   "findings": [
+    {
+      "id": "noindex",
+      "severity": "Critical",
+      "message": "A robots meta tag asks search engines not to index this page. Confirm this is intended.",
+      "evidence": "meta robots: noindex, follow"
+    },
     {
       "id": "thin-content",
       "severity": "Medium",
@@ -102,11 +108,11 @@
     "evidence_max_chars": 200
   },
   "summary": {
-    "Critical": 0,
+    "Critical": 1,
     "High": 0,
     "Medium": 1,
     "Low": 0,
-    "total": 1,
+    "total": 2,
     "checks_run": 45
   }
 }
