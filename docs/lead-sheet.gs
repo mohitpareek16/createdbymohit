@@ -223,7 +223,7 @@ function handlePaid(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet()
     const sh = ss.getSheetByName(PAID_SHEET) || ss.insertSheet(PAID_SHEET)
     if (sh.getLastRow() === 0) sh.appendRow(['at', 'name', 'email', 'phone', 'amount', 'status', 'raw'])
-    sh.appendRow([new Date().toISOString(), name, email, phone, amount, status, raw.slice(0, 1500)])
+    sh.appendRow([new Date().toISOString(), name, email, phone, amount, status, raw].map(v => cell(v, 1500)))
     welcomeBuyer(name, email, phone)
   } catch (err) { logError('paid webhook: ' + err, raw) }
   return reply()
@@ -251,7 +251,8 @@ function followUpAbandoned() {
   const ss = SpreadsheetApp.getActiveSpreadsheet()
   const sh = ss.getSheetByName(SHEET_NAME)
   if (!sh || sh.getLastRow() < 2) return
-  const head = sh.getRange(1, 1, 1, COLUMNS.length).getValues()[0]
+  openTab(SHEET_NAME, COLUMNS)
+  const head = COLUMNS
   const col = n => head.indexOf(n)
   const rows = sh.getDataRange().getValues()
   const paid = ss.getSheetByName(PAID_SHEET)
@@ -289,26 +290,49 @@ function testPaid() {
 
 /* ---------- helpers ---------- */
 
-function saveRow(d) {
+// Opens a tab, makes it wide enough and keeps its header row right.
+function openTab(name, columns) {
   const ss = SpreadsheetApp.getActiveSpreadsheet()
-  const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME)
-  const head = sh.getLastRow() ? sh.getRange(1, 1, 1, COLUMNS.length).getValues()[0] : []
-  if (head.join('|') !== COLUMNS.join('|')) {
-    if (sh.getLastRow() === 0) sh.appendRow(COLUMNS)
-    else sh.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS])
-  }
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name)
+  if (sh.getMaxColumns() < columns.length) sh.insertColumnsAfter(sh.getMaxColumns(), columns.length - sh.getMaxColumns())
+  const head = sh.getRange(1, 1, 1, columns.length)
+  if (head.getValues()[0].join('|') !== columns.join('|')) head.setValues([columns])
+  return sh
+}
+
+// Text typed by visitors is stored as plain text, so nothing they send can run as a sheet formula.
+function cell(v, max) {
+  const t = String(v === undefined || v === null ? '' : v).slice(0, max)
+  return /^[=+\-@]/.test(t) ? "'" + t : t
+}
+
+function saveRow(d) {
+  const sh = openTab(SHEET_NAME, COLUMNS)
   d.at = d.at || new Date().toISOString()
-  sh.appendRow(COLUMNS.map(c => String(d[c] || '').slice(0, 2000)))
+  sh.appendRow(COLUMNS.map(c => cell(d[c], 2000)))
 }
 
 // Visits and key clicks go to their own "Events" tab, for the UTM report. No email for these.
 const EVENT_COLUMNS = ['at', 'kind', 'label', 'visitor', 'channel', 'source', 'medium', 'campaign', 'content', 'click_id', 'landing', 'page', 'referrer', 'first_channel', 'first_source', 'first_campaign', 'journey']
 function saveEvent(d) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet()
-  const sh = ss.getSheetByName('Events') || ss.insertSheet('Events')
-  if (sh.getLastRow() === 0) sh.appendRow(EVENT_COLUMNS)
+  const sh = openTab('Events', EVENT_COLUMNS)
   d.at = d.at || new Date().toISOString()
-  sh.appendRow(EVENT_COLUMNS.map(c => String(d[c] || '').slice(0, 1000)))
+  sh.appendRow(EVENT_COLUMNS.map(c => cell(d[c], 1000)))
+}
+
+// An older script saved visits and clicks as leads. This moves those rows to the Events tab. Real leads stay.
+function moveEventsOutOfLeads() {
+  const lock = LockService.getScriptLock()
+  lock.waitLock(20000)
+  try {
+    const sh = openTab(SHEET_NAME, COLUMNS)
+    const rows = sh.getDataRange().getValues(), head = rows[0], kind = head.indexOf('kind')
+    const move = []
+    for (let i = 1; i < rows.length; i++) if (rows[i][kind] === 'visit' || rows[i][kind] === 'cta') move.push(i)
+    move.forEach(i => { const d = {}; head.forEach((h, c) => { d[h] = rows[i][c] }); saveEvent(d) })
+    move.reverse().forEach(i => sh.deleteRow(i + 1))
+    console.log('Moved ' + move.length + ' visit and click rows to Events')
+  } finally { lock.releaseLock() }
 }
 
 function istDate(dateStr, timeStr) { return new Date(dateStr + 'T' + timeStr + ':00' + OFFSET) }
@@ -321,7 +345,7 @@ function logError(message, raw) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet()
     const sh = ss.getSheetByName('Errors') || ss.insertSheet('Errors')
-    sh.appendRow([new Date().toISOString(), message, String(raw).slice(0, 1500)])
+    sh.appendRow([new Date().toISOString(), message, raw].map(v => cell(v, 1500)))
   } catch (e) { /* nothing more we can do */ }
 }
 
@@ -340,16 +364,18 @@ function testSlots() {
 /* ---------- UTM report ---------- */
 // Run once (Run > buildUtmReport). Creates a "UTM Report" tab that updates by itself from the Events and Leads tabs.
 function buildUtmReport() {
+  moveEventsOutOfLeads()
+  openTab('Events', EVENT_COLUMNS)
   const ss = SpreadsheetApp.getActiveSpreadsheet()
   const sh = ss.getSheetByName('UTM Report') || ss.insertSheet('UTM Report', 0)
   sh.clear()
   const L = "'" + SHEET_NAME + "'"
   const blocks = [
-    ['A', 'Visits by channel', "=QUERY(Events!A:Q,\"select E, count(D) where B='visit' and E is not null group by E order by count(D) desc label E 'Channel', count(D) 'Visits'\",1)"],
-    ['D', 'Visits by source, campaign and content', "=QUERY(Events!A:Q,\"select F, H, I, count(D) where B='visit' and F is not null group by F, H, I order by count(D) desc label F 'Source', H 'Campaign', I 'Content', count(D) 'Visits'\",1)"],
-    ['I', 'Key clicks (reserve, course, calls, WhatsApp)', "=QUERY(Events!A:Q,\"select F, H, I, C, count(D) where B='cta' and F is not null group by F, H, I, C order by count(D) desc label F 'Source', H 'Campaign', I 'Content', C 'Click', count(D) 'Clicks'\",1)"],
-    ['O', 'Leads by source and campaign', "=QUERY(" + L + "!A:AF,\"select L, N, B, count(A) where B is not null and B <> 'kind' group by L, N, B order by count(A) desc label L 'Source', N 'Campaign', B 'Type', count(A) 'Leads'\",1)"],
-    ['T', 'Landing pages of visits', "=QUERY(Events!A:Q,\"select K, count(D) where B='visit' and K is not null group by K order by count(D) desc label K 'Landing page', count(D) 'Visits'\",1)"],
+    ['A', 'Visits by channel', "=QUERY(Events!A:Q,\"select E, count(A) where B='visit' and E is not null group by E order by count(A) desc label E 'Channel', count(A) 'Visits'\",1)"],
+    ['D', 'Visits by source, campaign and content', "=QUERY(Events!A:Q,\"select F, H, I, count(A) where B='visit' and F is not null group by F, H, I order by count(A) desc label F 'Source', H 'Campaign', I 'Content', count(A) 'Visits'\",1)"],
+    ['I', 'Key clicks (reserve, course, calls, WhatsApp)', "=QUERY(Events!A:Q,\"select F, H, I, C, count(A) where B='cta' and F is not null group by F, H, I, C order by count(A) desc label F 'Source', H 'Campaign', I 'Content', C 'Click', count(A) 'Clicks'\",1)"],
+    ['O', 'Leads by source and campaign', "=QUERY(" + L + "!A:N,\"select L, N, B, count(A) where B is not null and B <> 'kind' group by L, N, B order by count(A) desc label L 'Source', N 'Campaign', B 'Type', count(A) 'Leads'\",1)"],
+    ['T', 'Landing pages of visits', "=QUERY(Events!A:Q,\"select K, count(A) where B='visit' and K is not null group by K order by count(A) desc label K 'Landing page', count(A) 'Visits'\",1)"],
   ]
   blocks.forEach(b => {
     sh.getRange(b[0] + '1').setValue(b[1]).setFontWeight('bold').setFontSize(12)
