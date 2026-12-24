@@ -122,7 +122,7 @@ const SYSTEMS = [
 ]
 const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work', 'Business owners and founders who want a marketing funnel that runs without them', 'Consultants, coaches and service providers who need steady inbound enquiries', 'Marketers who want to build an outreach funnel that gets replies', 'Anyone building a content funnel to be found on Google and in AI answers', 'Sales and growth people who want a repeatable way to fill the pipeline']
 const NOT = ['Anyone looking for a magic trick. You still do the work.', 'Anyone who will not use a website, content or outreach']
-const INCLUDED = ['The Inbound, Content and Outreach Funnels', 'All free bonuses below, including the AI Master Playbook', 'Private WhatsApp channel', 'Full access when it unlocks on 25 December', 'Lifetime access, no monthly fees']
+const INCLUDED = ['The Inbound, Content and Outreach Funnels', 'All free bonuses below, including the AI Master Playbook', 'Private WhatsApp channel', 'Full access from 25 December 2026', 'Lifetime access, no monthly fees']
 const CRED = [{ v: '500+', l: 'students taught' }, { v: '50+', l: 'clients served' }, { v: '4 yrs', l: 'of experience' }, { v: '4+', l: 'cohorts and webinars' }]
 const CLIENTS = FEATURED.map(sl => getAllWebsites().find(w => w.slug === sl)?.title).filter(Boolean) as string[]
 const CLIENTS_ALL = getAllWebsites().map(w => w.title)
@@ -171,10 +171,10 @@ const STEPS = [
   ['Share your details', 'Name, email and WhatsApp number, so we can reach you.'],
   ['Pay on the secure checkout', 'You go straight to checkout. UPI works.'],
   ['Get your payment email and WhatsApp invite', 'You get the confirmation by email and the invite on WhatsApp.'],
-  ['Course unlocks on ' + COURSE.launchDate, 'You get access the moment it goes live.'],
+  ['Your access starts on ' + COURSE.launchDate, 'Watch the lessons at your own pace.'],
 ]
 const FAQ = [
-  ['When does the course start?', `It unlocks on ${COURSE.launchDate}. Pre-launch seats get access when it goes live.`],
+  ['When does the course start?', `Access starts on ${COURSE.launchDate}.`],
   ['Why is it ' + inr(COURSE.prelaunchPrice) + ' now and ' + inr(COURSE.launchPrice) + ' later?', `Pre-launch seats are priced for early supporters. After ${COURSE.launchDate.replace(' 2026', '')} the price is ${inr(COURSE.launchPrice)}.`],
   ['Which AI tools does the playbook work with?', 'Claude, ChatGPT and Gemini. You upload one document and tell the AI where you are stuck.'],
   ['How do I pay?', 'After you share your details you go straight to a secure checkout page. UPI works.'],

@@ -45,7 +45,7 @@ review: pending                        # removed when the owner approves
 
 ## Design
 
-Light by default, dark on `[data-theme="dark"]`. Schibsted Grotesk, green accent, flat sections, no decorative cards-in-cards. Run `.claude/skills/impeccable/scripts/impeccable detect <url>` on the built site after UI changes; it should report zero findings. Skills are restored with `npx skills experimental_install`.
+Light by default, dark on `[data-theme="dark"]`. The signature is **the cord** (`src/components/cord/`): one thick green line that starts as a knot (the client's problem) and opens into a straight line (the fix). It appears in the hero, holds up the work, runs through "What we straighten out", links the steps and opens into the contact form. Use it only where it means problem-to-fix or connection, never as decoration. Black ink on paper white, green (`#A5FF82`) only for the cord, results and next steps. Headlines Gabarito, text Inter. No small labels above headings, no decorative cards. Homepage styles are in `src/cord.css`, loaded last. Run `.claude/skills/impeccable/scripts/impeccable detect <url>` on the built site after UI changes; it should report zero findings. Skills are restored with `npx skills experimental_install`.
 
 ## Article cover images
 

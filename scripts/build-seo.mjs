@@ -49,7 +49,7 @@ const crumbs = items => ({
 
 const ul = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
 const homeNoscript = `
-<h1>${esc(BRAND)}: find the problem, build the fix</h1>
+<h1>We untangle the work that slows you down.</h1>
 <p>${esc(HOME_DESC)}</p>
 <h2>In numbers</h2>
 ${ul(home.FACTS.map(f => `<strong>${esc(f.v)}</strong> ${esc(f.l)}`))}

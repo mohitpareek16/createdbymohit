@@ -3,11 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 const TABS = [
-  { label: 'Our view', id: 'view' },
-  { label: 'Industries', id: 'industries' },
+  { label: 'Work', id: 'work' },
+  { label: 'What we fix', id: 'fix' },
   { label: 'Pricing', id: 'pricing' },
-  { label: 'Insights', id: 'insights' },
-  { label: 'FAQ', id: 'faq' },
 ]
 
 function useTheme() {
@@ -47,7 +45,7 @@ export default function Nav() {
   useEffect(() => {
     if (!home) return
     const io = new IntersectionObserver(es => {
-      es.forEach(e => { if (e.isIntersecting) setActive(e.target.id) })
+      es.forEach(e => setActive(a => (e.isIntersecting ? e.target.id : a === e.target.id ? '' : a)))
     }, { rootMargin: '-45% 0px -50% 0px' })
     const watch = () => { io.disconnect(); TABS.forEach(t => { const el = document.getElementById(t.id); if (el) io.observe(el) }) }
     watch()
@@ -82,7 +80,7 @@ export default function Nav() {
                 <a key={t.id} href={href(t.id)} data-id={t.id} className={active === t.id ? 'is-on' : ''}
                   onMouseEnter={e => movePill(e.currentTarget)} onFocus={e => movePill(e.currentTarget)}>{t.label}</a>
               ))}
-              <Link to="/learn" className="mj-course" onClick={() => track('home_course_click', { placement: 'nav' })}>Course <i>New</i></Link>
+              <Link to="/learn" className="mj-course" onClick={() => track('home_course_click', { placement: 'nav' })}>Course</Link>
               <Link to="/real-estate" className={pathname === '/real-estate' ? 'is-on' : ''} aria-current={pathname === '/real-estate' ? 'page' : undefined}>Real estate</Link>
             </div>
           </nav>
@@ -103,7 +101,7 @@ export default function Nav() {
         <nav id="mj-sheet" className="mj-sheet" aria-label="Menu">
           <div className="cw">
             {TABS.map(t => <a key={t.id} href={href(t.id)} onClick={() => setOpen(false)}>{t.label}</a>)}
-            <Link to="/learn" onClick={() => { track('home_course_click', { placement: 'menu' }); setOpen(false) }}>Course: 34 leads in a day</Link>
+            <Link to="/learn" onClick={() => { track('home_course_click', { placement: 'menu' }); setOpen(false) }}>Course</Link>
             <Link to="/real-estate">Real estate</Link>
             <Link to="/about">About</Link>
             <Link to="/blog">All articles</Link>
