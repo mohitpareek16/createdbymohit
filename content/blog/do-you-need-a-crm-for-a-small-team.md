@@ -5,8 +5,7 @@ category: "Business Problem Solving"
 date: 2026-12-17
 readTime: "7 min read"
 cover: "/blog/do-you-need-a-crm-for-a-small-team/cover.svg"
-status: draft
-review: pending
+status: published
 ---
 
 A small team needs a CRM when the number of people it talks to, and the number of steps with each one, is more than anyone can hold in their head or in a shared sheet. If you have a handful of customers and one person handling them, you probably do not. If enquiries arrive in several places and follow-ups are being missed, you probably do.
