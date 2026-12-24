@@ -132,6 +132,14 @@ ${line(190, 600, 1410, 600, { c: 'rgba(255,255,255,.22)', sw: 6 })}
 ${[['Minutes', 'Reply', 1], ['Same day', 'Floor plan', 1], ['Next day', 'Two times', 1], ['Day 4', 'Something new', 0], ['Day 12', 'Last note', 0]].map(([a, b, on], i) => `${circ(190 + i * 305, 600, 26, { fill: on ? G : DIM })}${t(190 + i * 305, 520, a, { size: 44, anchor: 'middle', w: 700, ls: 0 })}${t(190 + i * 305, 700, b, { size: 38, anchor: 'middle', w: 600, fill: DIM, ls: 0 })}`).join('\n')}
 ${pill(150, 790, 760, 110, 'Useful every time', { size: 44 })}`,
 
+  'website-or-landing-page': () => `${head('Website or landing page?', 'Two pages, two jobs')}
+${card(100, 290, 640, 480, { stroke: G })}${t(150, 380, 'Landing page', { size: 54, fill: G })}
+${card(150, 430, 540, 36, { r: 10, fill: 'rgba(255,255,255,.14)' })}${card(150, 486, 380, 36, { r: 10, fill: 'rgba(255,255,255,.08)' })}
+${pill(150, 580, 540, 120, 'One action', { size: 50 })}
+${card(860, 290, 640, 480)}${t(910, 380, 'Website', { size: 54 })}
+${['Services', 'Work', 'About', 'Contact'].map((l, i) => `${card(910 + (i % 2) * 280, 430 + Math.floor(i / 2) * 145, 260, 125, { r: 20, fill: 'rgba(255,255,255,.06)' })}${t(1040 + (i % 2) * 280, 505 + Math.floor(i / 2) * 145, l, { size: 40, anchor: 'middle', w: 700, ls: 0 })}`).join('\n')}
+${t(420, 860, 'Sells one offer', { size: 46, anchor: 'middle', w: 700, ls: 0 })}${t(1180, 860, 'Answers many questions', { size: 46, anchor: 'middle', w: 700, ls: 0 })}`,
+
 }
 
 // small helpers used above
@@ -146,7 +154,7 @@ for (const [slug, fn] of Object.entries(scenes)) {
   console.log('cover:', slug)
 }
 
-// Social previews need PNG or JPG, not SVG: render a 1200x630 crop of each cover next to it.
+// Social previews need PNG or JPG, not SVG: render each cover at 1200x630 next to it, slightly smaller so no title is cut.
 try {
   const { chromium } = await import('playwright')
   const b = await chromium.launch()
@@ -154,7 +162,7 @@ try {
   for (const slug of Object.keys(scenes)) {
     if (only && only !== slug) continue
     const html = `${process.cwd()}/public/blog/${slug}/.og.html`
-    writeFileSync(html, `<body style="margin:0"><img src="cover.svg" style="width:1200px;height:630px;object-fit:cover">`)
+    writeFileSync(html, `<body style="margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:#10150A"><img src="cover.svg" style="position:absolute;inset:-60px;width:1320px;height:750px;object-fit:fill;filter:blur(40px)"><img src="cover.svg" style="position:absolute;left:50px;top:-28px;width:1100px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)">`)
     await pg.goto(`file://${html}`)
     await pg.waitForTimeout(150)
     await pg.screenshot({ path: `public/blog/${slug}/cover-og.png` })
