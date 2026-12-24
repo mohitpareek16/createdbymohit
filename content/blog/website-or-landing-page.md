@@ -5,8 +5,7 @@ category: "Design & Digital Products"
 date: 2026-12-24
 readTime: "6 min read"
 cover: "/blog/website-or-landing-page/cover.svg"
-status: draft
-review: pending
+status: published
 ---
 
 Build a landing page first if you have one offer and you are sending people to it from ads, social posts or messages. Build a website first if people already hear your name and look you up before they contact you. If both are true, start with whichever one is losing you customers today, then add the other.

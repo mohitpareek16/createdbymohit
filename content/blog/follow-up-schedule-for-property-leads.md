@@ -5,8 +5,7 @@ category: "Business Problem Solving"
 date: 2026-12-21
 readTime: "7 min read"
 cover: "/blog/follow-up-schedule-for-property-leads/cover.svg"
-status: draft
-review: pending
+status: published
 ---
 
 A good follow-up schedule for property leads has five touches over about two weeks: a reply in minutes, a second message the same day, one the next day, one a few days later and a last friendly note before you stop. Each message adds something useful (a detail, a photo, a time to visit) instead of asking "are you still interested?". Most enquiries do not go cold. They go quiet while the buyer deals with work, family and ten other listings.

@@ -5,8 +5,7 @@ category: "AI & Automation"
 date: 2026-12-14
 readTime: "7 min read"
 cover: "/blog/how-fast-should-a-real-estate-agent-reply/cover.svg"
-status: draft
-review: pending
+status: published
 ---
 
 A real estate agent should reply to a new property enquiry within a few minutes, and always within the hour. The buyer is usually sending the same message to several agents at once. The first useful reply tends to start the conversation, and the others are often never opened.
