@@ -56,7 +56,7 @@ export default function Calculator() {
         </div>
         <div className="calc">
           <div className="calc__live" aria-hidden>
-            <span>Cost of the status quo</span>
+            <span>What it costs you now</span>
             <b>{inr(total)}<small> /month</small></b>
           </div>
           <div className="calc__inputs">
@@ -73,8 +73,8 @@ export default function Calculator() {
             </details>
           </div>
           <div className="calc__out receipt" aria-live="polite">
-            <div className="receipt__head" aria-hidden><b>CREATEDBYMOHIT</b><span>Estimate, cost of doing nothing</span></div>
-            <p className="cap">Estimated cost of the status quo</p>
+            <div className="receipt__head" aria-hidden><b>CREATEDBYMOHIT</b><span>Your rough estimate</span></div>
+            <p className="cap">What it costs you now</p>
             <p className="calc__total" key={total}>{inr(total)}<span> a month</span></p>
             <dl>
               <div><dt>Revenue from enquiries that slip away</dt><dd>{inr(missed)}</dd></div>
