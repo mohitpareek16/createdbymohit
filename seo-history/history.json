@@ -815,5 +815,111 @@
     }
    ]
   }
+ },
+ {
+  "date": "2026-12-26",
+  "health": {
+   "sitemap_urls": 35,
+   "non_200": 0,
+   "core_failing": [],
+   "ttfb_s": 0.132998,
+   "bad_urls": []
+  },
+  "bing": {
+   "clicks_28d": 1,
+   "impressions_28d": 4,
+   "last_data_date": "2026-12-24",
+   "series": [
+    {
+     "date": "2026-12-10",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-11",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "date": "2026-12-12",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-13",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-14",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-15",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-16",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "date": "2026-12-17",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-18",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-19",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-20",
+     "clicks": 1,
+     "impressions": 1
+    },
+    {
+     "date": "2026-12-21",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-22",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-23",
+     "clicks": 0,
+     "impressions": 0
+    },
+    {
+     "date": "2026-12-24",
+     "clicks": 0,
+     "impressions": 1
+    }
+   ],
+   "top_queries": [
+    {
+     "query": "builtbymohit.com",
+     "impressions": 1,
+     "clicks": 0,
+     "avg_position": 2
+    },
+    {
+     "query": "created by mohit",
+     "impressions": 1,
+     "clicks": 1,
+     "avg_position": 1
+    }
+   ]
+  }
  }
 ]
