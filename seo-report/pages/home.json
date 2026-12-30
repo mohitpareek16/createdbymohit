@@ -10,7 +10,7 @@
     "meta_description": "A professional team of designers and builders. We find what slows your business down and build the fix: websites, tools and automations. First call free.",
     "meta_description_length": 153,
     "h1": [
-      "CreatedByMohit: find the problem, build the fix"
+      "We untangle the work that slows you down."
     ],
     "h1_count": 1,
     "heading_level_skips": 0,
@@ -35,7 +35,7 @@
       "first_image_lazy": false
     },
     "links": {
-      "total": 44,
+      "total": 48,
       "without_text": 0,
       "generic_anchor": 0,
       "http_on_https": 0
@@ -45,9 +45,9 @@
       "length": 27,
       "query_params": []
     },
-    "html_bytes": 14806,
+    "html_bytes": 16121,
     "dom": {
-      "nodes": 156,
+      "nodes": 164,
       "max_depth": 7,
       "max_children": 35,
       "widest_element": "head"

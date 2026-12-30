@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/SEO'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import MobileCTA from '../components/MobileCTA'
@@ -32,11 +32,7 @@ export default function HomePage() {
 
   return (
     <main className="uhome">
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESC} />
-        <link rel="canonical" href="https://createdbymohit.com/" />
-      </Helmet>
+      <SEO title={TITLE} description={DESC} canonical="/" />
       <Nav />
       <Hero />
       <Line />
