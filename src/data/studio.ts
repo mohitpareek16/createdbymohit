@@ -39,17 +39,26 @@ export const explainerId = (EXPLAINER_VIDEO.match(/(?:youtu\.be\/|v=|embed\/|sho
 export const COURSE = {
   name: 'The 3-System Client Acquisition Blueprint',
   checkoutUrl: 'https://tagmango.com/web/checkout/6b25679e1c3ac3cd3158e02f', // TagMango checkout. Empty: the page promises to send the link on WhatsApp.
-  prelaunchPrice: 299,
-  launchPrice: 1999,
-  prelaunchEnds: '2026-12-25T23:59:00+05:30',
-  launchDate: '25 December 2026',
+  offerPrice: 299,
+  fullPrice: 1999,
+  offerEnds: '2027-01-31T23:59:59+05:30',  // the offer price stops by itself here. Change the TagMango price at the same moment.
+  offerEndsText: '31 January',
+  // The festival look, in order. Each one runs until its date, then the next one takes over.
+  seasons: [
+    { key: 'newyear', until: '2027-01-02T00:00:00+05:30' },
+    { key: 'sankranti', until: '2027-01-16T00:00:00+05:30' },
+    { key: 'republic', until: '2027-01-27T00:00:00+05:30' },
+    { key: 'january', until: '2027-02-01T00:00:00+05:30' },
+  ] as { key: 'newyear' | 'sankranti' | 'republic' | 'january'; until: string }[],
+  opensAt: 50,                            // the course opens when this many people have paid
+  paidSoFar: null as number | null,       // the real number of paid students. null hides the progress line. Never guess it.
+  isOpen: false,                          // set true on the day the course opens
   seatsLeft: null as number | null,      // Only set a real number. null hides the seat counter.
   seatsTotal: 100,
   videoSrc: '/learn/blueprint-v2.mp4',      // the explainer video (in /public/learn). Empty hides it.
-  poster: '/learn/thumbnail-v2.webp',
+  poster: '/learn/thumbnail-v3.webp',
   community: '50,000+',                   // your own followers across Instagram, LinkedIn and YouTube. Empty hides it.
   rating: null as number | null,          // Only set a rating you can show (real reviews). null hides it.
-  christmasGift: true,                    // Early-bird gift for joining before the pre-launch deadline. false hides it.
   bonuses: [] as { t: string; d: string }[],  // Extra gifts you really give. Each shows as one more card. Empty adds none.
   proofImages: [] as { src: string; alt: string }[], // Real screenshots in /public/learn/. Empty hides the strip.
 }

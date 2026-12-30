@@ -6,10 +6,13 @@ import { FEATURED, getAllWebsites } from '../data/websites'
 import { TESTIMONIALS } from '../data/testimonials'
 import { sendLead } from '../lib/leads'
 import { track, pixel } from '../lib/analytics'
+import { season } from '../learn/seasons'
+import Scene from '../learn/Scene'
 import '../learn.css'
+import '../learn/seasons.css'
 
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
-const END = new Date(COURSE.prelaunchEnds).getTime()
+const END = new Date(COURSE.offerEnds).getTime()
 
 function useCountdown() {
   const [left, setLeft] = useState(() => Math.max(0, END - Date.now()))
@@ -58,7 +61,7 @@ function ReserveModal({ where, price, onClose }: { where: string; price: number;
         {phase === 'form' && (
           <form onSubmit={submit}>
             <h2 id="ln-m-h">Reserve your seat for {inr(price)}</h2>
-            <p className="ln-m-sub">Step 1 of 2. Tell us where to send your confirmation. Next you go straight to the secure checkout.</p>
+            <p className="ln-m-sub">Step 1 of 2. Tell us where to send your confirmation. Next you go straight to the secure checkout.{!COURSE.isOpen && ` The course opens when ${COURSE.opensAt} students have joined.`}</p>
             <label>Name<input name="name" required autoComplete="name" /></label>
             <label>Email<input type="email" name="email" required autoComplete="email" inputMode="email" /></label>
             <label>WhatsApp number<input type="tel" name="phone" required autoComplete="tel" inputMode="tel" placeholder="9876543210" /></label>
@@ -101,7 +104,7 @@ function ReminderSheet({ price, onClose }: { price: number; onClose: () => void 
       ) : (
         <form onSubmit={submit}>
           <h2 id="ln-s-h">Not ready yet?</h2>
-          <p>Get a WhatsApp reminder before the {inr(price)} pre-launch price ends on 25 December.</p>
+          <p>Get a WhatsApp reminder before the {inr(price)} price ends on {COURSE.offerEndsText}.</p>
           <div className="ln-sheet__row">
             <input name="name" placeholder="Name" autoComplete="name" aria-label="Name" />
             <input name="phone" type="tel" placeholder="WhatsApp number" required autoComplete="tel" inputMode="tel" aria-label="WhatsApp number" />
@@ -122,7 +125,7 @@ const SYSTEMS = [
 ]
 const FOR = ['Freelancers who want clients to come to them', 'Agency owners tired of chasing leads', 'Creators who want to turn attention into paid work', 'Business owners and founders who want a marketing funnel that runs without them', 'Consultants, coaches and service providers who need steady inbound enquiries', 'Marketers who want to build an outreach funnel that gets replies', 'Anyone building a content funnel to be found on Google and in AI answers', 'Sales and growth people who want a repeatable way to fill the pipeline']
 const NOT = ['Anyone looking for a magic trick. You still do the work.', 'Anyone who will not use a website, content or outreach']
-const INCLUDED = ['The Inbound, Content and Outreach Funnels', 'All free bonuses below, including the AI Master Playbook', 'Private WhatsApp channel', 'Full access from 25 December 2026', 'Lifetime access, no monthly fees']
+const INCLUDED = ['The Inbound, Content and Outreach Funnels', 'All free bonuses below, including the AI Master Playbook', 'Private WhatsApp channel', COURSE.isOpen ? 'Full access as soon as you join' : `Full access when the course opens, at ${COURSE.opensAt} paid students`, 'Lifetime access, no monthly fees']
 const CRED = [{ v: '500+', l: 'students taught' }, { v: '50+', l: 'clients served' }, { v: '4 yrs', l: 'of experience' }, { v: '4+', l: 'cohorts and webinars' }]
 const CLIENTS = FEATURED.map(sl => getAllWebsites().find(w => w.slug === sl)?.title).filter(Boolean) as string[]
 const CLIENTS_ALL = getAllWebsites().map(w => w.title)
@@ -133,8 +136,7 @@ const GIFTS = [
   { k: 'Bonus 03', t: 'Outreach Script Vault', d: 'Opening lines and follow-ups for the Outreach Funnel.', tag: 'PDF' },
   { k: 'Bonus 04', t: 'The AI Master Playbook', d: 'Upload it to Claude, ChatGPT or Gemini and ask it for your next step.', tag: 'AI file' },
   { k: 'Bonus 05', t: '7-Day Launch Checklist', d: 'One page. Do these in order and your first funnel is live.', tag: 'PDF' },
-  { k: 'Bonus 06', t: 'Private WhatsApp channel', d: 'Updates before launch day and reminders. Broadcast only.', tag: 'Channel' },
-  ...(COURSE.christmasGift ? [{ k: 'Christmas gift', t: 'Mystery gift: 2 extra digital products', d: 'Only for people who join before 25 December. Revealed after you join.', tag: 'Locked', locked: true }] : []),
+  { k: 'Bonus 06', t: 'Private WhatsApp channel', d: 'Course updates and reminders. Broadcast only.', tag: 'Channel' },
   ...COURSE.bonuses.map((b, i) => ({ k: `Bonus ${String(7 + i).padStart(2, '0')}`, t: b.t, d: b.d, tag: 'Extra' })),
 ]
 
@@ -171,11 +173,11 @@ const STEPS = [
   ['Share your details', 'Name, email and WhatsApp number, so we can reach you.'],
   ['Pay on the secure checkout', 'You go straight to checkout. UPI works.'],
   ['Get your payment email and WhatsApp invite', 'You get the confirmation by email and the invite on WhatsApp.'],
-  ['Your access starts on ' + COURSE.launchDate, 'Watch the lessons at your own pace.'],
+  COURSE.isOpen ? ['Start learning', 'Watch the lessons at your own pace.'] : [`The course opens at ${COURSE.opensAt} students`, 'We message you the moment it opens. Then watch at your own pace.'],
 ]
 const FAQ = [
-  ['When does the course start?', `Access starts on ${COURSE.launchDate}.`],
-  ['Why is it ' + inr(COURSE.prelaunchPrice) + ' now and ' + inr(COURSE.launchPrice) + ' later?', `Pre-launch seats are priced for early supporters. After ${COURSE.launchDate.replace(' 2026', '')} the price is ${inr(COURSE.launchPrice)}.`],
+  ['When does the course start?', COURSE.isOpen ? 'It is open now. You get access as soon as you join.' : `As soon as ${COURSE.opensAt} students have joined and paid. We tell you by email and on the WhatsApp channel the moment it opens.`],
+  ['Why is it ' + inr(COURSE.offerPrice) + ' now and ' + inr(COURSE.fullPrice) + ' later?', `It is our January offer. It runs until ${COURSE.offerEndsText}, and after that the price is ${inr(COURSE.fullPrice)}.`],
   ['Which AI tools does the playbook work with?', 'Claude, ChatGPT and Gemini. You upload one document and tell the AI where you are stuck.'],
   ['How do I pay?', 'After you share your details you go straight to a secure checkout page. UPI works.'],
   ['Will I get the same results as you?', 'I cannot promise that. The 34 leads in a single day and the ₹16 lakh I closed are my own results. Your results depend on your work, your market and how consistently you use the systems.'],
@@ -205,7 +207,9 @@ function CourseVideo() {
 
 export default function Learn() {
   const cd = useCountdown()
-  const price = cd.open ? COURSE.prelaunchPrice : COURSE.launchPrice
+  const price = cd.open ? COURSE.offerPrice : COURSE.fullPrice
+  const [look] = useState(() => season())
+  const festive = cd.open || new URLSearchParams(location.search).has('season')
   const [modal, setModal] = useState<string | null>(null)
   const [sheet, setSheet] = useState(false)
   const engaged = useRef(false)
@@ -255,27 +259,28 @@ export default function Learn() {
   )
 
   return (
-    <main className="ln">
-      <SEO title="Get Consistent Client Inquiries: The 3-System Blueprint | CreatedByMohit" description={`How I got 34 leads in a single day and closed ₹16 lakh. Pre-launch access for ${inr(COURSE.prelaunchPrice)}. Unlocks ${COURSE.launchDate}.`} canonical="/learn" image="https://createdbymohit.com/learn/og.jpg" />
+    <main className="ln" data-season={festive ? look.key : undefined}>
+      <SEO title="Get Consistent Client Inquiries: The 3-System Blueprint | CreatedByMohit" description={`How I got 34 leads in a single day and closed ₹16 lakh. ${cd.open ? `Join for ${inr(COURSE.offerPrice)} until ${COURSE.offerEndsText}.` : 'Three funnels, step by step.'}`} canonical="/learn" image="https://createdbymohit.com/learn/og.jpg" />
 
-      <div className="ln-bar" role="region" aria-label="Pre-launch offer">
+      <div className="ln-bar" role="region" aria-label="Current offer">
         <span className="ln-brand">createdby<b>mohit</b></span>
         {cd.open ? (
           <>
-            <p className="ln-offer"><b>Pre-launch closes 25 Dec.</b> {inr(COURSE.prelaunchPrice)} now, {inr(COURSE.launchPrice)} at launch.</p>
+            <p className="ln-offer"><b>{look.name}.</b> {inr(COURSE.offerPrice)} until {COURSE.offerEndsText}, then {inr(COURSE.fullPrice)}.</p>
             <p className="ln-count" aria-label="Time left">{two(cd.d)}<small>d</small> {two(cd.h)}<small>h</small> {two(cd.m)}<small>m</small> {two(cd.s)}<small>s</small></p>
           </>
-        ) : <p className="ln-offer"><b>Pre-launch is over.</b> Launch price: {inr(COURSE.launchPrice)}.</p>}
+        ) : <p className="ln-offer">Join today for <b>{inr(COURSE.fullPrice)}</b>.</p>}
       </div>
 
       <section className="ln-hero" aria-labelledby="ln-h">
+        {festive && <Scene kind={look.key} />}
         <div className="cw ln-hero__in">
           <div className="ln-hero__copy">
             <p className="ln-aud">For freelancers, agencies and creators</p>
             <h1 id="ln-h">34 leads in a single day. <span>₹16 lakh closed.</span></h1>
             <p className="ln-lead">The system behind 34 leads in a single day and ₹16 lakh closed. Three funnels, plus <b>6 free bonuses</b>. Taught to <b>500+ students</b>.</p>
-            {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> pre-launch seats left</p>}
-            <div className="ln-price"><s>{inr(COURSE.launchPrice)}</s><b>{inr(COURSE.prelaunchPrice)}</b><span>pre-launch price</span></div>
+            {COURSE.seatsLeft !== null && <p className="ln-seats"><b>Only {COURSE.seatsLeft} of {COURSE.seatsTotal}</b> seats left</p>}
+            <div className="ln-price">{cd.open && <s>{inr(COURSE.fullPrice)}</s>}<b>{inr(price)}</b>{cd.open && <span>{look.price}</span>}</div>
             <div className="ln-cta" ref={heroCta}>
               <Cta where="hero" />
               <p className="ln-mini">Private WhatsApp channel <i aria-hidden>·</i> No monthly fees <i aria-hidden>·</i> Lifetime access</p>
@@ -319,17 +324,17 @@ export default function Learn() {
         </div>
       </section>
 
-      <section className="ln-sec ln-sec--dark ln-vsec" aria-labelledby="ln-vs-h">
+      {cd.open && <section className="ln-sec ln-sec--dark ln-vsec" aria-labelledby="ln-vs-h">
         <div className="cw">
-          <h2 id="ln-vs-h" className="ln-h2">{inr(COURSE.prelaunchPrice)} is about one burger meal.</h2>
+          <h2 id="ln-vs-h" className="ln-h2">{inr(COURSE.offerPrice)} is about one burger meal.</h2>
           <div className="ln-vs">
-            <div className="ln-vs__a"><em>Spend it on</em><span aria-hidden>🍔</span><b>{inr(COURSE.prelaunchPrice)}</b><p>One burger meal. Gone in ten minutes.</p></div>
+            <div className="ln-vs__a"><em>Spend it on</em><span aria-hidden>🍔</span><b>{inr(COURSE.offerPrice)}</b><p>One burger meal. Gone in ten minutes.</p></div>
             <i aria-hidden>or</i>
-            <div className="ln-vs__b"><em>Or unlock</em><span aria-hidden>🔓</span><b>{inr(COURSE.prelaunchPrice)}</b><p>The three funnels behind 34 leads in a single day and ₹16 lakh closed.</p></div>
+            <div className="ln-vs__b"><em>Or unlock</em><span aria-hidden>🔓</span><b>{inr(COURSE.offerPrice)}</b><p>The three funnels behind 34 leads in a single day and ₹16 lakh closed.</p></div>
           </div>
           <div className="ln-center"><Cta where="vs" /></div>
         </div>
-      </section>
+      </section>}
 
       <section className="ln-sec" aria-labelledby="ln-for-h">
         <div className="cw ln-two">
@@ -370,7 +375,7 @@ export default function Learn() {
               <ul className="ln-list ln-list--yes">{INCLUDED.map(x => <li key={x}>{x}</li>)}</ul>
             </div>
             <div className="ln-offer-box__buy">
-              <p className="ln-was">{cd.open ? <>Price after pre-launch: <s>{inr(COURSE.launchPrice)}</s></> : 'Launch price'}</p>
+              <p className="ln-was">{cd.open ? <>{look.price}, <s>{inr(COURSE.fullPrice)}</s></> : 'One payment'}</p>
               <p className="ln-now">{inr(price)}</p>
               <Cta where="offer" label="Reserve your seat" />
               <p className="ln-fine">Secure checkout. UPI works.</p>
@@ -392,26 +397,37 @@ export default function Learn() {
         <div className="cw ln-faqwrap">
           <h2 id="ln-faq-h" className="ln-h2">Questions</h2>
           <div className="ln-faq">
-            {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+            {FAQ.filter(([q]) => cd.open || !q.startsWith('Why is it')).map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </div>
       </section>
 
+      {!COURSE.isOpen && (
+        <section className="ln-open" aria-labelledby="ln-open-h">
+          <div className="cw">
+            <h2 id="ln-open-h">The course opens when {COURSE.opensAt} students have joined.</h2>
+            <p>Your payment reserves your seat. The moment student number {COURSE.opensAt} joins, we open the full course and message everyone by email and on the WhatsApp channel.</p>
+            {COURSE.paidSoFar !== null && <div className="ln-open__bar"><i style={{ width: `${Math.min(100, (COURSE.paidSoFar / COURSE.opensAt) * 100)}%` }} /><b>{COURSE.paidSoFar} of {COURSE.opensAt} have joined</b></div>}
+          </div>
+        </section>
+      )}
+
       <section className="ln-final" aria-labelledby="ln-end-h">
+        {festive && <Scene kind={look.key} quiet />}
         <div className="cw">
-          <h2 id="ln-end-h">Your seat for {inr(price)}.</h2>
-          <p>{cd.open ? `The price becomes ${inr(COURSE.launchPrice)} after 25 December.` : 'Join the launch batch.'}</p>
+          <h2 id="ln-end-h">{look.closing}</h2>
+          <p>{cd.open ? `${inr(COURSE.offerPrice)} until ${COURSE.offerEndsText}. After that it is ${inr(COURSE.fullPrice)}.` : `One payment of ${inr(price)}. Lifetime access.`}</p>
           <Cta where="final" label="Reserve your seat" />
         </div>
       </section>
 
-      <div className={`ln-sticky${stick ? ' is-on' : ''}`}><div><b>{inr(price)}</b><small>{cd.open ? 'pre-launch price' : 'launch price'}</small></div><button type="button" className="ln-btn ln-btn--lime" onClick={() => reserve('sticky')}>Reserve seat</button></div>
+      <div className={`ln-sticky${stick ? ' is-on' : ''}`}><div><b>{inr(price)}</b><small>{cd.open ? look.price : 'one payment'}</small></div><button type="button" className="ln-btn ln-btn--lime" onClick={() => reserve('sticky')}>Reserve seat</button></div>
 
       {modal && <ReserveModal where={modal} price={price} onClose={() => setModal(null)} />}
-      {sheet && !modal && <ReminderSheet price={COURSE.prelaunchPrice} onClose={() => setSheet(false)} />}
+      {sheet && !modal && cd.open && <ReminderSheet price={COURSE.offerPrice} onClose={() => setSheet(false)} />}
       <footer className="ln-foot">
         <div className="cw">
-          <p>© 2026 CreatedByMohit</p>
+          <p>© {new Date().getFullYear()} CreatedByMohit</p>
           <p><Link to="/privacy">Privacy</Link> <Link to="/terms">Terms</Link></p>
         </div>
       </footer>

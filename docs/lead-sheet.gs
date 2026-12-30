@@ -238,7 +238,7 @@ function welcomeBuyer(name, email, phone) {
         subject: 'You are in: ' + COURSE_NAME,
         body: 'Hi ' + (name || 'there') + ',\n\nYour seat for ' + COURSE_NAME + ' is confirmed. Thank you!\n\n' +
           (channel ? 'Join the private WhatsApp channel for updates and the launch: ' + channel + '\n\n' : '') +
-          'The course goes live on 25 December 2026. You will get access the moment it does.\n\nQuestions? Just reply to this email.\n\nMohit'
+          'The course opens as soon as 50 students have joined. We will email you the moment it does.\n\nQuestions? Just reply to this email.\n\nMohit'
       })
     } catch (err) { logError('welcome email: ' + err, email) }
   }
