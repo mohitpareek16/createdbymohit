@@ -53,7 +53,7 @@ function View() {
 }
 
 function Course() {
-  const early = Date.now() < new Date(COURSE.prelaunchEnds).getTime()
+  const early = Date.now() < new Date(COURSE.offerEnds).getTime()
   const go = (placement: string) => () => track('home_course_click', { placement })
   return (
     <section className="uc" id="course" aria-labelledby="course-h">
@@ -62,8 +62,8 @@ function Course() {
           <h2 id="course-h">34 leads in a single day. ₹16 lakh closed.</h2>
           <p>Mohit teaches the three funnels behind it, for freelancers, agencies and business owners who want clients to come to them.</p>
           <div className="uc__row">
-            <Link to="/learn" className="btn btn--primary" onClick={go('band_cta')}>See the course, {inr(early ? COURSE.prelaunchPrice : COURSE.launchPrice)}</Link>
-            {early && <span>{inr(COURSE.launchPrice)} after 25 December</span>}
+            <Link to="/learn" className="btn btn--primary" onClick={go('band_cta')}>See the course, {inr(early ? COURSE.offerPrice : COURSE.fullPrice)}</Link>
+            {early && <span>{inr(COURSE.fullPrice)} after {COURSE.offerEndsText}</span>}
           </div>
         </div>
         <Link to="/learn" onClick={go('band_image')} aria-label="Open the course page"><img src={COURSE.poster} alt="Mohit Pareek, who teaches the course" width={1600} height={900} loading="lazy" decoding="async" /></Link>

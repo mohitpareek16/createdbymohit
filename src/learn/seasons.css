@@ -1,0 +1,25 @@
+/* Festival looks for /learn. Each one only changes the dark areas; the reading sections stay as they are. */
+.ln { --deep: #10150A; --sky: #10150A; --deep2: #0B0F06; }
+.ln[data-season="newyear"] { --deep: #0A1130; --sky: linear-gradient(180deg, #070B22 0%, #101B4A 62%, #22306E 100%); --deep2: #070B22; }
+.ln[data-season="sankranti"] { --deep: #0B3F8F; --sky: linear-gradient(180deg, #0B3F8F 0%, #125BB5 100%); --deep2: #08316F; }
+.ln[data-season="republic"] { --deep: #0B1A48; --sky: linear-gradient(180deg, #081236 0%, #12296B 100%); --deep2: #081236; }
+.ln[data-season] .ln-bar, .ln[data-season] .ln-sticky, .ln[data-season] .ln-marq { background: var(--deep2); }
+.ln[data-season] .ln-hero, .ln[data-season] .ln-final { background: var(--sky); position: relative; overflow: hidden; isolation: isolate; }
+.ln[data-season] .ln-sec--dark { background: var(--deep); }
+.ln[data-season]:not([data-season="january"]) .ln-hero::before { display: none; }
+.ln-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.ln[data-season] .ln-lead, .ln[data-season] .ln-mini, .ln[data-season] .ln-price span, .ln[data-season] .ln-final p { color: rgba(247,247,247,.92); }
+.ln[data-season] .ln-price s { color: rgba(247,247,247,.72); }
+.ln[data-season="newyear"] .ln-hero { padding-bottom: clamp(84px, 9vw, 128px); }
+/* snow resting on the video */
+.ln[data-season="newyear"] .ln-hero__media { position: relative; }
+.ln[data-season="newyear"] .ln-hero__media::before { content: ""; position: absolute; z-index: 2; left: 14px; right: 14px; top: -11px; height: 26px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 26' preserveAspectRatio='none'%3E%3Cpath d='M0 15C18 3 60 6 92 5s70-6 118-3 86 4 130 2 92-3 138 0 92-1 122 11c-6 9-24 4-34 4s-12 7-24 7-14-8-32-7-20 5-38 5-26-7-44-6-18 9-34 9-18-9-40-8-26 5-46 5-24-6-46-5-22 8-40 8-20-8-40-8-26 5-44 5-20-6-36-5-20 7-34 6-22-6-28-10z' fill='%23fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+
+/* When the course opens */
+.ln-open { padding-block: clamp(56px, 7vw, 96px); background: #A5FF82; color: #191F12; text-align: center; }
+.ln-open .cw { display: grid; justify-items: center; gap: 16px; }
+.ln-open h2 { margin: 0; max-width: 20ch; font-size: clamp(30px, 4.4vw, 56px); line-height: 1; color: #191F12; }
+.ln-open p { margin: 0; max-width: 56ch; font-size: 17px; line-height: 1.55; }
+.ln-open__bar { position: relative; width: min(480px, 100%); height: 48px; border-radius: 99px; background: rgba(25,31,18,.14); overflow: hidden; display: grid; place-items: center; }
+.ln-open__bar i { position: absolute; inset: 0 auto 0 0; background: #F7F7F7; } .ln-open__bar b { position: relative; }
+.ln[data-season] .ln-hero .ln-lead, .ln-hero .ln-lead { opacity: 1; }

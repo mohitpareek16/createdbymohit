@@ -36,6 +36,7 @@ review: pending                        # removed when the owner approves
 ## Settings the owner may change
 
 - `src/data/studio.ts`: `CALENDAR_URL` (Cal.com or Calendly event link; enables the live booking calendar on the homepage and `/booking`), WhatsApp number and social links.
+- `COURSE` in `src/data/studio.ts`: course price, `offerEnds`, the festival looks and their dates (`seasons`), `opensAt` (paid students needed before the course opens), `paidSoFar` (real number only, `null` hides it) and `isOpen`. Preview a look with `/learn?season=newyear|sankranti|republic|january`.
 - `src/data/home.ts`: homepage copy (FAQ, industries, services, impact points, calculator defaults).
 - `src/data/websites.ts`: the 31 projects shown in the logo slider and work cards.
 
