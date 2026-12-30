@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import Price from '../components/Price'
 import { COURSE } from '../data/studio'
 import { FEATURED, getAllWebsites } from '../data/websites'
 import { TESTIMONIALS } from '../data/testimonials'
@@ -60,7 +61,7 @@ function ReserveModal({ where, price, onClose }: { where: string; price: number;
         <button type="button" className="ln-x" onClick={onClose} aria-label="Close">×</button>
         {phase === 'form' && (
           <form onSubmit={submit}>
-            <h2 id="ln-m-h">Reserve your seat for {inr(price)}</h2>
+            <h2 id="ln-m-h">Reserve your seat for <Price /></h2>
             <p className="ln-m-sub">Step 1 of 2. Tell us where to send your confirmation. Next you go straight to the secure checkout.{!COURSE.isOpen && ` The course opens when ${COURSE.opensAt} students have joined.`}</p>
             <label>Name<input name="name" required autoComplete="name" /></label>
             <label>Email<input type="email" name="email" required autoComplete="email" inputMode="email" /></label>
@@ -100,11 +101,11 @@ function ReminderSheet({ price, onClose }: { price: number; onClose: () => void 
     <div className="ln-sheet" role="dialog" aria-labelledby="ln-s-h">
       <button type="button" className="ln-x" onClick={onClose} aria-label="Close">×</button>
       {done ? (
-        <div role="status"><h2 id="ln-s-h">Done.</h2><p>We will message you on WhatsApp before the {inr(price)} price ends.</p></div>
+        <div role="status"><h2 id="ln-s-h">Done.</h2><p>We will message you on WhatsApp before the <Price /> offer ends.</p></div>
       ) : (
         <form onSubmit={submit}>
           <h2 id="ln-s-h">Not ready yet?</h2>
-          <p>Get a WhatsApp reminder before the {inr(price)} price ends on {COURSE.offerEndsText}.</p>
+          <p>Get a WhatsApp reminder before the <Price /> offer ends on {COURSE.offerEndsText}.</p>
           <div className="ln-sheet__row">
             <input name="name" placeholder="Name" autoComplete="name" aria-label="Name" />
             <input name="phone" type="tel" placeholder="WhatsApp number" required autoComplete="tel" inputMode="tel" aria-label="WhatsApp number" />
@@ -255,7 +256,7 @@ export default function Learn() {
 
   const reserve = (where: string) => { track('reserve_open', { where }); setSheet(false); setModal(where) }
   const Cta = ({ where, label }: { where: string; label?: string }) => (
-    <button type="button" className="ln-btn ln-btn--lime ln-btn--lg ln-btn--sway" onClick={() => reserve(where)}>{label ?? `Reserve your seat for ${inr(price)}`}</button>
+    <button type="button" className="ln-btn ln-btn--lime ln-btn--lg ln-btn--sway" onClick={() => reserve(where)}>{label ?? <span className="ln-btn__t">Reserve seat for <Price /></span>}</button>
   )
 
   return (
@@ -266,7 +267,7 @@ export default function Learn() {
         <span className="ln-brand">createdby<b>mohit</b></span>
         {cd.open ? (
           <>
-            <p className="ln-offer"><b>{look.name}.</b> {inr(COURSE.offerPrice)} until {COURSE.offerEndsText}, then {inr(COURSE.fullPrice)}.</p>
+            <p className="ln-offer"><b>{look.name}.</b> <Price /> until {COURSE.offerEndsText}.</p>
             <p className="ln-count" aria-label="Time left">{two(cd.d)}<small>d</small> {two(cd.h)}<small>h</small> {two(cd.m)}<small>m</small> {two(cd.s)}<small>s</small></p>
           </>
         ) : <p className="ln-offer">Join today for <b>{inr(COURSE.fullPrice)}</b>.</p>}
@@ -326,11 +327,11 @@ export default function Learn() {
 
       {cd.open && <section className="ln-sec ln-sec--dark ln-vsec" aria-labelledby="ln-vs-h">
         <div className="cw">
-          <h2 id="ln-vs-h" className="ln-h2">{inr(COURSE.offerPrice)} is about one burger meal.</h2>
+          <h2 id="ln-vs-h" className="ln-h2"><Price /> is about one burger meal.</h2>
           <div className="ln-vs">
             <div className="ln-vs__a"><em>Spend it on</em><span aria-hidden>🍔</span><b>{inr(COURSE.offerPrice)}</b><p>One burger meal. Gone in ten minutes.</p></div>
             <i aria-hidden>or</i>
-            <div className="ln-vs__b"><em>Or unlock</em><span aria-hidden>🔓</span><b>{inr(COURSE.offerPrice)}</b><p>The three funnels behind 34 leads in a single day and ₹16 lakh closed.</p></div>
+            <div className="ln-vs__b"><em>Or unlock</em><span aria-hidden>🔓</span><b><Price /></b><p>The three funnels behind 34 leads in a single day and ₹16 lakh closed.</p></div>
           </div>
           <div className="ln-center"><Cta where="vs" /></div>
         </div>
@@ -371,12 +372,12 @@ export default function Learn() {
         <div className="cw">
           <div className="ln-offer-box">
             <div>
-              <h2 id="ln-offer-h" className="ln-h2">What you get for {inr(price)}</h2>
+              <h2 id="ln-offer-h" className="ln-h2">What you get for <Price /></h2>
               <ul className="ln-list ln-list--yes">{INCLUDED.map(x => <li key={x}>{x}</li>)}</ul>
             </div>
             <div className="ln-offer-box__buy">
-              <p className="ln-was">{cd.open ? <>{look.price}, <s>{inr(COURSE.fullPrice)}</s></> : 'One payment'}</p>
-              <p className="ln-now">{inr(price)}</p>
+              <p className="ln-was">{cd.open ? look.price : 'One payment'}</p>
+              <p className="ln-now"><Price /></p>
               <Cta where="offer" label="Reserve your seat" />
               <p className="ln-fine">Secure checkout. UPI works.</p>
             </div>
@@ -416,12 +417,12 @@ export default function Learn() {
         {festive && <Scene kind={look.key} quiet />}
         <div className="cw">
           <h2 id="ln-end-h">{look.closing}</h2>
-          <p>{cd.open ? `${inr(COURSE.offerPrice)} until ${COURSE.offerEndsText}. After that it is ${inr(COURSE.fullPrice)}.` : `One payment of ${inr(price)}. Lifetime access.`}</p>
+          <p>{cd.open ? <><Price /> until {COURSE.offerEndsText}.</> : `One payment of ${inr(price)}. Lifetime access.`}</p>
           <Cta where="final" label="Reserve your seat" />
         </div>
       </section>
 
-      <div className={`ln-sticky${stick ? ' is-on' : ''}`}><div><b>{inr(price)}</b><small>{cd.open ? look.price : 'one payment'}</small></div><button type="button" className="ln-btn ln-btn--lime" onClick={() => reserve('sticky')}>Reserve seat</button></div>
+      <div className={`ln-sticky${stick ? ' is-on' : ''}`}><div><b><Price /></b><small>{cd.open ? look.price : 'one payment'}</small></div><button type="button" className="ln-btn ln-btn--lime" onClick={() => reserve('sticky')}>Reserve seat</button></div>
 
       {modal && <ReserveModal where={modal} price={price} onClose={() => setModal(null)} />}
       {sheet && !modal && cd.open && <ReminderSheet price={COURSE.offerPrice} onClose={() => setSheet(false)} />}
