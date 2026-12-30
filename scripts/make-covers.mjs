@@ -140,6 +140,12 @@ ${card(860, 290, 640, 480)}${t(910, 380, 'Website', { size: 54 })}
 ${['Services', 'Work', 'About', 'Contact'].map((l, i) => `${card(910 + (i % 2) * 280, 430 + Math.floor(i / 2) * 145, 260, 125, { r: 20, fill: 'rgba(255,255,255,.06)' })}${t(1040 + (i % 2) * 280, 505 + Math.floor(i / 2) * 145, l, { size: 40, anchor: 'middle', w: 700, ls: 0 })}`).join('\n')}
 ${t(420, 860, 'Sells one offer', { size: 46, anchor: 'middle', w: 700, ls: 0 })}${t(1180, 860, 'Answers many questions', { size: 46, anchor: 'middle', w: 700, ls: 0 })}`,
 
+  'qualify-property-buyers-three-questions': () => `${head('Three questions', 'Know who to call today')}
+${['When do you need to move?', 'How are you planning to pay?', 'What would make you say no?'].map((l, i) => `${card(100, 280 + i * 135, 880, 110, { r: 30, fill: i ? 'rgba(255,255,255,.06)' : 'rgba(165,255,130,.18)', stroke: i ? 'rgba(255,255,255,.2)' : G })}${t(150, 352 + i * 135, l, { size: 50, w: 700, ls: 0 })}`).join('\n')}
+${arrow(1010, 470, 1090, 470, { sw: 8 })}
+${['Ready', 'Getting ready', 'Early'].map((l, i) => `${tick(1160, 335 + i * 135, 34)}${t(1220, 352 + i * 135, l, { size: 46, w: 700, ls: 0, fill: i ? W : G })}`).join('\n')}
+${t(100, 800, 'Ask one at a time.', { size: 50, w: 700, fill: W, ls: 0 })}`,
+
 }
 
 // small helpers used above

@@ -187,6 +187,8 @@ function render(pg) {
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': pg.ld })}</script>`,
   ].join('\n')
   out = out.replace('</head>', `${extra}\n</head>`)
+  // Mark the tags the app also manages, so react-helmet takes them over instead of adding a second copy.
+  out = out.replace(/<(meta (?:name="description"|property="og:(?:type|title|description|url|image)"|name="twitter:(?:card|title|description|image)")|link rel="canonical")/g, '<$1 data-rh="true"')
   out = out.replace('<div id="root"></div>', `<div id="root"></div>\n<noscript><main>${pg.html}</main></noscript>`)
   return out
 }
