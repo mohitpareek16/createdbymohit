@@ -208,3 +208,16 @@ h1, h2, .h2, .th__h, .re-h2, .re-hero h1, .re-final h2, .ln-h2, .ln-hero h1 { fo
 .uhome ::placeholder { color: var(--ink2); opacity: 1; }
 .uf__rows .uf__a { line-height: 1.32; }
 .uf__rows .uf__b { line-height: 1.12 !important; }
+/* Cut price, then the offer price. Never splits across lines. */
+.cut { white-space: nowrap; }
+.cut s { font-size: .78em; font-weight: 500; opacity: .68; text-decoration-thickness: .09em; margin-right: .12em; }
+.ln-btn .cut s, .btn .cut s { opacity: .72; }
+.ln-now .cut s { font-size: .46em; }
+.ln-vs .cut s { font-size: .56em; }
+.ln-vs .cut, .ln-vs .cut > span { font-size: inherit; display: inline; animation: none !important; } .ln-vs .cut .sr-only { position: absolute; }
+.ln-bar .cut { font-weight: 700; }
+@media (max-width: 400px) { .ln-btn--lg { padding-inline: 20px; } }
+.ln-btn__t { white-space: nowrap; }
+.ln .ln-vsec .ln-vs__a b { text-decoration: none; opacity: .85; }
+.ln .ln-vsec .ln-vs__b > span { display: block; animation: none; }
+.cut s { margin-left: .1em; }

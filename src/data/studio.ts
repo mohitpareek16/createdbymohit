@@ -56,7 +56,7 @@ export const COURSE = {
   seatsLeft: null as number | null,      // Only set a real number. null hides the seat counter.
   seatsTotal: 100,
   videoSrc: '/learn/blueprint-v2.mp4',      // the explainer video (in /public/learn). Empty hides it.
-  poster: '/learn/thumbnail-v3.webp',
+  poster: '/learn/thumbnail-v4.webp',
   community: '50,000+',                   // your own followers across Instagram, LinkedIn and YouTube. Empty hides it.
   rating: null as number | null,          // Only set a rating you can show (real reviews). null hides it.
   bonuses: [] as { t: string; d: string }[],  // Extra gifts you really give. Each shows as one more card. Empty adds none.

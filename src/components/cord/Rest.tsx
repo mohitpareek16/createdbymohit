@@ -8,8 +8,8 @@ import Explainer from '../Explainer'
 import Calculator from '../mj/Calculator'
 import { Intake } from '../mj/Intake'
 import Cord from './Cord'
+import Price from '../Price'
 
-const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
 
 const FIXES = [
   { a: 'Enquiries sit in calls, WhatsApp and portals', b: 'One list, and each one gets a reply in minutes', knot: 'pretzel' },
@@ -62,8 +62,8 @@ function Course() {
           <h2 id="course-h">34 leads in a single day. ₹16 lakh closed.</h2>
           <p>Mohit teaches the three funnels behind it, for freelancers, agencies and business owners who want clients to come to them.</p>
           <div className="uc__row">
-            <Link to="/learn" className="btn btn--primary" onClick={go('band_cta')}>See the course, {inr(early ? COURSE.offerPrice : COURSE.fullPrice)}</Link>
-            {early && <span>{inr(COURSE.fullPrice)} after {COURSE.offerEndsText}</span>}
+            <Link to="/learn" className="btn btn--primary" onClick={go('band_cta')}><span className="ln-btn__t">See the course <Price /></span></Link>
+            {early && <span>Offer ends {COURSE.offerEndsText}</span>}
           </div>
         </div>
         <Link to="/learn" onClick={go('band_image')} aria-label="Open the course page"><img src={COURSE.poster} alt="Mohit Pareek, who teaches the course" width={1600} height={900} loading="lazy" decoding="async" /></Link>
