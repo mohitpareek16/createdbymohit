@@ -146,6 +146,12 @@ ${arrow(1010, 470, 1090, 470, { sw: 8 })}
 ${['Ready', 'Getting ready', 'Early'].map((l, i) => `${tick(1160, 335 + i * 135, 34)}${t(1220, 352 + i * 135, l, { size: 46, w: 700, ls: 0, fill: i ? W : G })}`).join('\n')}
 ${t(100, 800, 'Ask one at a time.', { size: 50, w: 700, fill: W, ls: 0 })}`,
 
+  'write-down-your-process-before-automating': () => `${head('Write it down first', 'One real job, one page')}
+${card(100, 280, 900, 590, { r: 30 })}
+${[['Enquiry arrives', 'waits'], ['Copied to the list', 'waits'], ['Owner decides', 'waits'], ['Team calls', '']].map(([a, w], i) => `${circ(165, 365 + i * 135, 26, { fill: w ? 'rgba(255,255,255,.18)' : G })}${t(225, 382 + i * 135, a, { size: 48, w: 700, ls: 0 })}${w ? `${card(740, 330 + i * 135, 200, 72, { r: 36, fill: 'rgba(165,255,130,.18)', stroke: G })}${t(840, 378 + i * 135, w, { size: 36, w: 700, anchor: 'middle', fill: G, ls: 0 })}` : tick(840, 366 + i * 135, 34)}`).join('\n')}
+${arrow(1040, 575, 1130, 575, { sw: 8 })}
+${t(1170, 545, 'Fix the', { size: 60, w: 700, ls: 0 })}${t(1170, 620, 'waits first', { size: 60, w: 700, fill: G, ls: 0 })}`,
+
 }
 
 // small helpers used above
